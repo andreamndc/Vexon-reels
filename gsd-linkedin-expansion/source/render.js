@@ -10,9 +10,11 @@ const path = require('path');
   await page.goto('file://' + path.resolve(__dirname, 'gsd.html') + logo);
   await page.evaluate(() => document.fonts.ready);
   const stage = await page.$('#stage');
-  const ts = times ? times.split(',').map(Number) : [...Array(Math.round(8.0 * fps)).keys()].map(i => i / fps);
+  const fn = process.env.MAP_ONLY ? 'renderMap' : 'render';
+  const dur = process.env.MAP_ONLY ? 6.2 : 8.0;
+  const ts = times ? times.split(',').map(Number) : [...Array(Math.round(dur * fps)).keys()].map(i => i / fps);
   for (const [i, t] of ts.entries()) {
-    await page.evaluate(t => window.render(t), t);
+    await page.evaluate(([fn, t]) => window[fn](t), [fn, t]);
     await stage.screenshot({ path: path.join(outDir, (times ? 't' + t : 'f' + String(i).padStart(4, '0')) + '.png') });
   }
   await browser.close();

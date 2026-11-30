@@ -179,6 +179,16 @@ window.render = function (t) {
     caDot.setAttribute('opacity', outK);
   }
 };
+// Map-only cut (no message): F1–F5, hold the full network, then ease back to the opening frame.
+window.MAP_DURATION = 6.2;
+window.renderMap = function (t) {
+  if (t < 5.6) { window.render(Math.min(t, 4.09)); return; }
+  const k = easeInOut(seg(t, 5.6, 6.2));
+  window.render(7.6 + 0.4 * k);
+  mapAll.setAttribute('opacity', mix(1, DIM, k).toFixed(3));
+  for (const l of labels) l.e.setAttribute('opacity', (1 - k).toFixed(3));
+  copyEls.forEach(e => e.style.opacity = 0); logo.style.opacity = 0;
+};
 window.render(Number(q.get('t') || 0));
 </script>
 </body></html>
