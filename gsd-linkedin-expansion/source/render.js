@@ -5,7 +5,7 @@ const path = require('path');
   const [outDir, fpsArg, times] = process.argv.slice(2);
   const fps = Number(fpsArg || 20);
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: +(process.env.W || 1200), height: +(process.env.H || 675) }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: +(process.env.W || 1200), height: +(process.env.H || 675) }, deviceScaleFactor: +(process.env.DSF || 1) });
   const qs = new URLSearchParams();
   if (process.env.LOGO) qs.set('logo', process.env.LOGO);
   if (process.env.W) { qs.set('w', process.env.W); qs.set('h', process.env.H); }
