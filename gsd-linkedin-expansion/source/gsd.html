@@ -1,0 +1,184 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  :root { --navy:#012f73; --gold:#d19f28; --white:#ffffff; --bg:#f4f7fa; }
+  html,body { margin:0; padding:0; background:var(--bg); }
+  #stage { position:relative; width:1200px; height:675px; overflow:hidden; background:var(--bg); font-family:'Inter','Inter Display',sans-serif; }
+  svg { position:absolute; inset:0; }
+  .lbl { font-family:'Inter'; font-weight:700; font-size:7.6px; letter-spacing:0.9px; fill:var(--navy); }
+  .lbl.on-navy { fill:#fff; }
+  #copy { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-bottom:70px; }
+  .h1 { font-family:'Inter Display','Inter'; font-weight:800; font-size:66px; line-height:1.02; letter-spacing:-0.5px; }
+  .h1 .a { color:var(--navy); display:block; }
+  .h1 .b { color:var(--gold); display:block; }
+  .rule { width:72px; height:4px; background:var(--gold); margin:30px 0 26px; border-radius:2px; }
+  .sub { font-family:'Inter'; font-weight:700; font-size:24px; letter-spacing:4px; color:var(--navy); }
+  .close { font-family:'Inter'; font-weight:500; font-size:21px; color:#3d5478; margin-top:14px; }
+  #logo { position:absolute; left:0; right:0; bottom:42px; display:flex; justify-content:center; }
+  #logo img { height:46px; }
+  .wm { display:flex; align-items:center; gap:12px; }
+  .wm .mark { font-family:'Inter Display'; font-weight:800; font-size:30px; letter-spacing:3px; color:#fff; background:var(--navy); padding:6px 14px 6px 17px; border-radius:4px; border-bottom:3px solid var(--gold); }
+  .wm .txt { font-family:'Inter'; font-weight:600; font-size:13px; letter-spacing:2.6px; color:var(--navy); text-align:left; line-height:1.35; }
+</style>
+<script src="states.js"></script>
+</head><body>
+<div id="stage">
+  <svg id="map" width="1200" height="675" viewBox="-118 58 693 390">
+    <defs>
+      <linearGradient id="fadeR" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#f4f7fa" stop-opacity="0"/><stop offset="1" stop-color="#f4f7fa" stop-opacity="1"/>
+      </linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    </defs>
+    <g id="mapAll">
+      <g id="base"></g>
+      <rect x="455" y="40" width="125" height="420" fill="url(#fadeR)"/>
+      <g id="lines"></g>
+      <g id="markers"></g>
+      <g id="labels"></g>
+    </g>
+  </svg>
+  <div id="copy">
+    <div class="h1"><span class="a" id="h1a">LOCAL EXPERTISE.</span><span class="b" id="h1b">A BIGGER VISION.</span></div>
+    <div class="rule" id="rule"></div>
+    <div class="sub" id="sub">4 STATES. ONE GROWING NETWORK.</div>
+    <div class="close" id="close">Building the future of physician-led dermatology.</div>
+  </div>
+  <div id="logo"></div>
+</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const S = window.STATES;
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+const clamp = x => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+const mix = (a, b, k) => a + (b - a) * k;
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mixC = (a, b, k) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map((v,i)=>Math.round(mix(v,B[i],k))).join(',') + ')'; };
+
+const BASE_FILL = '#dfe6ef', DEST_FILL = '#c9d5e6', NAVY = '#012f73', GOLD = '#d19f28';
+const base = document.getElementById('base');
+const paths = {};
+for (const id in S) {
+  if (id === '02' || id === '15' || +id > 56) continue; // AK, HI, territories
+  paths[id] = el('path', { d: S[id].d, fill: BASE_FILL, stroke: '#ffffff', 'stroke-width': 1.1, 'stroke-linejoin': 'round' }, base);
+}
+
+// Points (Albers-projected). Origin nudged to central California.
+const P = { CA: [80, 298], NV: S['32'].c, UT: [S['49'].c[0] + 2, S['49'].c[1] + 4], CO: S['08'].c };
+const dests = [
+  { k: 'NV', id: '32', start: 1.00, bend: 0.30 },
+  { k: 'UT', id: '49', start: 1.70, bend: 0.14 },
+  { k: 'CO', id: '08', start: 2.40, bend: 0.07 },
+];
+const linesG = document.getElementById('lines'), markG = document.getElementById('markers'), lblG = document.getElementById('labels');
+for (const d of dests) {
+  const [x0, y0] = P.CA, [x1, y1] = P[d.k];
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, len = Math.hypot(x1 - x0, y1 - y0);
+  const nx = (y0 - y1) / len, ny = (x1 - x0) / len; // perpendicular
+  const sgn = ny < 0 ? 1 : -1; // bend upward
+  const cx = mx + nx * len * d.bend * sgn, cy = my + ny * len * d.bend * sgn;
+  d.glow = el('path', { d: `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`, fill: 'none', stroke: GOLD, 'stroke-width': 3.2, 'stroke-linecap': 'round', opacity: .35, filter: 'url(#glow)' }, linesG);
+  d.path = el('path', { d: `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`, fill: 'none', stroke: GOLD, 'stroke-width': 1.7, 'stroke-linecap': 'round' }, linesG);
+  d.len = d.path.getTotalLength();
+  d.head = el('circle', { r: 2.6, fill: GOLD }, linesG);
+  d.ring = el('circle', { cx: x1, cy: y1, r: 5, fill: 'none', stroke: GOLD, 'stroke-width': 1.2 }, markG);
+  d.dot = el('circle', { cx: x1, cy: y1, r: 4.2, fill: GOLD, stroke: '#fff', 'stroke-width': 1.4 }, markG);
+}
+const caRing = el('circle', { cx: P.CA[0], cy: P.CA[1], r: 6, fill: 'none', stroke: GOLD, 'stroke-width': 1.3 }, markG);
+const caDot = el('circle', { cx: P.CA[0], cy: P.CA[1], r: 5.2, fill: GOLD, stroke: '#fff', 'stroke-width': 1.6 }, markG);
+
+const labels = [
+  { t: 'CALIFORNIA', x: P.CA[0] - 2, y: P.CA[1] + 16, cls: 'lbl on-navy', delay: 0 },
+  { t: 'NEVADA', x: P.NV[0] - 4, y: P.NV[1] + 15, cls: 'lbl', delay: .08 },
+  { t: 'UTAH', x: P.UT[0], y: P.UT[1] + 15, cls: 'lbl', delay: .16 },
+  { t: 'COLORADO', x: P.CO[0], y: P.CO[1] + 15, cls: 'lbl', delay: .24 },
+].map(l => { const e = el('text', { x: l.x, y: l.y, 'text-anchor': 'middle', class: l.cls }, lblG); e.textContent = l.t; return { ...l, e }; });
+
+// Logo: real logo if provided (?logo=file.png), otherwise a placeholder wordmark.
+const logo = document.getElementById('logo');
+const q = new URLSearchParams(location.search);
+if (q.get('logo')) logo.innerHTML = `<img src="${q.get('logo')}">`;
+else logo.innerHTML = '<div class="wm"><div class="mark">GSD</div></div>';
+
+const mapAll = document.getElementById('mapAll');
+const copyEls = ['h1a','h1b','rule','sub','close'].map(id => document.getElementById(id));
+
+// Timeline (seconds). Total loop = 8.0s.
+// 0.0–1.0  F1 origin | 1.0–1.7 F2 NV | 1.7–2.4 F3 UT | 2.4–3.1 F4 CO | 3.1–4.1 F5 network | 4.1–7.6 F6 message | 7.6–8.0 return
+const DIM = 0.08;
+window.DURATION = 8.0;
+window.render = function (t) {
+  // Map opacity: rises from dimmed (loop seam) → full, dims for message, stays dim through the seam.
+  let mapOp = mix(DIM, 1, easeOut(seg(t, 0, .6)));
+  if (t >= 4.1) mapOp = mix(1, DIM, easeInOut(seg(t, 4.1, 4.6)));
+  mapAll.setAttribute('opacity', mapOp.toFixed(3));
+
+  // California highlight
+  paths['06'].setAttribute('fill', mixC(BASE_FILL, NAVY, easeInOut(seg(t, .15, .7))));
+  const caK = backOut(seg(t, .55, .9));
+  caDot.setAttribute('r', (5.2 * caK).toFixed(2)); caDot.setAttribute('opacity', seg(t, .55, .65));
+
+  // Lines (they fade out only in the return segment, while the map is already dim)
+  const outK = 1 - easeInOut(seg(t, 7.6, 7.95));
+  for (const d of dests) {
+    const k = easeInOut(seg(t, d.start, d.start + .5));
+    const shown = d.len * k;
+    for (const p of [d.path, d.glow]) {
+      p.setAttribute('stroke-dasharray', `${shown} ${d.len + 1}`);
+      p.setAttribute('opacity', (p === d.glow ? .35 : 1) * (k > 0 ? 1 : 0) * outK);
+    }
+    const pt = d.path.getPointAtLength(shown);
+    d.head.setAttribute('cx', pt.x); d.head.setAttribute('cy', pt.y);
+    d.head.setAttribute('opacity', k > 0 && k < 1 ? 1 : 0);
+    const land = seg(t, d.start + .5, d.start + .7);
+    d.dot.setAttribute('r', (4.2 * backOut(land)).toFixed(2));
+    d.dot.setAttribute('opacity', (land > 0 ? 1 : 0) * outK);
+    paths[d.id].setAttribute('fill', mixC(BASE_FILL, DEST_FILL, easeOut(land)));
+    // landing ripple, then the F5 network pulse
+    let rr = 0, ro = 0;
+    const rip = seg(t, d.start + .5, d.start + .9);
+    if (rip > 0 && rip < 1) { rr = mix(4, 13, easeOut(rip)); ro = (1 - rip) * .9; }
+    const pul = seg(t, 3.15 + dests.indexOf(d) * .06, 3.85 + dests.indexOf(d) * .06);
+    if (pul > 0 && pul < 1) { rr = mix(4, 15, easeOut(pul)); ro = (1 - pul) * .9; }
+    d.ring.setAttribute('r', rr); d.ring.setAttribute('opacity', ro);
+  }
+  // CA: appear ripple and network pulse
+  let cr = 0, co = 0;
+  const caRip = seg(t, .6, 1.0), caPul = seg(t, 3.1, 3.8);
+  if (caRip > 0 && caRip < 1) { cr = mix(5, 15, easeOut(caRip)); co = (1 - caRip) * .9; }
+  if (caPul > 0 && caPul < 1) { cr = mix(5, 17, easeOut(caPul)); co = (1 - caPul) * .9; }
+  caRing.setAttribute('r', cr); caRing.setAttribute('opacity', co);
+
+  // Destination tint fades back with the lines on the return
+  if (t >= 7.6) for (const d of dests) paths[d.id].setAttribute('fill', mixC(BASE_FILL, DEST_FILL, outK));
+
+  // Labels (F5)
+  for (const l of labels) {
+    const k = easeOut(seg(t, 3.25 + l.delay, 3.65 + l.delay));
+    l.e.setAttribute('opacity', (k * (1 - easeInOut(seg(t, 4.1, 4.4)))).toFixed(3));
+    l.e.setAttribute('transform', `translate(0 ${((1 - k) * 4).toFixed(2)})`);
+  }
+
+  // Message (F6)
+  const starts = [4.35, 4.5, 4.85, 4.95, 5.2];
+  copyEls.forEach((e, i) => {
+    const k = easeOut(seg(t, starts[i], starts[i] + .5)) * (1 - easeInOut(seg(t, 7.55, 7.9)));
+    e.style.opacity = k;
+    e.style.transform = e.id === 'rule' ? `scaleX(${k})` : `translateY(${((1 - k) * 14).toFixed(2)}px)`;
+  });
+  const lk = easeOut(seg(t, 5.45, 5.95)) * (1 - easeInOut(seg(t, 7.55, 7.9)));
+  logo.style.opacity = lk; logo.style.transform = `translateY(${((1 - lk) * 10).toFixed(2)}px)`;
+
+  // At the seam CA must be back to base too so frame 0 == last frame
+  if (t >= 7.6) {
+    paths['06'].setAttribute('fill', mixC(BASE_FILL, NAVY, outK));
+    caDot.setAttribute('opacity', outK);
+  }
+};
+window.render(Number(q.get('t') || 0));
+</script>
+</body></html>
