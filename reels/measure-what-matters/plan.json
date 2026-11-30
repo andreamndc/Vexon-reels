@@ -1,59 +1,308 @@
 {
-  "title": "VEXON MED · You can't optimize what you don't measure · Storyboard",
-  "size": [1080, 1920],
-  "fps": 30,
-  "bpm": 96,
-  "music_note": "Cut to the reference rock track (~96 BPM). Exported silent; add the sound in-app on a downbeat.",
-  "look": {"grade": true, "grain": true, "beat_pulse": true, "card_border": false},
-  "sources": {
-    "HANG": "../../footage/IMG_1378.MOV",
-    "ROW": "../../footage/clip_2.mp4",
-    "JUMP": "../../footage/IMG_1377.MOV",
-    "VO2": "../../footage/IMG_1607_2.MOV",
-    "BROAD": "../../footage/vexon_clip.mp4",
-    "SQUAT": "../../footage/IMG_2290.MOV"
+ "title": "VEXON MED · You can't optimize what you don't measure · Storyboard",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "bpm": 96,
+ "music_note": "Cut to the reference rock track (~96 BPM). Exported silent; add the sound in-app on a downbeat.",
+ "look": {
+  "grade": true,
+  "grain": true,
+  "beat_pulse": true,
+  "card_border": false
+ },
+ "sources": {
+  "HANG": "../../footage/IMG_1378.MOV",
+  "ROW": "../../footage/clip_2.mp4",
+  "JUMP": "../../footage/IMG_1377.MOV",
+  "VO2": "../../footage/IMG_1607_2.MOV",
+  "BROAD": "../../footage/vexon_clip.mp4",
+  "SQUAT": "../../footage/IMG_2290.MOV"
+ },
+ "shots": [
+  {
+   "name": "HOOK",
+   "kind": "title",
+   "src": "HANG",
+   "ss": 5.2,
+   "beats": 5,
+   "z": [
+    1.0,
+    1.12
+   ],
+   "cy": 0.4,
+   "bright": -0.08,
+   "tin": "cut",
+   "note": "Slam-in title with font flicker on beats 0 / 1.5 / 2.5. MEASURE lands last, biggest, in orange. Slow push-in.",
+   "title_words": [
+    {
+     "text": "YOU CAN’T OPTIMIZE",
+     "beat": 0,
+     "size": 100,
+     "y": 610,
+     "color": "cream"
+    },
+    {
+     "text": "WHAT YOU DON’T",
+     "beat": 1.5,
+     "size": 100,
+     "y": 735,
+     "color": "cream"
+    },
+    {
+     "text": "MEASURE.",
+     "beat": 2.5,
+     "size": 210,
+     "y": 900,
+     "color": "orange"
+    }
+   ]
   },
-  "shots": [
-    {"name": "HOOK", "kind": "title", "src": "HANG", "ss": 5.2, "beats": 5, "z": [1.0, 1.12], "cy": 0.4, "bright": -0.08, "tin": "cut",
-     "note": "Slam-in title with font flicker on beats 0 / 1.5 / 2.5. MEASURE lands last, biggest, in orange. Slow push-in.",
-     "title_words": [
-       {"text": "YOU CAN’T OPTIMIZE", "beat": 0, "size": 118, "y": 700, "color": "cream"},
-       {"text": "WHAT YOU DON’T", "beat": 1.5, "size": 118, "y": 840, "color": "cream"},
-       {"text": "MEASURE.", "beat": 2.5, "size": 230, "y": 1030, "color": "orange"}]},
-    {"name": "Problem A", "src": "ROW", "ss": 4.0, "beats": 3, "z": [1.06, 1.0], "tin": "flash", "ty": 1150,
-     "text": "You’re prioritizing your health,", "highlight": ["health"],
-     "note": "White flash in. Side angle on the rower; line wipes up."},
-    {"name": "Problem B", "src": "ROW", "ss": 0.3, "beats": 5, "z": [1.0, 1.1], "tin": "whip", "ty": 1180,
-     "text": "but do you actually know what’s happening inside your body?", "highlight": ["inside", "your", "body"],
-     "note": "Whip pan to the front angle. Orange box lands on 'inside your body' and the question holds ~3 s."},
-    {"name": "01 Assessments", "src": "JUMP", "ss": 0.4, "beats": 6, "z": [1.0, 1.08], "tin": "flash", "num": "01", "num_y": 620, "ty": 520,
-     "text": "Vexon Med combines advanced health assessments,", "highlight": ["advanced", "health", "assessments"],
-     "fx": {"kind": "brackets", "box": [250, 1330, 730, 1580], "tag": "JUMP TEST"},
-     "note": "Section flash. Brackets lock onto the jump plate as he jumps."},
-    {"name": "02 Physician-led", "src": "VO2", "ss": 0.2, "beats": 4, "z": [1.0, 1.06], "tin": "whip", "num": "02", "num_y": 1250, "ty": 1180,
-     "text": "personalized physician-led care,", "highlight": ["physician-led", "care"],
-     "fx": {"kind": "brackets", "box": [600, 400, 830, 640], "tag": "VO2 MAX TEST"},
-     "note": "Whip pan. Clinician oversees the VO2 test; brackets on the mask."},
-    {"name": "03 Data-driven", "src": "VO2", "ss": 4.2, "beats": 4, "z": [1.0, 1.06], "tin": "cutout", "ty": 1360,
-     "text": "and data-driven strategies", "highlight": ["data-driven", "strategies"],
-     "fx": {"kind": "scan", "box": [230, 400, 850, 1160], "tag": "TEST DATA"},
-     "note": "Paper-cutout reveal. Scan line sweeps the results screen (real values only, nothing added)."},
-    {"name": "04 Progress", "src": "BROAD", "ss": 0.0, "beats": 5, "z": [1.0, 1.08], "speed": 0.72, "tin": "panels", "num": "04", "num_y": 980, "ty": 560,
-     "text": "to help you understand your physiology and make measurable progress.", "highlight": ["measurable", "progress"],
-     "note": "Panel drop. Broad jump in 0.72x slow-mo (the full 1:07–1:09 clip)."},
-    {"kind": "burst", "src": "HANG", "ss": 8.6, "beats": 0.5, "tin": "flash", "note": "8 cuts on 8th notes into the CTA."},
-    {"kind": "burst", "src": "JUMP", "ss": 2.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "ROW", "ss": 1.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "VO2", "ss": 5.3, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "SQUAT", "ss": 4.4, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "BROAD", "ss": 1.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "VO2", "ss": 1.5, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "JUMP", "ss": 3.0, "beats": 0.5, "tin": "hit"},
-    {"name": "CTA", "kind": "cta", "src": "SQUAT", "ss": 0.4, "beats": 7, "z": [1.1, 1.0], "bright": -0.12, "speed": 0.8, "tin": "punch",
-     "ty": 860, "size": 104, "text": "Stop guessing. Start measuring what matters.", "highlight": ["measuring", "matters"],
-     "sub": "Book your Vexon assessment today.", "sub_y": 1230, "sub_beat": 2.5,
-     "note": "Zoom punch, 0.8x. Main line wipes up; secondary CTA pill rises on beat 2.5 and holds ~2.8 s. No arrow."},
-    {"name": "LOGO SLOT", "kind": "end", "src": null, "beats": 2, "tin": "fade", "fill": "navy",
-     "note": "Soft dip to a clean navy slot for manual logo placement."}
-  ]
+  {
+   "name": "Problem A",
+   "src": "ROW",
+   "ss": 4.0,
+   "beats": 3,
+   "z": [
+    1.06,
+    1.0
+   ],
+   "tin": "flash",
+   "ty": 1150,
+   "text": "You’re prioritizing your health,",
+   "highlight": [
+    "health"
+   ],
+   "note": "White flash in. Side angle on the rower; line wipes up.",
+   "size": 84
+  },
+  {
+   "name": "Problem B",
+   "src": "ROW",
+   "ss": 0.3,
+   "beats": 5,
+   "z": [
+    1.0,
+    1.1
+   ],
+   "tin": "whip",
+   "ty": 1180,
+   "text": "but do you actually know what’s happening inside your body?",
+   "highlight": [
+    "inside",
+    "your",
+    "body"
+   ],
+   "note": "Whip pan to the front angle. Orange box lands on 'inside your body' and the question holds ~3 s.",
+   "size": 84
+  },
+  {
+   "name": "01 Assessments",
+   "src": "JUMP",
+   "ss": 0.4,
+   "beats": 6,
+   "z": [
+    1.0,
+    1.08
+   ],
+   "tin": "flash",
+   "num": "01",
+   "num_y": 820,
+   "ty": 620,
+   "text": "Vexon Med combines advanced health assessments,",
+   "highlight": [
+    "advanced",
+    "health",
+    "assessments"
+   ],
+   "fx": {
+    "kind": "brackets",
+    "box": [
+     250,
+     1330,
+     730,
+     1580
+    ],
+    "tag": "JUMP TEST"
+   },
+   "note": "Section flash. Brackets lock onto the jump plate as he jumps.",
+   "size": 80
+  },
+  {
+   "name": "02 Physician-led",
+   "src": "VO2",
+   "ss": 0.2,
+   "beats": 4,
+   "z": [
+    1.0,
+    1.06
+   ],
+   "tin": "whip",
+   "num": "02",
+   "num_y": 730,
+   "ty": 1220,
+   "text": "personalized physician-led care,",
+   "highlight": [
+    "physician-led",
+    "care"
+   ],
+   "fx": {
+    "kind": "brackets",
+    "box": [
+     600,
+     400,
+     830,
+     640
+    ],
+    "tag": "VO2 MAX TEST",
+    "tag_pos": "below"
+   },
+   "note": "Whip pan. Clinician oversees the VO2 test; brackets on the mask.",
+   "size": 84
+  },
+  {
+   "name": "03 Data-driven",
+   "src": "VO2",
+   "ss": 4.2,
+   "beats": 4,
+   "z": [
+    1.0,
+    1.06
+   ],
+   "tin": "cutout",
+   "ty": 1290,
+   "text": "and data-driven strategies",
+   "highlight": [
+    "data-driven",
+    "strategies"
+   ],
+   "fx": {
+    "kind": "scan",
+    "box": [
+     230,
+     400,
+     850,
+     1100
+    ],
+    "tag": "TEST DATA",
+    "tag_pos": "below"
+   },
+   "note": "Paper-cutout reveal. Scan line sweeps the results screen (real values only, nothing added)."
+  },
+  {
+   "name": "04 Progress",
+   "src": "BROAD",
+   "ss": 0.0,
+   "beats": 5,
+   "z": [
+    1.0,
+    1.08
+   ],
+   "speed": 0.72,
+   "tin": "panels",
+   "num": "04",
+   "num_y": 1010,
+   "ty": 660,
+   "text": "to help you understand your physiology and make measurable progress.",
+   "highlight": [
+    "measurable",
+    "progress"
+   ],
+   "note": "Panel drop. Broad jump in 0.72x slow-mo (the full 1:07–1:09 clip).",
+   "size": 80
+  },
+  {
+   "kind": "burst",
+   "src": "HANG",
+   "ss": 8.6,
+   "beats": 0.5,
+   "tin": "flash",
+   "note": "8 cuts on 8th notes into the CTA."
+  },
+  {
+   "kind": "burst",
+   "src": "JUMP",
+   "ss": 2.0,
+   "beats": 0.5,
+   "tin": "hit"
+  },
+  {
+   "kind": "burst",
+   "src": "ROW",
+   "ss": 1.0,
+   "beats": 0.5,
+   "tin": "hit"
+  },
+  {
+   "kind": "burst",
+   "src": "VO2",
+   "ss": 5.3,
+   "beats": 0.5,
+   "tin": "hit"
+  },
+  {
+   "kind": "burst",
+   "src": "SQUAT",
+   "ss": 4.4,
+   "beats": 0.5,
+   "tin": "hit"
+  },
+  {
+   "kind": "burst",
+   "src": "BROAD",
+   "ss": 1.0,
+   "beats": 0.5,
+   "tin": "hit"
+  },
+  {
+   "kind": "burst",
+   "src": "VO2",
+   "ss": 1.5,
+   "beats": 0.5,
+   "tin": "hit"
+  },
+  {
+   "kind": "burst",
+   "src": "JUMP",
+   "ss": 3.0,
+   "beats": 0.5,
+   "tin": "hit"
+  },
+  {
+   "name": "CTA",
+   "kind": "cta",
+   "src": "SQUAT",
+   "ss": 0.4,
+   "beats": 7,
+   "z": [
+    1.1,
+    1.0
+   ],
+   "bright": -0.12,
+   "speed": 0.8,
+   "tin": "punch",
+   "ty": 860,
+   "size": 100,
+   "text": "Stop guessing. Start measuring what matters.",
+   "highlight": [
+    "measuring",
+    "matters"
+   ],
+   "sub": "Book your Vexon assessment today.",
+   "sub_y": 1230,
+   "sub_beat": 2.5,
+   "note": "Zoom punch, 0.8x. Main line wipes up; secondary CTA pill rises on beat 2.5 and holds ~2.8 s. No arrow."
+  },
+  {
+   "name": "LOGO SLOT",
+   "kind": "end",
+   "src": null,
+   "beats": 2,
+   "tin": "fade",
+   "fill": "navy",
+   "note": "Soft dip to a clean navy slot for manual logo placement."
+  }
+ ]
 }

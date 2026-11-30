@@ -18,6 +18,8 @@ SKILL = os.path.dirname(HERE)
 # ---------------------------------------------------------------- config
 plan_path, OUT = sys.argv[1], sys.argv[2]
 STILLS = None
+SAFECHECK = '--safecheck' in sys.argv
+GUIDES = '--guides' in sys.argv
 if '--stills' in sys.argv:
     STILLS = [float(x) for x in sys.argv[sys.argv.index('--stills') + 1].split(',')]
 P = json.load(open(plan_path))
@@ -40,6 +42,12 @@ FONT_DIR = P.get('fonts_dir') or os.path.join(SKILL, 'assets', 'fonts')
 TITLE_FONT = os.path.join(FONT_DIR, P.get('title_font', 'Oswald.ttf'))
 SUB_FONT = os.path.join(FONT_DIR, P.get('subtitle_font', 'PublicSans.ttf'))
 SERIF = P.get('serif_font', '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf')
+
+# Instagram Reels safe zone for ALL text (lines, title, CTA, tags, numbers). Outside it the app UI covers
+# it: top bar, caption/username block at the bottom, and the like/comment/share rail on the right.
+SAFE = {'x0': 90, 'y0': 400, 'x1': 990, 'y1': 1450, 'rail_x': 940, 'rail_y': 1000}
+SAFE.update(P.get('safe', {}))
+TEXT_W = 2 * min(SAFE['rail_x'] - W / 2, W / 2 - SAFE['x0']) - 40  # centred lines stay clear of the left edge and the rail
 
 LOOK = {'grade': True, 'grain': True, 'beat_pulse': True, 'card_border': False}
 LOOK.update(P.get('look', {}))
@@ -218,23 +226,26 @@ def text_block(layer, words, lt, span, cy, size, maxw, box_at):
         layer.alpha_composite(sh, (0, int(ly - 6)))
     return y0, total
 
-def numeral(layer, num, lt, span, ny):
-    """Giant outlined number; slides in from the right and drifts (parallax)."""
-    f = font('title_bold', 560)
+def numeral(layer, num, lt, span, ny, size=400):
+    """Giant outlined number. `ny` is the TOP of the digits. It rises in and drifts left (parallax), always
+    inside the safe zone: right edge stays left of the IG action rail."""
+    f = font('title_bold', size)
     r = ease(lt / 0.45); out = ease((lt - (span - 5 / FPS)) / (5 / FPS))
     a = int(150 * r * (1 - out))
     if a <= 0: return
-    x = W - 40 - f.getlength(num) + (1 - r) * 300 - lt * 25
-    ImageDraw.Draw(layer).text((x, ny), num, font=f, fill=(0, 0, 0, 0), stroke_width=4, stroke_fill=CREAM + (a,))
+    bb = f.getbbox(num)
+    x = SAFE['rail_x'] - 10 - bb[2] - lt * 18
+    y = ny - bb[1] + (1 - r) * 60
+    ImageDraw.Draw(layer).text((x, y), num, font=f, fill=(0, 0, 0, 0), stroke_width=4, stroke_fill=CREAM + (a,))
 
 def tag(d, x, y, text, a):
     f = font('sub', 30); w = f.getlength(text)
     d.rectangle((x, y, x + w + 36, y + 50), fill=ORANGE + (a,))
     d.text((x + 18, y + 7), text, font=f, fill=NAVYD + (a,))
 
-def callout(layer, fx, lt, span, z):
+def callout(layer, fx, lt, span, z, tlayer=None):
     """Motion-graphic callouts locked to the footage: brackets / scan / rings (+ label tag)."""
-    d = ImageDraw.Draw(layer)
+    d = ImageDraw.Draw(layer); td = ImageDraw.Draw(tlayer if tlayer is not None else layer)
     out = 1 - ease((lt - (span - 5 / FPS)) / (5 / FPS))
     if fx['kind'] in ('brackets', 'scan'):
         x0, y0 = xf(fx['box'][:2], z); x1, y1 = xf(fx['box'][2:], z)
@@ -251,7 +262,9 @@ def callout(layer, fx, lt, span, z):
             for g in range(1, 8):
                 d.rectangle((x0 + 12, sy - 2 - g * 9, x1 - 12, sy - 2 - (g - 1) * 9), fill=ORANGE + (int(a * 0.12 * (8 - g) / 7),))
         tr = ease((lt - BEAT - 0.15) / 0.25)
-        if tr > 0 and fx.get('tag'): tag(d, x0, y0 - 66 + (1 - tr) * 20, fx['tag'], int(255 * tr * out))
+        if tr > 0 and fx.get('tag'):
+            ty_ = y0 - 66 if fx.get('tag_pos', 'above') == 'above' else y1 + 16
+            tag(td, x0, ty_ + (1 - tr) * 20, fx['tag'], int(255 * tr * out))
     elif fx['kind'] == 'rings':
         c = xf(fx['c'], z); st = BEAT
         if lt < st: return
@@ -265,7 +278,7 @@ def callout(layer, fx, lt, span, z):
         tr = ease((lt - st - 0.15) / 0.25)
         if tr > 0 and fx.get('tag'):
             d.line([(c[0] + 14, c[1] - 14), (c[0] + 120, c[1] - 180)], fill=CREAM + (int(230 * tr * out),), width=4)
-            tag(d, c[0] + 120, c[1] - 230 + (1 - tr) * 20, fx['tag'], int(255 * tr * out))
+            tag(td, c[0] + 120, c[1] - 230 + (1 - tr) * 20, fx['tag'], int(255 * tr * out))
 
 FLICK = ['serif', 'sub_light', 'title', 'serif', 'sub']
 def hook_title(layer, words, lt, span):
@@ -280,6 +293,7 @@ def hook_title(layer, words, lt, span):
         sz = int(wd['size'] * (1.0 if kind == 'title' else 0.82))
         f = font(kind, sz); tw = f.getlength(wd['text'])
         sc = 1 + 0.6 * (1 - ease(bt / 0.16))
+        sc = min(sc, max(1.0, (SAFE['x1'] - SAFE['x0']) / (tw + 40)))  # slam never leaves the safe zone
         c = Image.new('RGBA', (int(tw + 40), int(sz * 1.5)), (0, 0, 0, 0))
         ImageDraw.Draw(c).text((20, 0), wd['text'], font=f, fill=color(wd.get('color', 'cream')) + (int(255 * clamp(bt / 0.08) * (1 - out)),))
         if sc > 1.01: c = c.resize((int(c.width * sc), int(c.height * sc)), Image.BICUBIC)
@@ -289,10 +303,10 @@ def cta_sub(layer, text, lt, span, cy, at):
     """Secondary CTA line: navy Public Sans on an orange pill that rises in on a beat (no arrow)."""
     r = ease((lt - at) / 0.35); out = ease((lt - (span - 5 / FPS)) / (5 / FPS))
     if r <= 0: return
-    f = font('sub', 48); tw = f.getlength(text); a = int(255 * clamp(r * 1.5) * (1 - out))
-    pw, ph = tw + 80, 104; x0 = (W - pw) / 2; y0 = cy - ph / 2 + (1 - r) * 40
+    f = font('sub', 40); tw = f.getlength(text); a = int(255 * clamp(r * 1.5) * (1 - out))
+    pw, ph = tw + 72, 92; x0 = (W - pw) / 2; y0 = cy - ph / 2 + (1 - r) * 40
     c = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
-    d.rounded_rectangle((x0, y0, x0 + pw, y0 + ph), 52, fill=ORANGE + (a,))
+    d.rounded_rectangle((x0, y0, x0 + pw, y0 + ph), 46, fill=ORANGE + (a,))
     bb = f.getbbox(text); d.text(((W - tw) / 2, y0 + (ph - (bb[3] + bb[1])) / 2), text, font=f, fill=NAVYD + (a,))
     layer.alpha_composite(c)
 
@@ -319,6 +333,59 @@ def text_span(k):
     if s['kind'] not in ('title', 'line', 'cta'): return None
     end = SHOTS[k + s.get('text_span', 1) - 1]['t1']
     return (k, s['t0'], end)
+
+def overlays(k, t, z):
+    """Text layer (everything that is TEXT: lines, title, CTA, tags, numbers), graphics layer (brackets,
+    rings, scan lines) and the darkening bands."""
+    s = SHOTS[k]; lt = t - s['t0']
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); glayer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bands = []
+    span = text_span(k)
+    if span:
+        sk, a0, a1 = span; ts = SHOTS[sk]; tl = t - a0
+        bf = min(1, tl / 0.25) * min(1, (a1 - t) / 0.2)
+        if ts['kind'] == 'title':
+            bands.append(band(ts.get('band_y', 820), 560, 0.5) * bf)
+            hook_title(layer, ts['title_words'], tl, a1 - a0)
+        elif ts['kind'] == 'cta':
+            cy = ts.get('ty', 900)
+            bands.append(band(cy + 50, 600, 0.55) * bf)
+            text_block(layer, ts['_words'], tl, a1 - a0, cy, ts.get('size', 96), TEXT_W, BEAT)
+            if ts.get('sub'): cta_sub(layer, ts['sub'], tl, a1 - a0, ts.get('sub_y', cy + 300), ts.get('sub_beat', 3) * BEAT)
+        else:
+            cy = ts.get('ty', 1130)
+            bands.append(band(cy, 520, 0.55) * bf)
+            if ts.get('num'): numeral(layer, ts['num'], tl, a1 - a0, ts.get('num_y', 150), ts.get('num_size', 400))
+            n = len(ts['_words']); size = ts.get('size', 92 if n <= 9 else (80 if n <= 14 else 70))
+            text_block(layer, ts['_words'], tl, a1 - a0, cy, size, TEXT_W, 2 * BEAT)
+    if s.get('fx'): callout(glayer, s['fx'], lt, s['dur'], z, layer)
+    return layer, glayer, bands
+
+def draw_guides(layer):
+    d = ImageDraw.Draw(layer); g = (0, 255, 120, 200)
+    d.rectangle((SAFE['x0'], SAFE['y0'], SAFE['x1'], SAFE['y1']), outline=g, width=3)
+    d.rectangle((SAFE['rail_x'], SAFE['rail_y'], W, H), outline=(255, 60, 60, 200), width=3)
+
+def safe_check():
+    """Scan every frame's TEXT layer against the safe zone; print violations per shot. Exit 1 if any."""
+    bad = {}
+    for fi in range(int(round(TOTAL * FPS))):
+        t = fi / FPS; k = shot_at(t)
+        if SHOTS[k].get('src') is None: continue
+        a = np.asarray(overlays(k, t, shot_zoom(k, t))[0].getchannel('A')) > 40
+        if not a.any(): continue
+        ys, xs = np.nonzero(a); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+        why = []
+        if x0 < SAFE['x0']: why.append(f'left x={x0}')
+        if x1 > SAFE['x1']: why.append(f'right x={x1}')
+        if y0 < SAFE['y0']: why.append(f'top y={y0}')
+        if y1 > SAFE['y1']: why.append(f'bottom y={y1}')
+        if a[SAFE['rail_y']:, SAFE['rail_x']:].any(): why.append('IG action rail')
+        if why: bad.setdefault(SHOTS[k].get('name', SHOTS[k]['kind'] + str(k)), []).append((round(t, 2), why))
+    for n, v in bad.items():
+        why = sorted({w.split(' ')[0] if w[0] != 'I' else w for _, ws in v for w in ws})
+        print(f"UNSAFE  {n}: {v[0][0]}-{v[-1][0]}s  {why}  ({len(v)} frames)")
+    print('SAFE ZONE OK' if not bad else f'{len(bad)} shot(s) with text outside the safe zone')
+    return not bad
 
 # ---------------------------------------------------------------- frame
 def render_frame(fi):
@@ -362,26 +429,10 @@ def render_frame(fi):
             arr = arr.copy(); arr[..., 0] = np.roll(arr[..., 0], sp, 1); arr[..., 2] = np.roll(arr[..., 2], -sp, 1)
 
     if s.get('src') is not None:
-        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        span = text_span(k)
-        if span:
-            sk, a0, a1 = span; ts = SHOTS[sk]; tl = t - a0
-            bf = min(1, tl / 0.25) * min(1, (a1 - t) / 0.2)
-            if ts['kind'] == 'title':
-                arr = arr * (1 - band(ts.get('band_y', 820), 560, 0.5) * bf)
-                hook_title(layer, ts['title_words'], tl, a1 - a0)
-            elif ts['kind'] == 'cta':
-                cy = ts.get('ty', 900)
-                arr = arr * (1 - band(cy + 50, 600, 0.55) * bf)
-                text_block(layer, ts['_words'], tl, a1 - a0, cy, ts.get('size', 96), 900, BEAT)
-                if ts.get('sub'): cta_sub(layer, ts['sub'], tl, a1 - a0, ts.get('sub_y', cy + 300), ts.get('sub_beat', 3) * BEAT)
-            else:
-                cy = ts.get('ty', 1130)
-                arr = arr * (1 - band(cy, 520, 0.55) * bf)
-                if ts.get('num'): numeral(layer, ts['num'], tl, a1 - a0, ts.get('num_y', 150))
-                n = len(ts['_words']); size = ts.get('size', 92 if n <= 9 else (80 if n <= 14 else 70))
-                text_block(layer, ts['_words'], tl, a1 - a0, cy, size, 940, 2 * BEAT)
-        if s.get('fx'): callout(layer, s['fx'], lt, s['dur'], z)
+        layer, glayer, bands = overlays(k, t, z)
+        for b in bands: arr = arr * (1 - b)
+        layer = Image.alpha_composite(glayer, layer)
+        if GUIDES: draw_guides(layer)
         sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         sh.putalpha(layer.getchannel('A').filter(ImageFilter.GaussianBlur(12)).point(lambda v: min(255, int(v * 1.2))))
         la = np.asarray(Image.alpha_composite(sh, layer), np.float32); al = la[..., 3:4] / 255
@@ -400,6 +451,7 @@ def render_frame(fi):
     return np.clip(arr, 0, 255).astype(np.uint8)
 
 # ---------------------------------------------------------------- main
+if SAFECHECK: sys.exit(0 if safe_check() else 1)
 if STILLS:
     for ts_ in STILLS:
         Image.fromarray(render_frame(int(round(ts_ * FPS)))).save(f'{OUT}_{ts_:05.2f}.png')
