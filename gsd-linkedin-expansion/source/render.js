@@ -5,8 +5,14 @@ const path = require('path');
   const [outDir, fpsArg, times] = process.argv.slice(2);
   const fps = Number(fpsArg || 20);
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1200, height: 675 }, deviceScaleFactor: 1 });
-  const logo = process.env.LOGO ? '?logo=' + encodeURIComponent(process.env.LOGO) : '';
+  const page = await browser.newPage({ viewport: { width: +(process.env.W || 1200), height: +(process.env.H || 675) }, deviceScaleFactor: 1 });
+  const qs = new URLSearchParams();
+  if (process.env.LOGO) qs.set('logo', process.env.LOGO);
+  if (process.env.W) { qs.set('w', process.env.W); qs.set('h', process.env.H); }
+  if (process.env.VB) qs.set('vb', process.env.VB);
+  if (process.env.UTLABEL) qs.set('utlabel', process.env.UTLABEL);
+  if (process.env.FADE) qs.set('fade', process.env.FADE);
+  const logo = qs.toString() ? '?' + qs : '';
   await page.goto('file://' + path.resolve(__dirname, 'gsd.html') + logo);
   await page.evaluate(() => document.fonts.ready);
   const stage = await page.$('#stage');

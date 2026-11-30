@@ -32,7 +32,7 @@
     </defs>
     <g id="mapAll">
       <g id="base"></g>
-      <rect x="455" y="40" width="125" height="420" fill="url(#fadeR)"/>
+      <rect id="fadeRect" x="455" y="-60" width="125" height="620" fill="url(#fadeR)"/>
       <g id="lines"></g>
       <g id="markers"></g>
       <g id="labels"></g>
@@ -97,10 +97,19 @@ const labels = [
   { t: 'UTAH', x: P.UT[0], y: P.UT[1] + 15, cls: 'lbl', delay: .16 },
   { t: 'COLORADO', x: P.CO[0], y: P.CO[1] + 15, cls: 'lbl', delay: .24 },
 ].map(l => { const e = el('text', { x: l.x, y: l.y, 'text-anchor': 'middle', class: l.cls }, lblG); e.textContent = l.t; return { ...l, e }; });
+if (new URLSearchParams(location.search).get('utlabel') === 'above') labels[2].e.setAttribute('y', P.UT[1] - 9);
 
 // Logo: real logo if provided (?logo=file.png), otherwise a placeholder wordmark.
 const logo = document.getElementById('logo');
 const q = new URLSearchParams(location.search);
+// Optional format override, e.g. ?w=1080&h=1350&vb=-10,-20,420,525&fade=345,70
+if (q.get('w')) {
+  const W = q.get('w'), H = q.get('h'), stage = document.getElementById('stage'), svg = document.getElementById('map');
+  stage.style.width = W + 'px'; stage.style.height = H + 'px';
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  if (q.get('vb')) svg.setAttribute('viewBox', q.get('vb').split(',').join(' '));
+  if (q.get('fade')) { const [fx, fw] = q.get('fade').split(','); const r = document.getElementById('fadeRect'); r.setAttribute('x', fx); r.setAttribute('width', fw); }
+}
 if (q.get('logo')) logo.innerHTML = `<img src="${q.get('logo')}">`;
 else logo.innerHTML = '<div class="wm"><div class="mark">GSD</div></div>';
 
