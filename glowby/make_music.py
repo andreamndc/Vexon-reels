@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Synthesize original, royalty-free holiday arrangements of public-domain carols:
   jingle   - "Jingle Bells" (J. L. Pierpont, 1857), 4/4
+  deck     - "Deck the Halls" (traditional Welsh), 4/4
   wewish   - "We Wish You a Merry Christmas" (traditional English), 3/4
 Bells + bass + e-piano chords + sleigh bells + light reverb.
 Usage: make_music.py out.wav [bpm=160] [total_seconds=12.5] [song=jingle]"""
@@ -67,6 +68,11 @@ SONGS = {
     ('E5',1),('E5',1),('E5',2), ('E5',1),('E5',1),('E5',2), ('E5',1),('G5',1),('C5',1.5),('D5',.5),
     ('E5',4), ('F5',1),('F5',1),('F5',1.5),('F5',.5), ('F5',1),('E5',1),('E5',1),('E5',.5),('E5',.5),
     ('G5',1),('G5',1),('F5',1),('D5',1), ('C5',4)]),
+  'deck': dict(meter=4, pickup=0, chords=['C','C','G7','C','C','C','G7','C'], mel=[
+    ('G5',1.5),('F5',.5),('E5',1),('D5',1), ('C5',1),('D5',1),('E5',1),('C5',1),
+    ('D5',.5),('E5',.5),('F5',.5),('D5',.5),('E5',1.5),('D5',.5), ('C5',1),('B4',1),('C5',2),
+    ('G5',1.5),('F5',.5),('E5',1),('D5',1), ('C5',1),('D5',1),('E5',1),('C5',1),
+    ('D5',.5),('E5',.5),('F5',.5),('D5',.5),('E5',1.5),('D5',.5), ('C5',1),('B4',1),('C5',2)]),
   'wewish': dict(meter=3, pickup=1, chords=['C','F','D7','G','E7','F','G7','C'], mel=[
     ('G4',1), ('C5',1),('C5',.5),('D5',.5),('C5',.5),('B4',.5), ('A4',1),('A4',1),('A4',1),
     ('D5',1),('D5',.5),('E5',.5),('D5',.5),('C5',.5), ('B4',1),('G4',1),('G4',1),

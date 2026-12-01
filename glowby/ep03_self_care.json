@@ -1,0 +1,120 @@
+{
+ "title": "Glowby Holiday Series · Ep 03 · Elves need self-care",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "sources": {
+  "WIDE": "footage/Video_Nov_12_2026_4_11_50_PM.mov",
+  "MID": "footage/Video_Nov_12_2026_4_11_30_PM.mov",
+  "CLOSE": "footage/Video_Nov_12_2026_4_11_36_PM.mov"
+ },
+ "segments": [
+  {
+   "src": "WIDE",
+   "ss": 1.6,
+   "to": 5.0,
+   "speed": 1.2
+  },
+  {
+   "src": "MID",
+   "ss": 0.3,
+   "to": 3.6,
+   "speed": 1.0
+  },
+  {
+   "src": "CLOSE",
+   "ss": 0.0,
+   "to": 2.36,
+   "speed": 0.5,
+   "interp": true
+  }
+ ],
+ "grade": {
+  "contrast": 1.06,
+  "saturation": 1.15,
+  "warm": 0.05,
+  "brightness": 0.0
+ },
+ "music": "assets/deck_the_halls_176bpm.wav",
+ "text_style": {
+  "font": "fonts/LiberationSerif-Bold.ttf",
+  "fill": "#ffffff",
+  "outline_color": "#c8102e",
+  "outline": 0.075
+ },
+ "snow": {
+  "count": 150,
+  "opacity": 0.85
+ },
+ "twinkles": [
+  {
+   "start": 0.3,
+   "end": 6.0,
+   "count": 8,
+   "x": [
+    100,
+    1000
+   ],
+   "y": [
+    300,
+    1200
+   ]
+  },
+  {
+   "start": 6.3,
+   "end": 10.8,
+   "count": 14,
+   "x": [
+    150,
+    950
+   ],
+   "y": [
+    700,
+    1500
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.3,
+   "end": 6.0,
+   "y": 650,
+   "size": 84,
+   "anim": "rise",
+   "stagger": 0.09,
+   "lines": [
+    "Even Santa’s helpers need",
+    "a little self-care…"
+   ]
+  },
+  {
+   "start": 6.4,
+   "end": 11,
+   "y": 420,
+   "size": 82,
+   "anim": "pop",
+   "stagger": 0.1,
+   "fade_out": 0,
+   "lines": [
+    "Treat yourself to a",
+    "festive glow this December! ✨"
+   ]
+  }
+ ],
+ "cover": {
+  "t": 7.6,
+  "captions": [
+   {
+    "y": 800,
+    "size": 170,
+    "leading": 1.0,
+    "lines": [
+     "Glowby’s",
+     "Spa Day ✨"
+    ]
+   }
+  ]
+ }
+}

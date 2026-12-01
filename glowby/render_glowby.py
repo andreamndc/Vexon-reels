@@ -2,14 +2,20 @@
 """Glowby holiday reel renderer: plan JSON -> finished 1080x1920 Instagram Reel.
 ffmpeg decodes/grades/retimes the clips; Python composites snow, twinkles, flash transitions and
 animated serif captions (white fill, red outline, colour emoji), then encodes with the music track.
-Usage: render_glowby.py plan.json out.mp4 [--stills 1.0,8.5]"""
+Usage: render_glowby.py plan.json out.mp4 [--stills 1.0,8.5]
+       render_glowby.py plan.json cover.png --cover   (plan "cover": {"t": sec, "captions": [...]})"""
 import json, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 plan_path, out = sys.argv[1], sys.argv[2]
 stills = [float(s) for s in sys.argv[sys.argv.index('--stills') + 1].split(',')] if '--stills' in sys.argv else None
-P = json.load(open(plan_path)); base = os.path.dirname(os.path.abspath(plan_path))
+P = json.load(open(plan_path))
+COVER = '--cover' in sys.argv
+if COVER:   # one still at cover.t with the cover captions fully shown
+    stills = [P['cover']['t']]
+    P['captions'] = [dict(c, start=-10, end=1e9, fade_out=0) for c in P['cover']['captions']]
+base = os.path.dirname(os.path.abspath(plan_path))
 W, H = P.get('size', [1080, 1920]); FPS = P.get('fps', 30)
 rel = lambda p: p if os.path.isabs(p) else os.path.join(base, p)
 STY = P['text_style']
@@ -167,7 +173,8 @@ for i in range(NF):
     draw_fx(fr, t)
     for cap, items in caps: draw_caption(fr, cap, items, t)
     b = (np.clip(fr, 0, 1) * 255 + .5).astype(np.uint8)
-    if want is not None: Image.fromarray(b).save(f'{out}_{t:05.2f}.png'); print(f'{out}_{t:05.2f}.png')
+    if want is not None:
+        fn = out if COVER else f'{out}_{t:05.2f}.png'; Image.fromarray(b).save(fn); print(fn)
     else: enc.stdin.write(b.tobytes())
 dec.stdout.close(); dec.wait()
 if stills is None: enc.stdin.close(); enc.wait(); print(out, f'{TOTAL:.2f}s', NF, 'frames')
