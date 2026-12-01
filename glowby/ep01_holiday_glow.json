@@ -1,0 +1,105 @@
+{
+ "title": "Glowby Holiday Series · Ep 01 · Santa's little helper",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "sources": {
+  "WALK": "footage/Video_Nov_12_2026_4_14_13_PM.mov",
+  "CLOSE": "footage/Video_Nov_12_2026_4_14_22_PM.mov"
+ },
+ "segments": [
+  {
+   "src": "WALK",
+   "ss": 0.0,
+   "to": 3.0,
+   "speed": 1.5
+  },
+  {
+   "src": "WALK",
+   "ss": 3.0,
+   "to": 6.8,
+   "speed": 0.8
+  },
+  {
+   "src": "CLOSE",
+   "ss": 0.0,
+   "to": 4.49,
+   "speed": 0.81
+  }
+ ],
+ "grade": {
+  "contrast": 1.06,
+  "saturation": 1.15,
+  "warm": 0.05,
+  "brightness": 0.0
+ },
+ "music": "assets/jingle_bells_160bpm.wav",
+ "text_style": {
+  "font": "fonts/LiberationSerif-Bold.ttf",
+  "fill": "#ffffff",
+  "outline_color": "#c8102e",
+  "outline": 0.075
+ },
+ "snow": {
+  "count": 150,
+  "opacity": 0.85
+ },
+ "twinkles": [
+  {
+   "start": 1.2,
+   "end": 6.3,
+   "count": 7,
+   "x": [
+    80,
+    1000
+   ],
+   "y": [
+    250,
+    900
+   ]
+  },
+  {
+   "start": 6.9,
+   "end": 12.4,
+   "count": 14,
+   "x": [
+    180,
+    760
+   ],
+   "y": [
+    380,
+    1200
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.4,
+   "end": 6.6,
+   "y": 380,
+   "size": 84,
+   "anim": "rise",
+   "stagger": 0.09,
+   "lines": [
+    "Santa’s little helper",
+    "is all about that",
+    "holiday glow."
+   ]
+  },
+  {
+   "start": 6.95,
+   "end": 12.6,
+   "y": 1400,
+   "size": 112,
+   "anim": "pop",
+   "stagger": 0.14,
+   "fade_out": 0,
+   "lines": [
+    "Book your laser",
+    "today! 🎁"
+   ]
+  }
+ ]
+}
