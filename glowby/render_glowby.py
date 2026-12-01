@@ -21,8 +21,9 @@ def hexrgb(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2,
 segs = P['segments']; ins, parts = [], []
 for i, s in enumerate(segs):
     ins += ['-ss', str(s['ss']), '-t', str(s['to'] - s['ss']), '-i', rel(P['sources'][s['src']])]
-    parts.append(f"[{i}:v]setpts=(PTS-STARTPTS)/{s.get('speed', 1)},fps={FPS},"
-                 f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v{i}]")
+    parts.append(f"[{i}:v]setpts=(PTS-STARTPTS)/{s.get('speed', 1)},"
+                 + ("" if s.get('interp') else f"fps={FPS},")
+                 + (f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1," if s.get('interp') else "") + f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v{i}]")
 g = P.get('grade', {})
 fc = ';'.join(parts) + ';' + ''.join(f'[v{i}]' for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0," \
      f"eq=contrast={g.get('contrast',1.05)}:saturation={g.get('saturation',1.12)}:brightness={g.get('brightness',0)}," \

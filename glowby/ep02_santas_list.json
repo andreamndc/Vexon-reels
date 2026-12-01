@@ -1,0 +1,100 @@
+{
+ "title": "Glowby Holiday Series · Ep 02 · Checking Santa's list",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "sources": {
+  "TREE": "footage/Video_Nov_12_2026_4_16_13_PM.mov"
+ },
+ "segments": [
+  {
+   "src": "TREE",
+   "ss": 1.2,
+   "to": 4.5,
+   "speed": 1.2
+  },
+  {
+   "src": "TREE",
+   "ss": 4.5,
+   "to": 8.0,
+   "speed": 0.55,
+   "interp": true
+  }
+ ],
+ "grade": {
+  "contrast": 1.06,
+  "saturation": 1.15,
+  "warm": 0.05,
+  "brightness": 0.0
+ },
+ "music": "assets/we_wish_165bpm.wav",
+ "text_style": {
+  "font": "fonts/LiberationSerif-Bold.ttf",
+  "fill": "#ffffff",
+  "outline_color": "#c8102e",
+  "outline": 0.075
+ },
+ "snow": {
+  "count": 150,
+  "opacity": 0.85
+ },
+ "twinkles": [
+  {
+   "start": 0.2,
+   "end": 2.6,
+   "count": 8,
+   "x": [
+    300,
+    800
+   ],
+   "y": [
+    500,
+    1300
+   ]
+  },
+  {
+   "start": 2.9,
+   "end": 9.0,
+   "count": 16,
+   "x": [
+    60,
+    1020
+   ],
+   "y": [
+    250,
+    1700
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.3,
+   "end": 2.6,
+   "y": 400,
+   "size": 88,
+   "anim": "rise",
+   "stagger": 0.09,
+   "lines": [
+    "Glowby is checking",
+    "Santa’s list twice…"
+   ]
+  },
+  {
+   "start": 2.95,
+   "end": 9.3,
+   "y": 1330,
+   "size": 76,
+   "anim": "rise",
+   "stagger": 0.07,
+   "fade_out": 0,
+   "lines": [
+    "Have you booked your",
+    "December SkinLab appt,",
+    "or are you risking",
+    "the naughty list? 🎅"
+   ]
+  }
+ ]
+}

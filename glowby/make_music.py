@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Synthesize an original, royalty-free holiday arrangement of "Jingle Bells" (J. L. Pierpont, 1857 —
-public domain melody). Bells + oom-pah bass + e-piano chords + sleigh bells + light reverb.
-Usage: make_music.py out.wav [bpm=160] [total_seconds=12.5]"""
+"""Synthesize original, royalty-free holiday arrangements of public-domain carols:
+  jingle   - "Jingle Bells" (J. L. Pierpont, 1857), 4/4
+  wewish   - "We Wish You a Merry Christmas" (traditional English), 3/4
+Bells + bass + e-piano chords + sleigh bells + light reverb.
+Usage: make_music.py out.wav [bpm=160] [total_seconds=12.5] [song=jingle]"""
 import sys, wave
 import numpy as np
 
@@ -9,6 +11,7 @@ SR = 44100
 out = sys.argv[1]
 BPM = float(sys.argv[2]) if len(sys.argv) > 2 else 160
 TOTAL = float(sys.argv[3]) if len(sys.argv) > 3 else 12.5
+SONG = sys.argv[4] if len(sys.argv) > 4 else 'jingle'
 B = 60.0 / BPM
 N = int(TOTAL * SR)
 rng = np.random.default_rng(7)
@@ -58,31 +61,46 @@ def addst(start, sig, g, pan=0.0):
     add(L, start, sig, g * (1 - pan) / 1.0 if pan > 0 else g)
     add(R, start, sig, g * (1 + pan) if pan < 0 else g)
 
-# Chorus melody (beats). Second ending so it resolves on C.
-mel = [('E5',1),('E5',1),('E5',2), ('E5',1),('E5',1),('E5',2), ('E5',1),('G5',1),('C5',1.5),('D5',.5),
-       ('E5',4), ('F5',1),('F5',1),('F5',1.5),('F5',.5), ('F5',1),('E5',1),('E5',1),('E5',.5),('E5',.5),
-       ('G5',1),('G5',1),('F5',1),('D5',1), ('C5',4)]
+SONGS = {
+  # Chorus, second ending so it resolves on C.
+  'jingle': dict(meter=4, pickup=0, chords=['C','C','C','C','F','C','G7','C'], mel=[
+    ('E5',1),('E5',1),('E5',2), ('E5',1),('E5',1),('E5',2), ('E5',1),('G5',1),('C5',1.5),('D5',.5),
+    ('E5',4), ('F5',1),('F5',1),('F5',1.5),('F5',.5), ('F5',1),('E5',1),('E5',1),('E5',.5),('E5',.5),
+    ('G5',1),('G5',1),('F5',1),('D5',1), ('C5',4)]),
+  'wewish': dict(meter=3, pickup=1, chords=['C','F','D7','G','E7','F','G7','C'], mel=[
+    ('G4',1), ('C5',1),('C5',.5),('D5',.5),('C5',.5),('B4',.5), ('A4',1),('A4',1),('A4',1),
+    ('D5',1),('D5',.5),('E5',.5),('D5',.5),('C5',.5), ('B4',1),('G4',1),('G4',1),
+    ('E5',1),('E5',.5),('F5',.5),('E5',.5),('D5',.5), ('C5',1),('A4',1),('G4',.5),('G4',.5),
+    ('A4',1),('D5',1),('B4',1), ('C5',3)]),
+}
+S = SONGS[SONG]; M = S['meter']; PU = S['pickup']
 beat = 0.0
-for n, d in mel:
+for n, d in S['mel']:
     f = hz(n)
     addst(beat*B, bell(f, min(d*B+1.2, 3)), 0.30, 0.15)
     addst(beat*B, bell(f*2, min(d*B+0.6, 2)), 0.07, -0.2)   # glockenspiel sparkle an octave up
     beat += d
 
-chords = ['C','C','C','C','F','C','G7','C']
-tri = {'C': ['C4','E4','G4'], 'F': ['F3','A3','C4'], 'G7': ['G3','B3','D4','F4']}
-root = {'C': ('C3','G2'), 'F': ('F2','C3'), 'G7': ('G2','D3')}
-for bar, ch in enumerate(chords):
-    t0 = bar * 4 * B
-    last = bar == len(chords) - 1
-    for k in range(1 if last else 2):
-        addst(t0 + 2*k*B, bass(hz(root[ch][k]), 2.5 if last else 2*B + .2), 0.32)
-    for k in ([0] if last else [1, 3]):
+tri = {'C': ['C4','E4','G4'], 'F': ['F3','A3','C4'], 'G7': ['G3','B3','D4','F4'], 'G': ['G3','B3','D4'],
+       'D7': ['D4','F#4','A3','C4'], 'E7': ['E3','G#3','B3','D4']}
+root = {'C': ('C3','G2'), 'F': ('F2','C3'), 'G7': ('G2','D3'), 'G': ('G2','D3'), 'D7': ('D3','A2'), 'E7': ('E2','B2')}
+if PU:  # sleigh-bell shake under the pickup
+    addst(0, jingle(PU*B), 0.08)
+for bar, ch in enumerate(S['chords']):
+    t0 = (PU + bar * M) * B
+    last = bar == len(S['chords']) - 1
+    if M == 4:   # oom-pah: bass on 1 & 3, chords on 2 & 4
+        bass_beats, chord_beats = ([0] if last else [0, 2]), ([0] if last else [1, 3])
+    else:        # waltz: bass on 1, chords on 2 & 3
+        bass_beats, chord_beats = [0], ([0] if last else [1, 2])
+    for k, bb in enumerate(bass_beats):
+        addst(t0 + bb*B, bass(hz(root[ch][k % 2]), 2.5 if last else 2*B + .2), 0.32)
+    for k in chord_beats:
         for n in tri[ch]:
             addst(t0 + k*B, epiano(hz(n), 3 if last else B + .3), 0.09, 0.3)
     if not last:
-        for e in range(8):   # sleigh bells on 8ths, accents on 2 & 4
-            g = 0.10 if e in (2, 6) else 0.05
+        for e in range(2*M):   # sleigh bells on 8ths, accents on the backbeats
+            g = 0.10 if (e in (2, 6) if M == 4 else e in (0,)) else 0.05
             addst(t0 + e*B/2, jingle(), g, -0.4 if e % 2 else 0.4)
     else:
         addst(t0, jingle(0.6), 0.12)
@@ -99,4 +117,4 @@ st = st / np.max(np.abs(st)) * 0.89
 with wave.open(out, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((st * 32767).astype('<i2').tobytes())
-print(out, f"{TOTAL}s @ {BPM} BPM")
+print(out, SONG, f"{TOTAL}s @ {BPM} BPM")
