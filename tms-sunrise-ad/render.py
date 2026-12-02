@@ -24,7 +24,7 @@ YELLOW = (255, 248, 178)    # #FFF8B2
 WHITE = (255, 255, 255)
 
 # ---- timeline (seconds) -------------------------------------------------------------------------
-T_HOOK, T_PAY, T_WIDE, T_END = 0.0, 2.0, 3.5, 5.0
+T_HOOK, T_PAY, T_WIDE, T_END = 0.0, 1.6, 2.8, 5.0   # benefit beat lengthened to 2.2 s
 XF = 0.24          # cross-dissolve length between shots
 XF_END = 0.30      # dissolve into the end card
 

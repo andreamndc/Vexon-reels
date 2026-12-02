@@ -4,12 +4,13 @@
 
 | Time | Beat | On-screen text |
 |---|---|---|
-| 0:00–0:02 | Hook: close-up, eyes closed facing the sun, push-in | Non-Drug Depression Treatment |
-| 0:02–0:03.5 | Payoff: eyes open, genuine smile | Better days start **HERE**. |
-| 0:03.5–0:05 | Benefit: wider shot, sun bloom, white panel | Drug-free, FDA-cleared TMS therapy for depression. / Covered by most insurances. |
+| 0:00–0:01.6 | Hook: close-up, eyes closed facing the sun, push-in | Non-Drug Depression Treatment |
+| 0:01.6–0:02.8 | Payoff: eyes open, genuine smile | Better days start **HERE**. |
+| 0:02.8–0:05 | Benefit (lengthened to 2.2 s): wider shot, sun bloom, white panel | Drug-free, FDA-cleared TMS therapy for depression. / Covered by most insurances. |
 | 0:05–0:07 | End card: #FED2D2→#FFF8B2 gradient, arched photo (talent right), navy button | See if TMS Therapy is right for you. / psych-doctor.com |
 
 ```bash
+./build_all.sh                      # rebuilds every Version A export (music, 16:9, 9:16, no-text)
 python3 music.py build/music.wav
 python3 render.py plans/woman.json deliverables/TMS_Sunrise_A_Woman --aspect 16x9 --music build/music.wav   # -> _16x9_7s_Sound / _Silent
 python3 render.py plans/woman.json build/s --aspect 16x9 --stills 1,2.8,4.3,6.5 --guides   # spot checks with logo-slot guides

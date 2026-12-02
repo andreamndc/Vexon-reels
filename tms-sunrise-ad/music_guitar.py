@@ -13,11 +13,23 @@ rng = np.random.default_rng(11)
 E8 = 1 / 3  # eighth note at 90 BPM
 
 
+def T(x):
+    """Map the cue's original beat grid (cuts at 2.0 / 3.5 / 5.0 s) onto the edit's cuts (1.6 / 2.8 / 5.0 s)."""
+    if x <= 2.0:
+        return x * 0.8
+    if x <= 3.5:
+        return 1.6 + (x - 2.0) * 0.8
+    if x <= 5.0:
+        return 2.8 + (x - 3.5) * (2.2 / 1.5)
+    return x
+
+
 def hz(m):
     return 440.0 * 2 ** ((m - 69) / 12)
 
 
 def pluck(m, start, vel=0.5, length=2.4, pan=0.0, bright=0.5):
+    start = T(start)
     """Karplus-Strong string with a body-resonance tone filter."""
     i0 = int(start * SR); L = min(int(length * SR), n - i0)
     if L <= 0:
@@ -47,6 +59,7 @@ def strum(notes, start, vel=0.45, spread=0.018, length=2.6):
 
 
 def shaker(start, vel=0.05):
+    start = T(start)
     i0 = int(start * SR); L = min(int(0.09 * SR), n - i0)
     if L <= 0:
         return
@@ -57,6 +70,7 @@ def shaker(start, vel=0.05):
 
 
 def kick(start, vel=0.35):
+    start = T(start)
     i0 = int(start * SR); L = min(int(0.35 * SR), n - i0)
     if L <= 0:
         return

@@ -11,11 +11,23 @@ t = np.arange(n) / SR
 mix = np.zeros((n, 2))
 
 
+def T(x):
+    """Map the cue's original beat grid (cuts at 2.0 / 3.5 / 5.0 s) onto the edit's cuts (1.6 / 2.8 / 5.0 s)."""
+    if x <= 2.0:
+        return x * 0.8
+    if x <= 3.5:
+        return 1.6 + (x - 2.0) * 0.8
+    if x <= 5.0:
+        return 2.8 + (x - 3.5) * (2.2 / 1.5)
+    return x
+
+
 def hz(m):
     return 440.0 * 2 ** ((m - 69) / 12)
 
 
 def piano(m, start, length=2.2, vel=0.5, pan=0.0):
+    start = T(start)
     i0 = int(start * SR); L = min(int(length * SR), n - i0)
     if L <= 0:
         return
@@ -31,6 +43,8 @@ def piano(m, start, length=2.2, vel=0.5, pan=0.0):
 
 
 def pad(notes, start, end, vel=0.10):
+    start = T(start)
+    end = T(end)
     i0, i1 = int(start * SR), min(n, int(end * SR))
     tt = np.arange(i1 - i0) / SR
     env = np.minimum(1, tt / 0.6) * np.minimum(1, (tt[-1] - tt) / 0.5 + 0.02)
