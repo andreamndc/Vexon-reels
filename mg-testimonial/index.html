@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id": "clientName", "type": "string", "label": "Client name", "default": "Dr. M.A. Khan"}, {"id": "practice", "type": "string", "label": "Practice", "default": "Austin MB Health"}, {"id": "cta", "type": "string", "label": "CTA pill", "default": "Link in bio"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#1C1A33; }
+      #root { position:relative; width:100%; height:100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.8" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0.0" data-duration="3.6" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:1"></div>
+      <div id="meet" data-composition-id="meet" data-composition-src="compositions/meet.html"
+        data-start="3.6" data-duration="6.4" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:1"></div>
+      <div id="worry" data-composition-id="worry" data-composition-src="compositions/worry.html"
+        data-start="10.0" data-duration="5.4" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:1"></div>
+      <div id="question" data-composition-id="question" data-composition-src="compositions/question.html"
+        data-start="15.4" data-duration="4.0" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:1"></div>
+      <div id="texas" data-composition-id="texas" data-composition-src="compositions/texas.html"
+        data-start="19.4" data-duration="6.7" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:1"></div>
+      <div id="verdict" data-composition-id="verdict" data-composition-src="compositions/verdict.html"
+        data-start="26.1" data-duration="4.1" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:1"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html"
+        data-start="30.2" data-duration="4.6" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:1"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="3.6" data-duration="26.6" data-track-index="1" data-track-kind="captions"
+        data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:5"></div>
+      <audio id="vo-hook" class="clip" src="assets/voice.m4a" data-start="0" data-duration="3.6"
+        data-media-start="25.32" data-fade-out="0.08" data-track-index="2"></audio>
+      <audio id="vo-main" class="clip" src="assets/voice.m4a" data-start="3.6" data-duration="26.6"
+        data-media-start="2.6" data-fade-in="0.05" data-fade-out="0.12" data-track-index="2"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

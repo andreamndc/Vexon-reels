@@ -1,0 +1,48 @@
+<template>
+<style>
+  #root { position:absolute; inset:0; overflow:hidden; font-family:'Inter', sans-serif; }
+  .bg { position:absolute; inset:-10%; }
+  .eyebrow { position:absolute; left:120px; font-size:28px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; }
+  .h { position:absolute; left:120px; width:740px; font-weight:700; letter-spacing:-0.025em; line-height:1.08; }
+  .w { display:inline-block; }
+
+  #question-bg { background: linear-gradient(180deg, #FFFFFF 0%, #F0F0EC 100%); }
+  #question-glow { position:absolute; left:380px; top:420px; width:900px; height:900px; border-radius:50%;
+      background: radial-gradient(circle, rgba(94,75,240,0.20), rgba(110,231,199,0.10) 45%, transparent 70%); }
+  #question-stack { position:absolute; left:120px; right:200px; top:500px; display:flex; flex-direction:column; gap:28px; align-items:flex-start; }
+  #question-stack > * { position:static; }
+  #question-q { width:104px; height:104px; border-radius:26px; background:#5E4BF0;
+      color:#fff; font-size:150px; font-weight:900; line-height:1; text-align:center; overflow:hidden; }
+  #question-q span { display:block; margin-top:18px; }
+  #question-eb { color:#5E4BF0; }
+  #question-h { color:#13171C; font-size:100px; width:830px; }
+  #question-h .hl { color:#5E4BF0; }
+  #question-at { font-size:28px; font-weight:700;
+      letter-spacing:0.18em; text-transform:uppercase; color:#5E4BF0; }
+</style>
+<div id="root" data-composition-id="question" data-width="1080" data-height="1920" data-layout-allow-overflow>
+  <div class="bg" id="question-bg"></div>
+  <div id="question-glow"></div>
+  <div id="question-stack">
+  
+  <div class="eyebrow" id="question-eb">— The big question</div>
+  <div class="h" id="question-h"><span class="w" id="question-w0">Would</span> <span class="w" id="question-w1">we</span> <span class="w" id="question-w2">be</span><br><span class="w hl" id="question-w3">successful?</span><br><span class="w" id="question-w4">Would</span> <span class="w" id="question-w5">we</span> <span class="w hl" id="question-w6">not</span> <span class="w" id="question-w7">be</span><br><span class="w hl" id="question-w8">successful?</span></div>
+  
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#question-eb",{opacity:0,x:-24},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.05);
+  tl.fromTo("#question-glow",{x:0,y:0,scale:1},{x:-60,y:40,scale:1.15,duration:4.0,ease:"none"},0);
+  tl.fromTo("#question-w0",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},1.2);
+  tl.fromTo("#question-w1",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},1.28);
+  tl.fromTo("#question-w2",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},1.38);
+  tl.fromTo("#question-w3",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},1.54);
+  tl.fromTo("#question-w4",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},2.32);
+  tl.fromTo("#question-w5",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},2.42);
+  tl.fromTo("#question-w6",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},2.6);
+  tl.fromTo("#question-w7",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},2.78);
+  tl.fromTo("#question-w8",{opacity:0.2,y:10},{opacity:1,y:0,duration:0.22,ease:"power2.out"},2.96);
+  window.__timelines["question"] = tl;
+</script>
+</template>
