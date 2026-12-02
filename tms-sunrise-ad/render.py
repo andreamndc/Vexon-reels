@@ -324,7 +324,7 @@ def shot_frame(clip, sh, t, t0):
     return grade(out, fl[:3] if fl else None, amt)
 
 
-def end_card(G, clip, P, t, guides):
+def end_card(G, clip, P, t, guides, clean=False):
     te = t - T_END
     card = G['card'].copy()
     x0, y0, x1, y1 = L['arch']
@@ -341,6 +341,8 @@ def end_card(G, clip, P, t, guides):
     dy = (1 - a_in) * 40
     paste(card, G['arch_frame'], x0 - 12 - 40, y0 - 12 - 40 + dy, a_in)
     paste(card, ph, x0, y0 + dy, a_in)
+    if clean:  # text-free plate: gradient + arched photo only
+        return np.asarray(card.convert('RGB'), dtype=np.float32) / 255.0
     # headline: left column
     fh, hs = G['head_font'], G['head_size']
     lh = int(hs * 1.18)
@@ -360,7 +362,7 @@ def end_card(G, clip, P, t, guides):
     return np.asarray(card.convert('RGB'), dtype=np.float32) / 255.0
 
 
-def render_frame(G, clip, P, t, guides=False):
+def render_frame(G, clip, P, t, guides=False, clean=False):
     S = P['shots']
     hook, pay, wide = S['hook'], S['payoff'], S['wide']
     hook['len'], pay['len'], wide['len'] = T_PAY - T_HOOK, T_WIDE - T_PAY, T_END - T_WIDE
@@ -381,9 +383,9 @@ def render_frame(G, clip, P, t, guides=False):
     elif t < T_END + XF_END / 2:
         img = shot_frame(clip, wide, t, T_WIDE)
         if t > T_END - XF_END / 2:
-            img = mix(img, end_card(G, clip, P, t, guides), t, T_END, XF_END)
+            img = mix(img, end_card(G, clip, P, t, guides, clean), t, T_END, XF_END)
     else:
-        img = end_card(G, clip, P, t, guides)
+        img = end_card(G, clip, P, t, guides, clean)
 
     def vis(t_in, t_out, fin=0.0, fout=0.12):
         if t < t_in or t > t_out:
@@ -391,6 +393,8 @@ def render_frame(G, clip, P, t, guides=False):
         a = 1.0 if fin == 0 else smooth((t - t_in) / fin)
         return a * smooth((t_out - t) / fout)
 
+    if clean:
+        return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
     a_hook = vis(-1, T_PAY + 0.02, 0, 0.14)
     a_pay = vis(T_PAY + 0.02, T_WIDE + 0.03, 0.16, 0.12)
     ty = P['text_y']
@@ -429,6 +433,7 @@ def main():
     ap.add_argument('--aspect', default='16x9', choices=list(LAYOUTS))
     ap.add_argument('--stills'); ap.add_argument('--music')
     ap.add_argument('--guides', action='store_true')
+    ap.add_argument('--clean', action='store_true', help='no text, panel, button or text scrims')
     a = ap.parse_args()
     set_layout(a.aspect)
     plan = json.load(open(a.plan))
@@ -440,13 +445,13 @@ def main():
         for s in a.stills.split(','):
             t = float(s)
             p = f'{a.out}_{t:05.2f}.png'
-            render_frame(G, clip, P, t, a.guides).save(p); print(p)
+            render_frame(G, clip, P, t, a.guides, a.clean).save(p); print(p)
         return
     tmp = a.out + '.video.mp4'
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     for i in range(N):
-        enc.stdin.write(render_frame(G, clip, P, i / FPS, a.guides).tobytes())
+        enc.stdin.write(render_frame(G, clip, P, i / FPS, a.guides, a.clean).tobytes())
         if i % 30 == 0:
             print(f'frame {i}/{N}', flush=True)
     enc.stdin.close(); enc.wait()
@@ -457,7 +462,7 @@ def main():
     if a.music:
         outs.insert(0, ('Sound', ['-i', a.music], f'apad,atrim=0:{DUR}'))
     for tag, aud, af in outs:
-        out = f'{a.out}_{a.aspect}_7s_{tag}.mp4'
+        out = f'{a.out}_{a.aspect}_7s_{"NoText_" if a.clean else ""}{tag}.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp] + aud + ['-map', '0:v', '-map', '1:a'] + V +
                        ['-c:a', 'aac', '-b:a', '192k', '-af', af, '-t', f'{DUR}', '-movflags', '+faststart', out], check=True)
         print(out, subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
