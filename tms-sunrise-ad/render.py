@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Comprehensive Psychiatric Services - TMS "Sunrise" growth ad (9:16, exactly 7.000 s).
+"""Comprehensive Psychiatric Services - TMS "Sunrise" growth ad (exactly 7.000 s, 30 fps).
 
 One renderer, one plan per talent: both versions share every frame of script, timing, text and
 layout; the plan only says where the talent's moments are in their clip.
 
 Usage:
-  python3 render.py plans/woman.json out.mp4                 # full render (210 frames, silent AAC)
-  python3 render.py plans/woman.json out --stills 1,2.8,4.3,6.5  # PNG spot checks
-  python3 render.py plans/woman.json out.mp4 --music track.wav  # optional licensed music
-  add --guides to draw the logo-slot guides (storyboard only, never in a deliverable)
+  python3 render.py plans/woman.json deliverables/TMS_Sunrise_A_Woman --aspect 16x9 --music build/music.wav
+      -> <prefix>_16x9_7s_Sound.mp4 and <prefix>_16x9_7s_Silent.mp4
+  python3 render.py plans/woman.json build/s --aspect 16x9 --stills 1,2.8,4.3,6.5 [--guides]
+  --guides draws the logo-slot guides (storyboard only, never in a deliverable)
 """
-import argparse, json, os, subprocess, sys
+import argparse, json, os, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W, H, FPS, DUR = 1080, 1920, 30, 7.0
+FPS, DUR = 30, 7.0
 N = int(round(DUR * FPS))  # 210 frames
 
 NAVY = (0, 22, 66)          # #001642
@@ -28,11 +28,40 @@ T_HOOK, T_PAY, T_WIDE, T_END = 0.0, 2.0, 3.5, 5.0
 XF = 0.24          # cross-dissolve length between shots
 XF_END = 0.30      # dissolve into the end card
 
-# ---- layout (px, 1080x1920; Reels safe area ~ y 250-1500, keep clear of right UI column) --------
-TEXT_MAXW = 860
-ARCH = (548, 560, 985, 1250)        # x0, y0, x1, y1 of the arched photo frame
-LOGO_SLOTS = [(90, 300, 500, 470), (580, 300, 990, 470)]  # for the client's Comprehensive / NeuroStar logos
-BUTTON = (120, 1320, 960, 1440)
+# ---- layouts --------------------------------------------------------------------------------------
+LAYOUTS = {
+    # Landscape, like the existing Comprehensive video ads. Title-safe margins ~7%.
+    '16x9': dict(
+        size=(1920, 1080), text_cx=640, scrim=(640, 520, 300),
+        hook_lines=['Non-Drug', 'Depression', 'Treatment'], hook_maxw=860, hook_start=128,
+        pay_maxw=860, pay_start=132,
+        panel_l1=['Drug-free, FDA-cleared TMS therapy for depression.'], panel_fs=58, panel_maxw=1500, panel_cx=960,
+        arch=(1210, 120, 1730, 960),
+        logo_slots=[(150, 120, 530, 260), (590, 120, 970, 260)],
+        head=['See if TMS Therapy', 'is right for you.'], head_x=150, head_cy=470, head_start=96,
+        button=(150, 680, 790, 800), button_fs=58,
+        grad=(0.55, 0.45), vig=(0.80, 0.75)),
+    # Vertical Reels. Safe area ~ y 250-1500, keep clear of the right UI column.
+    '9x16': dict(
+        size=(1080, 1920), text_cx=540, scrim=None,
+        hook_lines=['Non-Drug', 'Depression', 'Treatment'], hook_maxw=760, hook_start=124,
+        pay_maxw=760, pay_start=124,
+        panel_l1=['Drug-free, FDA-cleared', 'TMS therapy for depression.'], panel_fs=60, panel_maxw=840, panel_cx=540,
+        arch=(548, 560, 985, 1250),
+        logo_slots=[(90, 300, 500, 470), (580, 300, 990, 470)],
+        head=['See if', 'TMS Therapy', 'is right', 'for you.'], head_x=90, head_cy=None, head_start=80,
+        button=(120, 1320, 960, 1440), button_fs=56,
+        grad=(0.85, 0.15), vig=(0.75, 0.72)),
+}
+L = None
+W = H = None
+
+
+def set_layout(aspect):
+    global L, W, H, VIG
+    L = LAYOUTS[aspect]
+    W, H = L['size']
+    VIG = make_vignette()
 
 
 def font(weight, size):
@@ -61,17 +90,17 @@ class Clip:
     def frames(self, ss, dur):
         key = (round(ss, 3), round(dur, 3))
         if key not in self.cache:
-            raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-ss', f'{ss:.3f}', '-i', self.path, '-t', f'{dur + 0.2:.3f}',
+            raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-ss', f'{max(ss, 0):.3f}', '-i', self.path, '-t', f'{dur + 0.2:.3f}',
                                   '-vf', f'fps={FPS}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
-            n = len(raw) // (self.w * self.h * 3)
-            self.cache[key] = [Image.frombuffer('RGB', (self.w, self.h), raw[i * self.w * self.h * 3:(i + 1) * self.w * self.h * 3])
-                               for i in range(n)]
+            sz = self.w * self.h * 3
+            self.cache[key] = [Image.frombuffer('RGB', (self.w, self.h), raw[i * sz:(i + 1) * sz]) for i in range(len(raw) // sz)]
         return self.cache[key]
 
 
-def framed(img, cx, cy, fx, fy, z, out_w=W, out_h=H):
-    """Cover-crop img to out aspect at zoom z (1 = full source height) so source point (cx, cy)
+def framed(img, cx, cy, fx, fy, z, out_w=None, out_h=None):
+    """Cover-crop img to the output aspect at zoom z (1 = largest crop) so source point (cx, cy)
     lands at output fraction (fx, fy); clamped to the source."""
+    out_w, out_h = out_w or W, out_h or H
     sw, sh = img.size
     ch = min(sh, sw * out_h / out_w) / max(z, 1.0)
     cw = ch * out_w / out_h
@@ -82,19 +111,21 @@ def framed(img, cx, cy, fx, fy, z, out_w=W, out_h=H):
 
 def make_vignette():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.72)) ** 2)
+    vx, vy = L['vig']
+    d = np.sqrt(((xx - W / 2) / (W * vx)) ** 2 + ((yy - H / 2) / (H * vy)) ** 2)
     return (1 - 0.16 * np.clip(d - 0.35, 0, 1) ** 1.6)[..., None]
 
 
-VIG = make_vignette()
+VIG = None
 
 
-def grade(img, flare=None, flare_amt=0.0):
+def grade(img, flare=None, flare_amt=0.0, vig=True):
     """Warm golden-hour grade: gentle warmth, soft contrast, light vignette, optional sun bloom."""
     a = np.asarray(img, dtype=np.float32) / 255.0
     a = a * np.array([1.035, 1.0, 0.94], np.float32)
     a = 0.5 + (a - 0.5) * 1.05
-    a = a * VIG
+    if vig:
+        a = a * VIG
     if flare is not None and flare_amt > 0:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         fx, fy, r = flare
@@ -109,7 +140,7 @@ def fit_size(lines, weight, max_w, start, lo=40):
     s = start
     while s > lo:
         f = font(weight, s)
-        if max(f.getlength(''.join(t for t, _ in ln)) for ln in lines) <= max_w:
+        if max(f.getlength(t) for t in lines) <= max_w:
             return s
         s -= 2
     return lo
@@ -117,7 +148,7 @@ def fit_size(lines, weight, max_w, start, lo=40):
 
 def text_block(lines, weight, size, color=WHITE, shadow=True, lh=1.12, hl_pad=(18, 4)):
     """lines: list of [(text, style)], style '' or 'hl' (navy on sunrise-yellow pill).
-    Returns (RGBA layer, list of hl boxes) centred horizontally on a W-wide canvas."""
+    Returns (RGBA layer centred on a W-wide canvas, hl boxes, font)."""
     f = font(weight, size)
     asc, desc = f.getmetrics()
     line_h = int(size * lh)
@@ -152,7 +183,7 @@ def text_block(lines, weight, size, color=WHITE, shadow=True, lh=1.12, hl_pad=(1
     return lay, hls, f
 
 
-def hl_layer(box, f, size):
+def hl_layer(box, f):
     x0, y0, x1, y1, t, tx, ty = box
     lay = Image.new('RGBA', (int(x1 - x0) + 60, int(y1 - y0) + 60), (0, 0, 0, 0))
     sh = Image.new('RGBA', lay.size, (0, 0, 0, 0))
@@ -179,35 +210,38 @@ def paste(base, layer, x, y, alpha=1.0, scale=1.0):
 
 
 def scrim(cy, half_h, strength):
-    """Soft warm-dark band behind white text, for readability on bright sunrise skies."""
-    yy = np.arange(H, dtype=np.float32)
-    g = np.exp(-((yy - cy) ** 2) / (2 * (half_h * 0.75) ** 2))
-    return (1 - strength * g)[:, None, None]
+    """Soft warm-dark shading behind white text, for readability on bright sunrise skies:
+    a full-width band (vertical) or a soft ellipse around the text column (landscape)."""
+    if L['scrim'] is None:
+        yy = np.arange(H, dtype=np.float32)
+        g = np.exp(-((yy - cy) ** 2) / (2 * (half_h * 0.75) ** 2))
+        return (1 - strength * g)[:, None, None]
+    cx, rx, ry = L['scrim']
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    g = np.exp(-(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) / 1.2)
+    return (1 - strength * g)[..., None]
 
 
 # ---- build static graphics ----------------------------------------------------------------------
 def build_graphics(guides=False):
     G = {}
     # Hook
-    hook_lines = [[('Non-Drug', '')], [('Depression', '')], [('Treatment', '')]]
-    s = fit_size(hook_lines, 'ExtraBold', 760, 124)
-    G['hook'], _, _ = text_block(hook_lines, 'ExtraBold', s, lh=1.08)
-    G['hook_size'] = s
+    s = fit_size(L['hook_lines'], 'ExtraBold', L['hook_maxw'], L['hook_start'])
+    G['hook'], _, _ = text_block([[(t, '')] for t in L['hook_lines']], 'ExtraBold', s, lh=1.08)
     # Payoff: "Better days start HERE." - HERE on a yellow pill, navy type
     pay_lines = [[('Better days', '')], [('start ', ''), ('HERE', 'hl'), ('.', '')]]
-    s = fit_size([[('Better days', '')], [('start HERE.', '')]], 'ExtraBold', TEXT_MAXW - 100, 124)
+    s = fit_size(['Better days', 'start HERE.'], 'ExtraBold', L['pay_maxw'], L['pay_start'])
     G['pay'], hls, f = text_block(pay_lines, 'ExtraBold', s)
-    G['pay_hl'] = hl_layer(hls[0], f, s)
+    G['pay_hl'] = hl_layer(hls[0], f)
     # Benefit panel: soft white panel, navy text
-    l1 = ['Drug-free, FDA-cleared', 'TMS therapy for depression.']
-    l2 = 'Covered by most insurances.'
-    fs = 60
+    l1, l2 = L['panel_l1'], 'Covered by most insurances.'
+    fs = L['panel_fs']
     f1, f2 = font('SemiBold', fs), font('Bold', fs)
-    while max(max(f1.getlength(t) for t in l1), f2.getlength(l2)) > 840:
+    while max(max(f1.getlength(t) for t in l1), f2.getlength(l2)) > L['panel_maxw']:
         fs -= 2; f1, f2 = font('SemiBold', fs), font('Bold', fs)
     lh = int(fs * 1.28)
     pw = int(max(max(f1.getlength(t) for t in l1), f2.getlength(l2))) + 110
-    ph = lh * 3 + 34 + 90
+    ph = lh * (len(l1) + 1) + 22 + 90
     pan = Image.new('RGBA', (pw + 80, ph + 80), (0, 0, 0, 0))
     sh = Image.new('RGBA', pan.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle((40, 50, 40 + pw, 50 + ph), radius=40, fill=(70, 35, 0, 80))
@@ -217,20 +251,18 @@ def build_graphics(guides=False):
     y = 40 + 45
     for t in l1:
         d.text((40 + pw / 2, y + lh / 2), t, font=f1, fill=NAVY + (255,), anchor='mm'); y += lh
-    y += 14
-    d.line((40 + pw / 2 - 60, y, 40 + pw / 2 + 60, y), fill=(254, 190, 190, 255), width=5)
-    y += 20
+    y += 22
     d.text((40 + pw / 2, y + lh / 2), l2, font=f2, fill=NAVY + (255,), anchor='mm')
     G['panel'] = pan
-    G['panel_fs'] = fs
-    # End card base: pink -> yellow sunrise gradient (top-left pink, bottom-right yellow)
+    # End card base: soft pink -> yellow sunrise gradient
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    tgrad = np.clip((yy / H) * 0.85 + (xx / W) * 0.15, 0, 1)[..., None]
-    tgrad = smoothstep_arr(tgrad)
-    base = np.array(PINK, np.float32) * (1 - tgrad) + np.array(YELLOW, np.float32) * tgrad
+    gy, gx = L['grad']
+    tg = np.clip((yy / H) * gy + (xx / W) * gx, 0, 1)[..., None]
+    tg = tg * tg * (3 - 2 * tg)
+    base = np.array(PINK, np.float32) * (1 - tg) + np.array(YELLOW, np.float32) * tg
     G['card'] = Image.fromarray(base.astype(np.uint8)).convert('RGBA')
-    # Arch mask + frame
-    x0, y0, x1, y1 = ARCH
+    # Arch mask + white frame with soft shadow
+    x0, y0, x1, y1 = L['arch']
     aw, ah = x1 - x0, y1 - y0
     m = Image.new('L', (aw, ah), 0)
     md = ImageDraw.Draw(m)
@@ -250,25 +282,25 @@ def build_graphics(guides=False):
     fr.alpha_composite(white, (40, 40))
     G['arch_frame'] = fr
     # Headline (left column) + CTA button
-    head = ['See if', 'TMS Therapy', 'is right', 'for you.']
-    hs = 80
+    head = L['head']
+    hs = L['head_start']
     fh = font('ExtraBold', hs)
-    while max(fh.getlength(t) for t in head) > x0 - 90 - 48:
+    while max(fh.getlength(t) for t in head) > x0 - L['head_x'] - 48:
         hs -= 2; fh = font('ExtraBold', hs)
-    G['head_lines'], G['head_font'], G['head_size'] = head, fh, hs
-    bx0, by0, bx1, by1 = BUTTON
+    G['head_font'], G['head_size'] = fh, hs
+    bx0, by0, bx1, by1 = L['button']
     btn = Image.new('RGBA', (bx1 - bx0 + 80, by1 - by0 + 80), (0, 0, 0, 0))
     sh = Image.new('RGBA', btn.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle((40, 50, 40 + bx1 - bx0, 50 + by1 - by0), radius=(by1 - by0) // 2, fill=(0, 22, 66, 110))
     btn = Image.alpha_composite(btn, sh.filter(ImageFilter.GaussianBlur(16)))
     d = ImageDraw.Draw(btn)
     d.rounded_rectangle((40, 40, 40 + bx1 - bx0, 40 + by1 - by0), radius=(by1 - by0) // 2, fill=NAVY + (255,))
-    d.text((40 + (bx1 - bx0) / 2, 40 + (by1 - by0) / 2 + 2), 'psych-doctor.com', font=font('SemiBold', 56), fill=WHITE + (255,), anchor='mm')
+    d.text((40 + (bx1 - bx0) / 2, 40 + (by1 - by0) / 2 + 2), 'psych-doctor.com', font=font('SemiBold', L['button_fs']), fill=WHITE + (255,), anchor='mm')
     G['button'] = btn
     if guides:
         gl = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         gd = ImageDraw.Draw(gl)
-        for (a, b, c, e), name in zip(LOGO_SLOTS, ['COMPREHENSIVE LOGO', 'NEUROSTAR LOGO']):
+        for (a, b, c, e), name in zip(L['logo_slots'], ['COMPREHENSIVE LOGO', 'NEUROSTAR LOGO']):
             for k in range(a, c, 24):
                 gd.line((k, b, min(k + 12, c), b), fill=NAVY + (150,), width=3); gd.line((k, e, min(k + 12, c), e), fill=NAVY + (150,), width=3)
             for k in range(b, e, 24):
@@ -276,10 +308,6 @@ def build_graphics(guides=False):
             gd.text(((a + c) / 2, (b + e) / 2), name, font=font('Medium', 26), fill=NAVY + (170,), anchor='mm')
         G['guides'] = gl
     return G
-
-
-def smoothstep_arr(x):
-    return x * x * (3 - 2 * x)
 
 
 # ---- frame composition --------------------------------------------------------------------------
@@ -292,53 +320,48 @@ def shot_frame(clip, sh, t, t0):
     z = sh['z'][0] + (sh['z'][1] - sh['z'][0]) * p
     out = framed(img, sh['cx'], sh['cy'], sh['fx'], sh['fy'], z)
     fl = sh.get('flare')
-    amt = fl[3] * (0.75 + 0.25 * np.sin(p * np.pi)) if fl else 0
+    amt = fl[3] * (0.75 + 0.25 * np.sin(np.clip(p, 0, 1) * np.pi)) if fl else 0
     return grade(out, fl[:3] if fl else None, amt)
 
 
-def end_card(G, clip, plan, t, guides):
+def end_card(G, clip, P, t, guides):
     te = t - T_END
     card = G['card'].copy()
-    x0, y0, x1, y1 = ARCH
+    x0, y0, x1, y1 = L['arch']
     aw, ah = x1 - x0, y1 - y0
     # arch photo: live footage, slow push-in
-    sp = plan['endcard']
+    sp = P['endcard']
     fr = clip.frames(sp['ss'], 2.2)
     img = fr[min(len(fr) - 1, max(0, int(round(max(te, 0) * FPS))))]
     z = sp['z'][0] + (sp['z'][1] - sp['z'][0]) * min(1, max(te, 0) / 2)
     ph = framed(img, sp['cx'], sp['cy'], sp['fx'], sp['fy'], z, aw, ah)
-    ph = Image.fromarray((grade_small(ph) * 255).astype(np.uint8)).convert('RGBA')
+    ph = Image.fromarray((grade(ph, vig=False) * 255).astype(np.uint8)).convert('RGBA')
     ph.putalpha(G['arch_mask'])
     a_in = ease((te + 0.05) / 0.40)
     dy = (1 - a_in) * 40
     paste(card, G['arch_frame'], x0 - 12 - 40, y0 - 12 - 40 + dy, a_in)
     paste(card, ph, x0, y0 + dy, a_in)
-    # headline: left column, vertically centred on the arch
+    # headline: left column
     fh, hs = G['head_font'], G['head_size']
     lh = int(hs * 1.18)
-    ty = (y0 + y1) / 2 - lh * len(G['head_lines']) / 2 + 30
-    for i, ln in enumerate(G['head_lines']):
+    cy = L['head_cy'] if L['head_cy'] else (y0 + y1) / 2 + 30
+    ty = cy - lh * len(L['head']) / 2
+    for i, ln in enumerate(L['head']):
         a = ease((te - 0.08 - i * 0.06) / 0.32)
         lay = Image.new('RGBA', (int(fh.getlength(ln)) + 10, lh + 20), (0, 0, 0, 0))
         ImageDraw.Draw(lay).text((0, 4), ln, font=fh, fill=NAVY + (255,))
-        paste(card, lay, 90, ty + i * lh + (1 - a) * 24, a)
+        paste(card, lay, L['head_x'], ty + i * lh + (1 - a) * 24, a)
     # button
     a = ease((te - 0.25) / 0.30)
-    bx0, by0, _, _ = BUTTON
+    bx0, by0, _, _ = L['button']
     paste(card, G['button'], bx0 - 40, by0 - 40, a, 0.92 + 0.08 * a)
     if guides:
         card.alpha_composite(G['guides'])
     return np.asarray(card.convert('RGB'), dtype=np.float32) / 255.0
 
 
-def grade_small(img):
-    a = np.asarray(img, dtype=np.float32) / 255.0
-    a = a * np.array([1.035, 1.0, 0.94], np.float32)
-    return np.clip(0.5 + (a - 0.5) * 1.05, 0, 1)
-
-
-def render_frame(G, clip, plan, t, guides=False):
-    S = plan['shots']
+def render_frame(G, clip, P, t, guides=False):
+    S = P['shots']
     hook, pay, wide = S['hook'], S['payoff'], S['wide']
     hook['len'], pay['len'], wide['len'] = T_PAY - T_HOOK, T_WIDE - T_PAY, T_END - T_WIDE
 
@@ -358,11 +381,10 @@ def render_frame(G, clip, plan, t, guides=False):
     elif t < T_END + XF_END / 2:
         img = shot_frame(clip, wide, t, T_WIDE)
         if t > T_END - XF_END / 2:
-            img = mix(img, end_card(G, clip, plan, t, guides), t, T_END, XF_END)
+            img = mix(img, end_card(G, clip, P, t, guides), t, T_END, XF_END)
     else:
-        img = end_card(G, clip, plan, t, guides)
+        img = end_card(G, clip, P, t, guides)
 
-    # readability scrims under white type (fade with their text)
     def vis(t_in, t_out, fin=0.0, fout=0.12):
         if t < t_in or t > t_out:
             return 0.0
@@ -371,42 +393,46 @@ def render_frame(G, clip, plan, t, guides=False):
 
     a_hook = vis(-1, T_PAY + 0.02, 0, 0.14)
     a_pay = vis(T_PAY + 0.02, T_WIDE + 0.03, 0.16, 0.12)
-    hook_y, pay_y = plan['text_y']['hook'], plan['text_y']['payoff']
+    ty = P['text_y']
     if a_hook > 0:
-        img = img * (1 - (1 - scrim(hook_y, 230, 0.32)) * a_hook)
+        img = img * (1 - (1 - scrim(ty['hook'], 230, 0.32)) * a_hook)
     if a_pay > 0:
-        img = img * (1 - (1 - scrim(pay_y, 260, 0.32)) * a_pay)
+        img = img * (1 - (1 - scrim(ty['payoff'], 260, 0.32)) * a_pay)
 
     out = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).convert('RGBA')
+    ox = L['text_cx'] - W / 2   # text blocks are centred on a W-wide canvas
 
     # --- type ---
     if a_hook > 0:  # on screen from frame 0; tiny settle
         sc = 1.0 + 0.03 * (1 - ease(t / 0.35))
-        L = G['hook']
-        paste(out, L, 0, hook_y - L.size[1] / 2, a_hook, sc)
+        Lh = G['hook']
+        paste(out, Lh, ox, ty['hook'] - Lh.size[1] / 2, a_hook, sc)
     if a_pay > 0:
-        L = G['pay']
-        top = pay_y - L.size[1] / 2 + (1 - ease((t - T_PAY) / 0.25)) * 26
-        paste(out, L, 0, top, a_pay)
+        Lp = G['pay']
+        top = ty['payoff'] - Lp.size[1] / 2 + (1 - ease((t - T_PAY) / 0.25)) * 26
+        paste(out, Lp, ox, top, a_pay)
         hlL, (hx, hy) = G['pay_hl']
         k = ease((t - T_PAY - 0.20) / 0.22)       # "HERE" pops in on its own beat
         if k > 0:
-            paste(out, hlL, hx, top + hy, a_pay * min(1, k * 1.6), 0.82 + 0.18 * k + 0.05 * np.sin(np.pi * k))
+            paste(out, hlL, ox + hx, top + hy, a_pay * min(1, k * 1.6), 0.82 + 0.18 * k + 0.05 * np.sin(np.pi * k))
     a_pan = vis(T_WIDE + 0.06, T_END + 0.02, 0.22, 0.16)
     if a_pan > 0:
-        P = G['panel']
-        py = plan['text_y']['panel'] - P.size[1] / 2 + (1 - ease((t - T_WIDE - 0.06) / 0.3)) * 36
-        paste(out, P, (W - P.size[0]) / 2, py, a_pan)
+        Pn = G['panel']
+        py = ty['panel'] - Pn.size[1] / 2 + (1 - ease((t - T_WIDE - 0.06) / 0.3)) * 36
+        paste(out, Pn, L['panel_cx'] - Pn.size[0] / 2, py, a_pan)
     return out.convert('RGB')
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('plan'); ap.add_argument('out')
-    ap.add_argument('--stills'); ap.add_argument('--music'); ap.add_argument('--music-offset', type=float, default=0)
+    ap.add_argument('--aspect', default='16x9', choices=list(LAYOUTS))
+    ap.add_argument('--stills'); ap.add_argument('--music')
     ap.add_argument('--guides', action='store_true')
     a = ap.parse_args()
+    set_layout(a.aspect)
     plan = json.load(open(a.plan))
+    P = plan['layouts'][a.aspect]
     src = plan['src'] if os.path.isabs(plan['src']) else os.path.join(os.path.dirname(os.path.abspath(a.plan)), plan['src'])
     clip = Clip(src)
     G = build_graphics(a.guides)
@@ -414,29 +440,30 @@ def main():
         for s in a.stills.split(','):
             t = float(s)
             p = f'{a.out}_{t:05.2f}.png'
-            render_frame(G, clip, plan, t, a.guides).save(p); print(p)
+            render_frame(G, clip, P, t, a.guides).save(p); print(p)
         return
     tmp = a.out + '.video.mp4'
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                            '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
-                            '-r', str(FPS), tmp], stdin=subprocess.PIPE)
+                            '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     for i in range(N):
-        enc.stdin.write(render_frame(G, clip, plan, i / FPS, a.guides).tobytes())
+        enc.stdin.write(render_frame(G, clip, P, i / FPS, a.guides).tobytes())
         if i % 30 == 0:
             print(f'frame {i}/{N}', flush=True)
     enc.stdin.close(); enc.wait()
-    V = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-profile:v', 'high']
+    dar = '16:9' if W > H else '9:16'
+    V = ['-vf', 'setsar=1', '-aspect', dar, '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '16M', '-bufsize', '32M',
+         '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', str(FPS)]
+    outs = [('Silent', ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'], f'atrim=0:{DUR}')]
     if a.music:
-        aud = ['-ss', str(a.music_offset), '-i', a.music]
-        af = ['-af', f'apad,atrim=0:{DUR},afade=t=in:d=0.3,afade=t=out:st={DUR - 0.8}:d=0.8,volume=0.8']
-    else:
-        aud = ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']
-        af = ['-af', f'atrim=0:{DUR}']
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp] + aud + ['-map', '0:v', '-map', '1:a'] + V +
-                   ['-c:a', 'aac', '-b:a', '192k'] + af + ['-t', f'{DUR}', '-movflags', '+faststart', a.out], check=True)
+        outs.insert(0, ('Sound', ['-i', a.music], f'apad,atrim=0:{DUR}'))
+    for tag, aud, af in outs:
+        out = f'{a.out}_{a.aspect}_7s_{tag}.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp] + aud + ['-map', '0:v', '-map', '1:a'] + V +
+                       ['-c:a', 'aac', '-b:a', '192k', '-af', af, '-t', f'{DUR}', '-movflags', '+faststart', out], check=True)
+        print(out, subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
+                                   'stream=width,height,display_aspect_ratio,nb_read_frames:format=duration', '-of', 'compact', out],
+                                  capture_output=True, text=True).stdout.replace('\n', ' '))
     os.remove(tmp)
-    print(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
-                          'stream=nb_read_frames:format=duration', '-of', 'compact', a.out], capture_output=True, text=True).stdout)
 
 
 if __name__ == '__main__':

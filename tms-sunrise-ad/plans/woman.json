@@ -1,12 +1,125 @@
 {
-  "version": "A - Woman",
-  "src": "../footage/woman_sunflower_3417634001.mov",
-  "_src_note": "Shutterstock 3417634001 (licensed, 1920x1080 25p). Eyes closed 0-5 s, opens eyes into a smile ~6-10 s.",
-  "shots": {
-    "hook":   {"ss": 0.4, "cx": 880, "cy": 330, "fx": 0.58, "fy": 0.34, "z": [1.30, 1.40]},
-    "payoff": {"ss": 6.2, "cx": 880, "cy": 330, "fx": 0.58, "fy": 0.34, "z": [1.40, 1.46]},
-    "wide":   {"ss": 8.6, "cx": 820, "cy": 540, "fx": 0.50, "fy": 0.50, "z": [1.00, 1.06], "flare": [60, 520, 420, 0.38]}
+ "version": "A - Woman",
+ "src": "../footage/woman_sunflower_3417634001.mov",
+ "_src_note": "Shutterstock 3417634001 (licensed, 1920x1080 25p). Eyes closed 0-5 s, opens eyes into a smile ~6-10 s.",
+ "layouts": {
+  "16x9": {
+   "shots": {
+    "hook": {
+     "ss": 0.4,
+     "cx": 880,
+     "cy": 330,
+     "fx": 0.72,
+     "fy": 0.4,
+     "z": [
+      1.55,
+      1.65
+     ]
+    },
+    "payoff": {
+     "ss": 6.2,
+     "cx": 880,
+     "cy": 330,
+     "fx": 0.72,
+     "fy": 0.4,
+     "z": [
+      1.65,
+      1.72
+     ]
+    },
+    "wide": {
+     "ss": 8.6,
+     "cx": 960,
+     "cy": 540,
+     "fx": 0.5,
+     "fy": 0.5,
+     "z": [
+      1.0,
+      1.05
+     ],
+     "flare": [
+      60,
+      280,
+      520,
+      0.35
+     ]
+    }
+   },
+   "endcard": {
+    "ss": 8.0,
+    "cx": 880,
+    "cy": 360,
+    "fx": 0.5,
+    "fy": 0.36,
+    "z": [
+     1.45,
+     1.5
+    ]
+   },
+   "text_y": {
+    "hook": 540,
+    "payoff": 540,
+    "panel": 860
+   }
   },
-  "endcard": {"ss": 8.0, "cx": 880, "cy": 330, "fx": 0.52, "fy": 0.36, "z": [1.30, 1.36]},
-  "text_y": {"hook": 1230, "payoff": 1230, "panel": 1260}
+  "9x16": {
+   "shots": {
+    "hook": {
+     "ss": 0.4,
+     "cx": 880,
+     "cy": 330,
+     "fx": 0.58,
+     "fy": 0.34,
+     "z": [
+      1.3,
+      1.4
+     ]
+    },
+    "payoff": {
+     "ss": 6.2,
+     "cx": 880,
+     "cy": 330,
+     "fx": 0.58,
+     "fy": 0.34,
+     "z": [
+      1.4,
+      1.46
+     ]
+    },
+    "wide": {
+     "ss": 8.6,
+     "cx": 820,
+     "cy": 540,
+     "fx": 0.5,
+     "fy": 0.5,
+     "z": [
+      1.0,
+      1.06
+     ],
+     "flare": [
+      60,
+      520,
+      420,
+      0.38
+     ]
+    }
+   },
+   "endcard": {
+    "ss": 8.0,
+    "cx": 880,
+    "cy": 330,
+    "fx": 0.52,
+    "fy": 0.36,
+    "z": [
+     1.3,
+     1.36
+    ]
+   },
+   "text_y": {
+    "hook": 1230,
+    "payoff": 1230,
+    "panel": 1260
+   }
+  }
+ }
 }
