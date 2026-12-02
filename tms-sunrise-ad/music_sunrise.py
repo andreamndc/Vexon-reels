@@ -9,11 +9,15 @@ Usage: python3 music_sunrise.py out.wav"""
 import sys, wave
 import numpy as np
 
-SR, DUR = 48000, 7.0
+import os
+SR = 48000
+E = lambda k, d: float(os.environ.get(k, d))
+DUR = E('CUE_DUR', 7.0)
 n = int(SR * DUR)
 t = np.arange(n) / SR
 rng = np.random.default_rng(3)
-T_TURN, T_BEN, T_END = 1.6, 2.8, 5.0
+T_TURN, T_BEN, T_MID, T_END = E('CUE_TURN', 1.6), E('CUE_BEN', 2.8), E('CUE_MID', 3.9), E('CUE_END', 5.0)
+T_FLIP = E('CUE_FLIP', -1)  # optional sparkle bells (e.g. a number flip)
 
 
 def hz(m):
@@ -111,7 +115,7 @@ CH = {  # pad / block-chord voicings
     'Eb7': [39, 51, 55, 62, 67],         # Ebmaj7 (Eb G D G)
     'BbE': [46, 53, 58, 62, 65, 70],     # Bb resolve
 }
-sections = [(0.0, T_TURN, 'Eb'), (T_TURN, T_BEN, 'Bb'), (T_BEN, 3.9, 'Gm'), (3.9, T_END, 'Eb7'), (T_END, DUR, 'BbE')]
+sections = [(0.0, T_TURN, 'Eb'), (T_TURN, T_BEN, 'Bb'), (T_BEN, T_MID, 'Gm'), (T_MID, T_END, 'Eb7'), (T_END, DUR, 'BbE')]
 
 pad = np.zeros((n, 2))
 for s0, s1, c in sections:
@@ -128,7 +132,7 @@ pad *= 0.045
 
 keys = np.zeros((n, 2))
 # block chords: struck slow and soft (like the TMS sample), muffled at first
-for st, c, v in [(0.0, 'Eb', 0.5), (0.8, 'Eb', 0.38), (T_TURN, 'Bb', 0.55), (T_BEN, 'Gm', 0.5), (3.9, 'Eb7', 0.45), (T_END, 'BbE', 0.62)]:
+for st, c, v in [(0.0, 'Eb', 0.5), (0.8, 'Eb', 0.38), (T_TURN, 'Bb', 0.55), (T_BEN, 'Gm', 0.5), (T_MID, 'Eb7', 0.45), (T_END, 'BbE', 0.62)]:
     for j, m in enumerate(CH[c][1:]):
         add(keys, felt_piano(m, v * (0.9 if j == 0 else 0.7), 3.2, bright=0.6 if st < T_TURN else 1.0), st + j * 0.012, pan=(j - 2) * 0.18)
 for c in range(2):
@@ -140,7 +144,7 @@ STEP = 0.2 * 2  # 0.4 s per note
 pat = {'Bb': [70, 74, 77, 74], 'Gm': [74, 77, 79, 82], 'Eb7': [74, 79, 82, 86]}
 tt0 = T_TURN; i = 0
 while tt0 < T_END - 0.05:
-    c = 'Bb' if tt0 < T_BEN else ('Gm' if tt0 < 3.9 else 'Eb7')
+    c = 'Bb' if tt0 < T_BEN else ('Gm' if tt0 < T_MID else 'Eb7')
     m = pat[c][i % 4]
     v = 0.30 + 0.12 * (tt0 - T_TURN) / (T_END - T_TURN)
     add(ost, felt_piano(m, v, 1.8), tt0, pan=0.35 if i % 2 else -0.25)
@@ -155,6 +159,9 @@ add(fx, riser(0.6, 0.10), T_END - 0.6)
 add(fx, sub_boom(0.32), T_BEN)
 add(fx, sub_boom(0.50), T_END)
 add(fx, bell(94, 0.12, 2.0), T_END, pan=0.3)
+if T_FLIP > 0:
+    for j, m in enumerate([89, 94, 98]):
+        add(fx, bell(m, 0.07, 1.6), T_FLIP + j * 0.06, pan=-0.4 + 0.4 * j)
 add(fx, bell(89, 0.08, 1.8), T_END + 0.4, pan=-0.3)
 
 music = pad + keys * 0.9 + ost * 0.8
