@@ -1,46 +1,57 @@
 <template>
 <style>
   #root { position:absolute; inset:0; overflow:hidden; font-family:'Inter', sans-serif; }
-  .bg { position:absolute; inset:-10%; }
-  .eyebrow { position:absolute; left:120px; font-size:28px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; }
-  .h { position:absolute; left:120px; width:740px; font-weight:700; letter-spacing:-0.025em; line-height:1.08; }
+  .bg { position:absolute; inset:0; }
+  .aster { position:absolute; }
+  .aster svg { display:block; }
   .w { display:inline-block; }
+  .caps { text-transform:uppercase; font-weight:900; letter-spacing:-0.025em; line-height:0.94; }
+  .stars { letter-spacing:0.18em; }
 
-  #texas-bg { background:
-      radial-gradient(60% 40% at 85% 12%, rgba(94,75,240,0.55), transparent 70%),
-      radial-gradient(50% 35% at 0% 95%, rgba(110,231,199,0.14), transparent 70%),
-      linear-gradient(170deg, #23205F 0%, #1C1A33 55%, #13121F 100%); }
-  #texas-eb { top:296px; color:#6EE7C7; }
-  #texas-h { top:346px; color:#fff; font-size:84px; }
+  #texas-bg { background: radial-gradient(70% 45% at 80% 0%, rgba(94,75,240,0.55), transparent 70%),
+      radial-gradient(60% 40% at 10% 100%, rgba(110,231,199,0.10), transparent 70%),
+      linear-gradient(175deg, #3A2F8F 0%, #2B2470 50%, #1E1A55 100%); }
+  #texas-frame { position:absolute; left:36px; top:250px; width:1008px; height:1060px; border-radius:46px; overflow:hidden;
+      border:5px solid rgba(255,255,255,0.95); background:#111; box-shadow:0 30px 80px rgba(10,6,40,0.55); }
+  #texas-cam { position:absolute; inset:0; transform-origin:50% 64%; }
+  #texas-vid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #texas-shade { position:absolute; left:0; right:0; top:0; height:58%;
+      background:linear-gradient(180deg, rgba(30,26,85,0.92) 0%, rgba(30,26,85,0.65) 45%, rgba(30,26,85,0) 100%); }
+  #texas-h { position:absolute; left:90px; top:300px; width:820px; color:#fff; font-size:88px; }
   #texas-h .hl { color:#6EE7C7; }
-  #texas-card { position:absolute; left:120px; top:750px; width:840px; height:820px; border-radius:40px;
-      overflow:hidden; border:5px solid rgba(255,255,255,0.92); background:#0d0c18;
-      box-shadow:0 40px 90px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.08); }
-  #texas-cam { position:absolute; inset:0; transform-origin:52% 38%; }
-  #texas-vid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 80%; }
-  .chip { display:inline-block; padding:12px 22px; border-radius:999px; font-size:30px; font-weight:700; letter-spacing:0.01em; }
+  .pill { position:absolute; border-radius:999px; font-weight:800; font-size:30px; letter-spacing:0.06em; text-transform:uppercase; padding:14px 30px; }
 </style>
-<div id="root" data-composition-id="texas" data-width="1080" data-height="1920" data-layout-allow-overflow>
+<div id="root" data-composition-id="texas" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
   <div class="bg" id="texas-bg"></div>
-  <div class="eyebrow" id="texas-eb">— His biggest concern</div>
-  <div class="h" id="texas-h"><span class="w" id="texas-w0">Would</span> <span class="w" id="texas-w1">it</span> <span class="w" id="texas-w2">work</span> <span class="w" id="texas-w3">in</span> <span class="w hl" id="texas-w4">Texas?</span></div>
-  <div id="texas-pills" style="position:absolute;left:120px;top:540px;display:flex;gap:14px;"><span class="chip" id="texas-p1" style="background:rgba(255,255,255,0.12);color:#fff;border:2px solid rgba(255,255,255,0.35)">Texas climate</span><span class="chip" id="texas-p2" style="background:rgba(255,255,255,0.12);color:#fff;border:2px solid rgba(255,255,255,0.35)">≠ California</span></div>
-  <div id="texas-card">
+  <div id="texas-frame">
     <div id="texas-cam">
-      <video id="texas-vid" class="clip" src="assets/khan.mp4" muted playsinline
+      <video id="texas-vid" class="clip" src="assets/khan_wide.mp4" muted playsinline
         data-start="0" data-duration="6.7" data-media-start="18.4" data-track-index="0"></video>
     </div>
+    <div id="texas-shade"></div>
   </div>
+  <div class="caps" id="texas-h"><span class="w" id="texas-w0">Would</span> <span class="w" id="texas-w1">it</span> <span class="w" id="texas-w2">work</span> <span class="w" id="texas-w3">in</span> <span class="w hl" id="texas-w4">Texas?</span></div>
+  <div class="pill" id="texas-p1" style="left:90px;top:520px;background:#6EE7C7;color:#1B1740;">Texas climate</div><div class="pill" id="texas-p2" style="left:440px;top:520px;background:rgba(43,36,112,0.55);color:#fff;border:3px solid #fff;">≠ California</div>
+  <div class="aster" id="texas-a1" style="left:900px;top:175px;width:130px;height:130px"><svg viewBox="-50 -50 100 100" width="130" height="130"><g fill="#6EE7C7"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
+  <div class="aster" id="texas-a2" style="left:30px;top:1240px;width:100px;height:100px"><svg viewBox="-50 -50 100 100" width="100" height="100"><g fill="#A99BFA"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#texas-eb",{opacity:0,x:-24},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.05);
-  tl.fromTo("#texas-h .w",{opacity:0,y:46},{opacity:1,y:0,duration:0.55,ease:"power3.out",stagger:0.055},0.1);
-  tl.fromTo("#texas-bg",{x:0,y:0},{x:-40,y:30,duration:6.7,ease:"none"},0);
-  tl.fromTo("#texas-cam",{scale:1.0},{scale:1.05,duration:2.88,ease:"none"},0);
-  tl.set("#texas-cam",{scale:1.22},2.88);
-  tl.to("#texas-cam",{scale:1.27,duration:3.82,ease:"none"},2.88);
-  tl.fromTo("#texas-p1",{opacity:0,y:16},{opacity:1,y:0,duration:0.4,ease:"power3.out"},2.88);tl.fromTo("#texas-p2",{opacity:0,y:16},{opacity:1,y:0,duration:0.4,ease:"power3.out"},4.36);
+    tl.fromTo("#texas-h .w",{opacity:0,y:50,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)",stagger:0.06},0.05);
+  tl.fromTo("#texas-a1",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#texas-a1",{rotation:40,duration:6.7,ease:"none"},0);
+  tl.fromTo("#texas-a2",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#texas-a2",{rotation:-30,duration:6.7,ease:"none"},0);
+  tl.set("#texas-cam",{scale:1.0},0);
+  tl.set("#texas-cam",{scale:1.2},0.22);
+  tl.set("#texas-cam",{scale:1.0},0.92);
+  tl.set("#texas-cam",{scale:1.2},2.88);
+  tl.set("#texas-cam",{scale:1.0},4.12);
+  tl.set("#texas-cam",{scale:1.2},4.98);
+  tl.set("#texas-cam",{scale:1.0},5.7);
+  tl.set("#texas-cam",{scale:1.45},2.88);
+  tl.to("#texas-cam",{scale:1.33,duration:0.3,ease:"power2.out"},2.93);
+  tl.set("#texas-cam",{scale:1.3},4.36);
+  tl.to("#texas-cam",{scale:1.18,duration:0.3,ease:"power2.out"},4.41);
+  tl.fromTo("#texas-p1",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},2.88);tl.fromTo("#texas-p2",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},4.36);
   window.__timelines["texas"] = tl;
 </script>
 </template>

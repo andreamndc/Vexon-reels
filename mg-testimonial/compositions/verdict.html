@@ -1,45 +1,52 @@
 <template>
 <style>
   #root { position:absolute; inset:0; overflow:hidden; font-family:'Inter', sans-serif; }
-  .bg { position:absolute; inset:-10%; }
-  .eyebrow { position:absolute; left:120px; font-size:28px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; }
-  .h { position:absolute; left:120px; width:740px; font-weight:700; letter-spacing:-0.025em; line-height:1.08; }
+  .bg { position:absolute; inset:0; }
+  .aster { position:absolute; }
+  .aster svg { display:block; }
   .w { display:inline-block; }
+  .caps { text-transform:uppercase; font-weight:900; letter-spacing:-0.025em; line-height:0.94; }
+  .stars { letter-spacing:0.18em; }
 
-  #verdict-bg { background:
-      radial-gradient(60% 40% at 85% 12%, rgba(94,75,240,0.55), transparent 70%),
-      radial-gradient(50% 35% at 0% 95%, rgba(110,231,199,0.14), transparent 70%),
-      linear-gradient(170deg, #23205F 0%, #1C1A33 55%, #13121F 100%); }
-  #verdict-eb { top:296px; color:#6EE7C7; }
-  #verdict-h { top:346px; color:#fff; font-size:84px; }
+  #verdict-bg { background: radial-gradient(70% 45% at 80% 0%, rgba(94,75,240,0.55), transparent 70%),
+      radial-gradient(60% 40% at 10% 100%, rgba(110,231,199,0.10), transparent 70%),
+      linear-gradient(175deg, #3A2F8F 0%, #2B2470 50%, #1E1A55 100%); }
+  #verdict-frame { position:absolute; left:36px; top:250px; width:1008px; height:1060px; border-radius:46px; overflow:hidden;
+      border:5px solid rgba(255,255,255,0.95); background:#111; box-shadow:0 30px 80px rgba(10,6,40,0.55); }
+  #verdict-cam { position:absolute; inset:0; transform-origin:50% 64%; }
+  #verdict-vid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #verdict-shade { position:absolute; left:0; right:0; top:0; height:58%;
+      background:linear-gradient(180deg, rgba(30,26,85,0.92) 0%, rgba(30,26,85,0.65) 45%, rgba(30,26,85,0) 100%); }
+  #verdict-h { position:absolute; left:90px; top:300px; width:820px; color:#fff; font-size:88px; }
   #verdict-h .hl { color:#6EE7C7; }
-  #verdict-card { position:absolute; left:120px; top:750px; width:840px; height:820px; border-radius:40px;
-      overflow:hidden; border:5px solid rgba(255,255,255,0.92); background:#0d0c18;
-      box-shadow:0 40px 90px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.08); }
-  #verdict-cam { position:absolute; inset:0; transform-origin:52% 38%; }
-  #verdict-vid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 80%; }
-  .chip { display:inline-block; padding:12px 22px; border-radius:999px; font-size:30px; font-weight:700; letter-spacing:0.01em; }
+  .pill { position:absolute; border-radius:999px; font-weight:800; font-size:30px; letter-spacing:0.06em; text-transform:uppercase; padding:14px 30px; }
 </style>
-<div id="root" data-composition-id="verdict" data-width="1080" data-height="1920" data-layout-allow-overflow>
+<div id="root" data-composition-id="verdict" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
   <div class="bg" id="verdict-bg"></div>
-  <div class="eyebrow" id="verdict-eb">— The verdict</div>
-  <div class="h" id="verdict-h"><span class="w" id="verdict-w0">“We</span> <span class="w" id="verdict-w1">really</span> <span class="w hl" id="verdict-w2">appreciate</span> <span class="w" id="verdict-w3">it.”</span></div>
-  
-  <div id="verdict-card">
+  <div id="verdict-frame">
     <div id="verdict-cam">
-      <video id="verdict-vid" class="clip" src="assets/khan.mp4" muted playsinline
+      <video id="verdict-vid" class="clip" src="assets/khan_wide.mp4" muted playsinline
         data-start="0" data-duration="4.1" data-media-start="25.1" data-track-index="0"></video>
     </div>
+    <div id="verdict-shade"></div>
   </div>
+  <div class="caps" id="verdict-h"><span class="w" id="verdict-w0">They</span> <span class="w hl" id="verdict-w1">helped</span> <span class="w" id="verdict-w2">us</span> <span class="w" id="verdict-w3">a</span> <span class="w" id="verdict-w4">lot.</span></div>
+  <div id="verdict-stars" class="stars" style="position:absolute;left:96px;top:500px;color:#6EE7C7;font-size:52px;">★★★★★</div>
+  <div class="aster" id="verdict-a1" style="left:900px;top:175px;width:130px;height:130px"><svg viewBox="-50 -50 100 100" width="130" height="130"><g fill="#6EE7C7"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
+  <div class="aster" id="verdict-a2" style="left:30px;top:1240px;width:100px;height:100px"><svg viewBox="-50 -50 100 100" width="100" height="100"><g fill="#A99BFA"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#verdict-eb",{opacity:0,x:-24},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.05);
-  tl.fromTo("#verdict-h .w",{opacity:0,y:46},{opacity:1,y:0,duration:0.55,ease:"power3.out",stagger:0.055},0.1);
-  tl.fromTo("#verdict-bg",{x:0,y:0},{x:-40,y:30,duration:4.1,ease:"none"},0);
-  tl.fromTo("#verdict-cam",{scale:1.0},{scale:1.05,duration:1.42,ease:"none"},0);
-  tl.set("#verdict-cam",{scale:1.22},1.42);
-  tl.to("#verdict-cam",{scale:1.27,duration:2.68,ease:"none"},1.42);
+    tl.fromTo("#verdict-h .w",{opacity:0,y:50,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)",stagger:0.06},0.05);
+  tl.fromTo("#verdict-a1",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#verdict-a1",{rotation:40,duration:4.1,ease:"none"},0);
+  tl.fromTo("#verdict-a2",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#verdict-a2",{rotation:-30,duration:4.1,ease:"none"},0);
+  tl.set("#verdict-cam",{scale:1.0},0);
+  tl.set("#verdict-cam",{scale:1.2},0.22);
+  tl.set("#verdict-cam",{scale:1.0},1.24);
+  tl.set("#verdict-cam",{scale:1.2},2.28);
+  tl.set("#verdict-cam",{scale:1.42},1.42);
+  tl.to("#verdict-cam",{scale:1.3,duration:0.3,ease:"power2.out"},1.47);
+  tl.fromTo("#verdict-stars",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2.4)"},1.42);
   window.__timelines["verdict"] = tl;
 </script>
 </template>
