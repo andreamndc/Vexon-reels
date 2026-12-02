@@ -38,6 +38,7 @@ FOOT = os.path.join(HERE, 'footage')
 SRC = dict(win='window_silhouette_1098930225.mov', close='closeup_smile_1022364673.mov',
            journal='journal_1099749393.mov', fw='fireworks_4234618945.mov')
 
+SHOW_LOGO = False      # client adds the logo in post
 TEXT_X = 1080          # left edge of the right-hand text column (shots 2-4)
 
 
@@ -385,7 +386,10 @@ def logo_row(out, G, t, x, y, t0, a=1.0):
     k = ease((t - t0) / 0.35)
     if k <= 0:
         return
-    paste(out, G['logo'], x - 20 + (1 - k) * 60, y - 20, a * k)
+    # logo circle left out on purpose: the client places the official CPS logo in this slot
+    # (128 x 128 px circle, top-left at x, y; see README)
+    if SHOW_LOGO:
+        paste(out, G['logo'], x - 20 + (1 - k) * 60, y - 20, a * k)
     k2 = ease((t - t0 - 0.08) / 0.35)
     tx = x + G['logo_D'] + 20 - 30 + (1 - k2) * 60
     paste(out, G['tag'], tx, y + G['logo_D'] / 2 - 62 - 30, a * k2)

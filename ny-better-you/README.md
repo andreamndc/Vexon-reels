@@ -16,5 +16,5 @@ python3 render_ny.py build/s --stills 1,1.6,3.8,5.6,7.6
 ```
 
 - **Footage:** licensed Shutterstock clips, not committed (`footage/`): 1098930225 (window), 4234618945 (fireworks), 1022364673 (close-up), 1099749393 (journal). 34990951 (mug) is unused.
-- **Logo:** `assets/cps_logo_from_ad.png` is cut, without changes, from the end frame of the client's own CPS TMS video ad. Replace it with the official file for the sharpest result.
+- **Logo:** not in the video; the client places the official CPS logo themselves. The slot is a 128×128 px circle with its top-left corner at **x 1080, y 250**, on screen from **0:04.1 to the end** (journal shot and end card), immediately left of "California's Top Psychiatric Practice". Set `SHOW_LOGO = True` in `render_ny.py` to burn in `assets/cps_logo_from_ad.png` instead.
 - **Music:** `music_cue.py` is the same original cinematic cue as the TMS ad, re-timed to this edit, with bells on the 6→7 flip.
