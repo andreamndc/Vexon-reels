@@ -11,13 +11,13 @@
   #meet-bg { background: radial-gradient(70% 45% at 80% 0%, rgba(94,75,240,0.55), transparent 70%),
       radial-gradient(60% 40% at 10% 100%, rgba(110,231,199,0.10), transparent 70%),
       linear-gradient(175deg, #3A2F8F 0%, #2B2470 50%, #1E1A55 100%); }
-  #meet-frame { position:absolute; left:70px; top:280px; width:940px; height:850px; border-radius:44px; overflow:hidden;
+  #meet-frame { position:absolute; left:70px; top:560px; width:940px; height:680px; border-radius:44px; overflow:hidden;
       border:5px solid rgba(255,255,255,0.95); background:#111; box-shadow:0 30px 80px rgba(10,6,40,0.55); }
-  #meet-cam { position:absolute; inset:0; transform-origin:50% 60%; }
-  #meet-vid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #meet-cam { position:absolute; inset:0; transform-origin:50% 66%; }
+  #meet-vid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 100%; }
   #meet-shade { position:absolute; left:0; right:0; top:0; height:58%;
       background:linear-gradient(180deg, rgba(30,26,85,0.92) 0%, rgba(30,26,85,0.65) 45%, rgba(30,26,85,0) 100%); }
-  #meet-h { position:absolute; left:112px; top:326px; width:760px; color:#fff; font-size:84px; }
+  #meet-h { position:absolute; left:80px; top:300px; width:900px; color:#fff; font-size:84px; }
   #meet-h .hl { color:#6EE7C7; }
   .pill { position:absolute; border-radius:999px; font-weight:800; font-size:30px; letter-spacing:0.06em; text-transform:uppercase; padding:14px 30px; }
 </style>
@@ -28,20 +28,19 @@
       <video id="meet-vid" class="clip" src="assets/khan_wide.mp4" muted playsinline
         data-start="0" data-duration="6.4" data-media-start="2.6" data-track-index="0"></video>
     </div>
-    <div id="meet-shade"></div>
   </div>
   <div class="caps" id="meet-h"><span class="w" id="meet-w0">Meet</span> <span class="w" id="meet-w1">Dr.</span> <span class="w" id="meet-w2">M.A.</span> <span class="w hl" id="meet-w3">Khan</span></div>
-  <div class="pill" id="meet-p" data-var-text="practice" style="left:112px;top:520px;background:rgba(43,36,112,0.55);color:#fff;border:3px solid #6EE7C7;">Austin MB Health</div><div id="meet-stars" class="stars" style="position:absolute;left:118px;top:608px;color:#6EE7C7;font-size:40px;">★★★★★</div>
+  <div class="pill" id="meet-p" data-var-text="practice" style="left:80px;top:470px;background:rgba(43,36,112,0.55);color:#fff;border:3px solid #6EE7C7;">Austin MB Health</div><div id="meet-stars" class="stars" style="position:absolute;left:500px;top:476px;color:#6EE7C7;font-size:40px;">★★★★★</div>
   
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
     tl.fromTo("#meet-h .w",{opacity:0,y:50,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)",stagger:0.06},0.05);
-  tl.set("#meet-cam",{scale:1.0},0);
-  tl.set("#meet-cam",{scale:1.2},0.25);
-  tl.set("#meet-cam",{scale:1.0},1.22);
-  tl.set("#meet-cam",{scale:1.2},3.96);
-  tl.set("#meet-cam",{scale:1.0},5.06);
+  tl.set("#meet-cam",{scale:1.18},0);
+  tl.set("#meet-cam",{scale:1.34},0.25);
+  tl.set("#meet-cam",{scale:1.18},1.22);
+  tl.set("#meet-cam",{scale:1.34},3.96);
+  tl.set("#meet-cam",{scale:1.18},5.06);
   tl.fromTo("#meet-p",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},0.5);tl.fromTo("#meet-stars",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4,ease:"power3.out"},0.75);
   window.__timelines["meet"] = tl;
 </script>
