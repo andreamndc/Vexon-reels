@@ -17,8 +17,8 @@
 </style>
 <div id="root" data-composition-id="question" data-width="1080" data-height="1920" data-layout-allow-overflow>
   <div class="bg" id="question-bg"></div>
-  <div class="aster" id="question-a1" style="left:870px;top:300px;width:120px;height:120px"><svg viewBox="-50 -50 100 100" width="120" height="120"><g fill="#5E4BF0"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
-  <div class="aster" id="question-a2" style="left:80px;top:1120px;width:110px;height:110px"><svg viewBox="-50 -50 100 100" width="110" height="110"><g fill="#A99BFA"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
+  
+  
   <div id="question-stack">
     <div id="question-eb">The big question</div>
     <div class="ser"><span class="w" id="q-w0">Would</span> <span class="w" id="q-w1">we</span> <span class="w" id="q-w2">be</span></div><div class="caps bold"><span class="w" id="q-w3">successful?</span></div><div class="ser"><span class="w" id="q-w4">Would</span> <span class="w" id="q-w5">we</span> <span class="w hl" id="q-w6">not</span> <span class="w" id="q-w7">be</span></div><div class="caps bold"><span class="w" id="q-w8">successful?</span></div>
@@ -27,8 +27,8 @@
 <script>
   const tl = gsap.timeline({ paused: true });
   tl.fromTo("#question-eb",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},0.02);
-  tl.fromTo("#question-a1",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#question-a1",{rotation:40,duration:4.0,ease:"none"},0);
-  tl.fromTo("#question-a2",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#question-a2",{rotation:-30,duration:4.0,ease:"none"},0);
+  
+  
     tl.fromTo("#q-w0",{opacity:0,y:40},{opacity:1,y:0,duration:0.3,ease:"back.out(1.8)"},1.15);
   tl.fromTo("#q-w1",{opacity:0,y:40},{opacity:1,y:0,duration:0.3,ease:"back.out(1.8)"},1.23);
   tl.fromTo("#q-w2",{opacity:0,y:40},{opacity:1,y:0,duration:0.3,ease:"back.out(1.8)"},1.33);

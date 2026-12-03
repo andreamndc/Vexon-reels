@@ -22,8 +22,8 @@
 </style>
 <div id="root" data-composition-id="end" data-width="1080" data-height="1920" data-layout-allow-overflow>
   <div class="bg" id="end-bg"></div>
-  <div class="aster" id="end-a1" style="left:850px;top:300px;width:140px;height:140px"><svg viewBox="-50 -50 100 100" width="140" height="140"><g fill="#6EE7C7"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
-  <div class="aster" id="end-a2" style="left:870px;top:1110px;width:110px;height:110px"><svg viewBox="-50 -50 100 100" width="110" height="110"><g fill="#A99BFA"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
+  
+  
   <div id="end-stack">
     <div class="caps" id="end-h"><span class="w" id="end-w0">Ready</span> <span class="w" id="end-w1">to</span> <span class="w" id="end-w2">be</span> <span class="w" id="end-w3">our</span> <span class="w" id="end-w4">next</span> <span class="w hl" id="end-w5">success</span> <span class="w hl" id="end-w6">story?</span></div>
     <div id="end-sub">Marketing that actually works for your practice.</div>
@@ -33,8 +33,8 @@
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo("#end-a1",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#end-a1",{rotation:40,duration:4.6,ease:"none"},0);
-  tl.fromTo("#end-a2",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#end-a2",{rotation:-30,duration:4.6,ease:"none"},0);
+  
+  
   tl.fromTo("#end-h .w",{opacity:0,y:50,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)",stagger:0.07},0.1);
   tl.fromTo("#end-sub",{opacity:0,y:20},{opacity:1,y:0,duration:0.45,ease:"power3.out"},1.0);
   tl.fromTo("#end-pill",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.45,ease:"back.out(2)"},1.25);

@@ -32,12 +32,11 @@
   </div>
   <div class="caps" id="worry-h"><span class="w" id="worry-w0">Worried</span> <span class="w" id="worry-w1">about</span> <span class="w hl" id="worry-w2">spending</span> <span class="w hl" id="worry-w3">money?</span></div>
   
-  <div class="aster" id="worry-a1" style="left:905px;top:274px;width:100px;height:100px"><svg viewBox="-50 -50 100 100" width="100" height="100"><g fill="#6EE7C7"><path transform="rotate(0)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(45)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(90)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(135)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(180)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(225)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(270)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/><path transform="rotate(315)" d="M0,-6 C5,-20 7,-38 0,-47 C-7,-38 -5,-20 0,-6Z"/></g></svg></div>
+  
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
     tl.fromTo("#worry-h .w",{opacity:0,y:50,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)",stagger:0.06},0.05);
-  tl.fromTo("#worry-a1",{rotation:0,scale:0},{scale:1,duration:0.5,ease:"back.out(2.2)"},0.1);tl.to("#worry-a1",{rotation:40,duration:5.4,ease:"none"},0);
   tl.set("#worry-cam",{scale:1.0},0);
   tl.set("#worry-cam",{scale:1.2},0.1);
   tl.set("#worry-cam",{scale:1.0},1.02);
