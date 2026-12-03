@@ -30,14 +30,13 @@
     </div>
   </div>
   <div class="caps" id="marina-h"><span class="w hl" id="marina-w0">Results</span> <span class="w" id="marina-w1">are</span> <span class="w" id="marina-w2">our</span> <span class="w" id="marina-w3">whole</span> <span class="w" id="marina-w4">goal.</span></div>
-  <div class="pill" id="marina-p" style="left:80px;top:470px;background:#5E4BF0;color:#fff;">Marina from MG Media</div>
+  
   
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
     tl.fromTo("#marina-h .w",{opacity:0,y:50,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)",stagger:0.06},0.05);
   tl.set("#marina-cam",{scale:1.0},0);
-  tl.fromTo("#marina-p",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},0.4);
   window.__timelines["marina"] = tl;
 </script>
 </template>
