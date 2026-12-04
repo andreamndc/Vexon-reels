@@ -25,7 +25,7 @@
       position: absolute;
       left: 65px;
       right: 65px;
-      top: 280px;
+      top: 430px;
       text-align: center;
       color: #fff;
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
@@ -66,7 +66,7 @@
       right: 0;
       margin: 0 auto;
       width: 800px;
-      top: 290px;
+      top: 450px;
       padding: 20px 32px 20px 20px;
       display: flex;
       align-items: center;
@@ -136,7 +136,7 @@
       <div id="of-meet-place"><span data-var-text="meet-place">in Riverside</span><span style="font-family: 'NG Emoji'">👀</span></div>
     </div>
 
-    <div id="of-card-1" class="of-card clip" data-start="1.1" data-duration="2.0" style="top: 535px">
+    <div id="of-card-1" class="of-card clip" data-start="1.1" data-duration="2.0" style="top: 690px">
       <div class="of-emoji">🏡</div>
       <div class="of-text" data-var-text="feat-1">Brand-new 1⁠–⁠3⁠‑⁠bedroom apartments</div>
       <div class="of-check" id="of-check-1"><svg viewBox="0 0 76 76"><path id="of-tick-1" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
@@ -182,8 +182,8 @@
     });
     // Card 4 second line arrives with "cozy fire pits".
     tl.fromTo("#of-line2", { y: 20, opacity: 0 }, { y: 0, opacity: 0.85, duration: 0.3, ease: "power3.out" }, 12.4);
-    // A gentle float keeps long-held card 4 alive.
-    tl.fromTo("#of-card-4", { y: 0 }, { y: -12, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 9.5);
+    // On the courtyard cut (under the garage door) card 4 glides to the lower band, clear of the walkers' heads.
+    tl.to("#of-card-4", { y: 600, duration: 0.45, ease: "power3.inOut" }, 12.15);
 
     window.__timelines["offer"] = tl;
   </script>
