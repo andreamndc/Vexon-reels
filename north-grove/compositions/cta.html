@@ -1,0 +1,165 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NG Sans";
+      src: url("assets/fonts/NunitoSans.woff2") format("woff2");
+      font-weight: 200 1000;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "NG Sans", sans-serif;
+    }
+    /* ---- swinging key tag ---- */
+    #ct-key {
+      position: absolute;
+      left: 390px;
+      top: 220px;
+      width: 300px;
+      height: 560px;
+    }
+    #ct-swing {
+      position: absolute;
+      inset: 0;
+      transform-origin: 150px 0px;
+    }
+    #ct-string {
+      position: absolute;
+      left: 147px;
+      top: 0;
+      width: 6px;
+      height: 120px;
+      border-radius: 3px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    #ct-ring {
+      position: absolute;
+      left: 110px;
+      top: 110px;
+      width: 80px;
+      height: 80px;
+      border-radius: 40px;
+      border: 10px solid #e9e4da;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    #ct-tag {
+      position: absolute;
+      left: 30px;
+      top: 176px;
+      width: 240px;
+      padding: 58px 20px 30px;
+      border-radius: 28px 28px 36px 36px;
+      background: var(--brand-orange, #f28a3b);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+    #ct-tag::before {
+      content: "";
+      position: absolute;
+      left: 104px;
+      top: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    #ct-tag-small {
+      font-size: 30px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    #ct-tag-big {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-top: 4px;
+    }
+    /* ---- CTA button ---- */
+    #ct-cta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #ct-btn {
+      position: relative;
+      padding: 34px 64px;
+      border-radius: 70px;
+      background: #d9661a;
+      color: #fff;
+      font-size: 58px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    }
+    #ct-ripple {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 120px;
+      height: 120px;
+      margin: -60px 0 0 -60px;
+      border-radius: 60px;
+      border: 8px solid #fff;
+    }
+    #ct-bio {
+      margin-top: 30px;
+      padding: 14px 34px;
+      border-radius: 40px;
+      background: var(--brand-cream, #fbf6ee);
+      color: var(--brand-teal, #1e5a55);
+      font-size: 38px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920"
+    data-composition-variables='[
+      {"id":"tag-small","type":"string","label":"Key tag small","default":"Welcome to"},
+      {"id":"tag-big","type":"string","label":"Key tag big","default":"North Grove"},
+      {"id":"cta-text","type":"string","label":"CTA button","default":"Tour North Grove today"},
+      {"id":"bio-text","type":"string","label":"Under CTA","default":"Link in bio"}
+    ]'>
+    <div id="ct-key" class="clip" data-start="0.3" data-duration="3.6">
+      <div id="ct-swing">
+        <div id="ct-string"></div>
+        <div id="ct-ring"></div>
+        <div id="ct-tag">
+          <div id="ct-tag-small" data-var-text="tag-small">Welcome to</div>
+          <div id="ct-tag-big" data-var-text="tag-big">North Grove</div>
+        </div>
+      </div>
+    </div>
+    <div id="ct-cta" class="clip" data-start="3.9" data-duration="3.83">
+      <div id="ct-btn"><span data-var-text="cta-text">Tour North Grove today</span><div id="ct-ripple"></div></div>
+      <div id="ct-bio" data-var-text="bio-text">Link in bio</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Key tag drops from the top and swings like a fresh set of keys.
+    tl.fromTo("#ct-key", { y: -700 }, { y: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.3);
+    tl.fromTo("#ct-swing", { rotation: 16 }, { rotation: -11, duration: 0.6, ease: "sine.inOut" }, 0.45);
+    tl.to("#ct-swing", { rotation: 7, duration: 0.6, ease: "sine.inOut" }, 1.05);
+    tl.to("#ct-swing", { rotation: -4, duration: 0.6, ease: "sine.inOut" }, 1.65);
+    tl.to("#ct-swing", { rotation: 2, duration: 0.6, ease: "sine.inOut" }, 2.25);
+    tl.to("#ct-swing", { rotation: 0, duration: 0.6, ease: "sine.inOut" }, 2.85);
+    tl.to("#ct-key", { y: -700, duration: 0.35, ease: "power2.in" }, 3.5);
+
+    // CTA button pops on "Tour", gets tapped, then "Link in bio" on "Click".
+    tl.fromTo("#ct-btn", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 3.9);
+    tl.fromTo("#ct-ripple", { scale: 0, opacity: 0 }, { scale: 0.4, opacity: 1, duration: 0.05 }, 4.72);
+    tl.to("#ct-ripple", { scale: 3.2, opacity: 0, duration: 0.55, ease: "power2.out" }, 4.77);
+    tl.fromTo("#ct-btn", { scale: 1 }, { scale: 0.92, duration: 0.08, ease: "power1.out", immediateRender: false }, 4.72);
+    tl.to("#ct-btn", { scale: 1, duration: 0.35, ease: "elastic.out(1, 0.45)" }, 4.8);
+    tl.fromTo("#ct-bio", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 5.6);
+    tl.fromTo("#ct-cta", { y: 0 }, { y: -8, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 5.9);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

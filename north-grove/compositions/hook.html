@@ -1,0 +1,84 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NG Sans";
+      src: url("assets/fonts/NunitoSans.woff2") format("woff2");
+      font-weight: 200 1000;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "NG Sans", sans-serif;
+    }
+    #hook-box-wrap {
+      position: absolute;
+      left: 450px;
+      top: 360px;
+      width: 180px;
+      height: 180px;
+    }
+    #hook-box {
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      border: 12px solid #fff;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+    #hook-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      background: var(--brand-orange, #f28a3b);
+    }
+    #hook-check {
+      position: absolute;
+      inset: 0;
+      width: 180px;
+      height: 180px;
+    }
+    .hook-ray {
+      position: absolute;
+      left: 84px;
+      top: -40px;
+      width: 12px;
+      height: 34px;
+      border-radius: 6px;
+      background: #fff;
+      transform-origin: 6px 130px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-box-wrap" class="clip" data-start="0" data-duration="3.5">
+      <div id="hook-rays">
+        <div class="hook-ray" style="rotate: 0deg"></div>
+        <div class="hook-ray" style="rotate: 45deg"></div>
+        <div class="hook-ray" style="rotate: 90deg"></div>
+        <div class="hook-ray" style="rotate: 135deg"></div>
+        <div class="hook-ray" style="rotate: 180deg"></div>
+        <div class="hook-ray" style="rotate: 225deg"></div>
+        <div class="hook-ray" style="rotate: 270deg"></div>
+        <div class="hook-ray" style="rotate: 315deg"></div>
+      </div>
+      <div id="hook-box"></div>
+      <div id="hook-fill"></div>
+      <svg id="hook-check" viewBox="0 0 180 180">
+        <path id="hook-check-path" d="M48 94 L78 124 L134 60" fill="none" stroke="#fff"
+          stroke-width="20" stroke-linecap="round" stroke-linejoin="round"
+          stroke-dasharray="140" stroke-dashoffset="140" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already shows the empty box (thumbnail); it breathes until "box?".
+    tl.fromTo("#hook-box-wrap", { scale: 1, rotation: -6 }, { scale: 1.06, rotation: 4, duration: 2.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hook-fill", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)" }, 2.3);
+    tl.fromTo("#hook-check-path", { attr: { "stroke-dashoffset": 140 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.25, ease: "power2.out" }, 2.38);
+    tl.fromTo("#hook-box-wrap", { scale: 1.06 }, { scale: 1.22, rotation: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 2.3);
+    tl.to("#hook-box-wrap", { scale: 1.1, duration: 0.4, ease: "elastic.out(1, 0.5)" }, 2.48);
+    tl.fromTo(".hook-ray", { scaleY: 0, opacity: 1 }, { scaleY: 1, opacity: 0, duration: 0.5, ease: "power2.out" }, 2.4);
+    tl.to("#hook-box-wrap", { scale: 0, rotation: 20, duration: 0.2, ease: "back.in(2)" }, 3.0);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

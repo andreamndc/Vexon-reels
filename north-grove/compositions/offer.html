@@ -1,0 +1,177 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "NG Sans";
+      src: url("assets/fonts/NunitoSans.woff2") format("woff2");
+      font-weight: 200 1000;
+    }
+    @font-face {
+      font-family: "NG Emoji";
+      src: url("assets/fonts/NotoColorEmoji.ttf") format("truetype");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "NG Sans", sans-serif;
+    }
+    /* ---- "Meet North Grove" lockup ---- */
+    #of-meet {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 330px;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+    #of-meet-kicker {
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    #of-meet-name {
+      font-size: 120px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-top: 6px;
+    }
+    #of-meet-place {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 12px 30px;
+      border-radius: 40px;
+      background: var(--brand-orange, #f28a3b);
+      font-size: 42px;
+      font-weight: 700;
+      text-shadow: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    /* ---- feature cards ---- */
+    .of-card {
+      position: absolute;
+      left: 130px;
+      width: 750px;
+      top: 330px;
+      padding: 26px 34px 26px 26px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-radius: 34px;
+      background: var(--brand-cream, #fbf6ee);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
+      color: var(--brand-teal, #1e5a55);
+    }
+    .of-emoji {
+      flex: none;
+      width: 112px;
+      height: 112px;
+      border-radius: 56px;
+      background: var(--brand-orange, #f28a3b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      font-family: "NG Emoji", sans-serif;
+    }
+    .of-text {
+      flex: 1;
+      font-size: 43px;
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .of-line2 {
+      text-wrap: balance;
+      display: block;
+      margin-top: 6px;
+      font-size: 37px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .of-check {
+      position: absolute;
+      right: -22px;
+      top: -22px;
+      width: 76px;
+      height: 76px;
+      border-radius: 38px;
+      background: var(--brand-teal, #1e5a55);
+      border: 5px solid var(--brand-cream, #fbf6ee);
+    }
+    .of-check svg {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+  <div id="root" data-composition-id="offer" data-width="1080" data-height="1920"
+    data-composition-variables='[
+      {"id":"meet-name","type":"string","label":"Property name","default":"NORTH GROVE"},
+      {"id":"meet-place","type":"string","label":"City","default":"in Riverside"},
+      {"id":"feat-1","type":"string","label":"Feature 1","default":"Brand-new 1–3‑bedroom apartments"},
+      {"id":"feat-2","type":"string","label":"Feature 2","default":"Quartz countertops + stainless steel appliances"},
+      {"id":"feat-3","type":"string","label":"Feature 3","default":"In-home washer & dryer"},
+      {"id":"feat-4","type":"string","label":"Feature 4","default":"Resort-style amenities,"},
+      {"id":"feat-4b","type":"string","label":"Feature 4 (line 2)","default":"fire pits & outdoor gathering spaces"}
+    ]'>
+    <div id="of-meet" class="clip" data-start="0.05" data-duration="3.05">
+      <div id="of-meet-kicker">Meet</div>
+      <div id="of-meet-name" data-var-text="meet-name">NORTH GROVE</div>
+      <div id="of-meet-place"><span data-var-text="meet-place">in Riverside</span><span style="font-family: 'NG Emoji'">👀</span></div>
+    </div>
+
+    <div id="of-card-1" class="of-card clip" data-start="1.1" data-duration="2.0" style="top: 760px">
+      <div class="of-emoji">🏡</div>
+      <div class="of-text" data-var-text="feat-1">Brand-new 1–3‑bedroom apartments</div>
+      <div class="of-check" id="of-check-1"><svg viewBox="0 0 76 76"><path id="of-tick-1" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+    </div>
+    <div id="of-card-2" class="of-card clip" data-start="3.15" data-duration="3.1">
+      <div class="of-emoji">✨</div>
+      <div class="of-text" data-var-text="feat-2">Quartz countertops + stainless steel appliances</div>
+      <div class="of-check" id="of-check-2"><svg viewBox="0 0 76 76"><path id="of-tick-2" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+    </div>
+    <div id="of-card-3" class="of-card clip" data-start="6.3" data-duration="2.65">
+      <div class="of-emoji">🧺</div>
+      <div class="of-text" data-var-text="feat-3">In-home washer &amp; dryer</div>
+      <div class="of-check" id="of-check-3"><svg viewBox="0 0 76 76"><path id="of-tick-3" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+    </div>
+    <div id="of-card-4" class="of-card clip" data-start="9.0" data-duration="6.95">
+      <div class="of-emoji">🔥</div>
+      <div class="of-text"><span data-var-text="feat-4">Resort-style amenities,</span><span id="of-line2" class="of-line2" data-var-text="feat-4b">fire pits &amp; outdoor gathering spaces</span></div>
+      <div class="of-check" id="of-check-4"><svg viewBox="0 0 76 76"><path id="of-tick-4" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Meet North Grove: kicker, name slams, place pill pops.
+    tl.fromTo("#of-meet-kicker", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.05);
+    tl.fromTo("#of-meet-name", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 0.2);
+    tl.fromTo("#of-meet-place", { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2.2)" }, 0.45);
+    tl.to("#of-meet", { y: -40, opacity: 0, duration: 0.2, ease: "power2.in" }, 2.85);
+
+    // Feature cards: drop in like a sticker, tick on the spoken word, slide out.
+    const cards = [
+      { i: 1, inAt: 1.1, tick: 1.9, outAt: 2.85 },   // "...bedroom apartments"
+      { i: 2, inAt: 3.15, tick: 5.06, outAt: 6.02 },  // "...appliances"
+      { i: 3, inAt: 6.3, tick: 8.16, outAt: 8.72 },  // "...dryer"
+      { i: 4, inAt: 9.0, tick: 14.48, outAt: 15.7 }, // "...gathering spaces"
+    ];
+    cards.forEach(({ i, inAt, tick, outAt }) => {
+      tl.fromTo(`#of-card-${i}`, { y: -60, rotation: -4, scale: 0.85, opacity: 0 },
+        { y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.9)" }, inAt);
+      tl.fromTo(`#of-check-${i}`, { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, tick);
+      tl.fromTo(`#of-tick-${i}`, { attr: { "stroke-dashoffset": 50 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.2, ease: "power2.out" }, tick + 0.08);
+      tl.to(`#of-card-${i}`, { x: 160, opacity: 0, duration: 0.22, ease: "power2.in" }, outAt);
+    });
+    // Card 4 second line arrives with "cozy fire pits".
+    tl.fromTo("#of-line2", { y: 20, opacity: 0 }, { y: 0, opacity: 0.85, duration: 0.3, ease: "power3.out" }, 12.4);
+    // A gentle float keeps long-held card 4 alive.
+    tl.fromTo("#of-card-4", { y: 0 }, { y: -12, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 9.5);
+
+    window.__timelines["offer"] = tl;
+  </script>
+</template>

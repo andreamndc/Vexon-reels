@@ -1,0 +1,161 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brand-orange","type":"color","label":"Brand orange","default":"#F28A3B"},
+    {"id":"brand-teal","type":"color","label":"Brand teal","default":"#1E5A55"},
+    {"id":"brand-cream","type":"color","label":"Brand cream","default":"#FBF6EE"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --brand-orange: #f28a3b;
+        --brand-teal: #1e5a55;
+        --brand-cream: #fbf6ee;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      video.shot {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+      .scene {
+        z-index: 10;
+      }
+      #fx-transitions {
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="33.4"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- ============ FOOTAGE (lane 0) ============ -->
+      <!-- Hook 0–3.5 -->
+      <video id="v-walk" class="clip shot" src="assets/clips/walk-dog.mp4" muted playsinline
+        data-start="0" data-duration="3.5" data-media-start="2.0" data-track-index="0"></video>
+      <!-- Who + problem 3.5–9.6 -->
+      <video id="v-water" class="clip shot" src="assets/clips/kitchen-water.mp4" muted playsinline
+        data-start="3.5" data-duration="6.1" data-media-start="0.5" data-track-index="0"></video>
+      <!-- Offer 9.6–25.67 (each clip ≤ 2 s except the courtyard, used in full) -->
+      <video id="v-dinner" class="clip shot" src="assets/clips/dinner.mp4" muted playsinline
+        data-start="9.6" data-duration="2.0" data-media-start="1.0" data-track-index="0"></video>
+      <video id="v-cooking" class="clip shot" src="assets/clips/cooking.mp4" muted playsinline
+        data-start="11.6" data-duration="2.0" data-media-start="3.0" data-track-index="0"></video>
+      <video id="v-clubhouse" class="clip shot" src="assets/clips/clubhouse.mp4" muted playsinline
+        data-start="13.6" data-duration="2.0" data-media-start="6.5" data-track-index="0"></video>
+      <video id="v-laundry" class="clip shot" src="assets/clips/laundry.mp4" muted playsinline
+        data-start="15.6" data-duration="2.0" data-media-start="0.6" data-track-index="0"></video>
+      <video id="v-pool" class="clip shot" src="assets/clips/pool.mp4" muted playsinline
+        data-start="17.6" data-duration="1.8" data-media-start="0.3" data-track-index="0"></video>
+      <video id="v-game" class="clip shot" src="assets/clips/game-room.mp4" muted playsinline
+        data-start="19.4" data-duration="1.2" data-media-start="4.2" data-track-index="0"></video>
+      <video id="v-climber" class="clip shot" src="assets/clips/stair-climber.mp4" muted playsinline
+        data-start="20.6" data-duration="0.7" data-media-start="3.0" data-track-index="0"></video>
+      <video id="v-gym" class="clip shot" src="assets/clips/gym-wall.mp4" muted playsinline
+        data-start="21.3" data-duration="0.7" data-media-start="1.5" data-track-index="0"></video>
+      <video id="v-courtyard" class="clip shot" src="assets/clips/courtyard.mp4" muted playsinline
+        data-start="22.0" data-duration="3.67" data-media-start="0" data-track-index="0"></video>
+      <!-- CTA 25.67–33.4 -->
+      <video id="v-cta" class="clip shot" src="assets/clips/cta-pool.mp4" muted playsinline
+        data-start="25.67" data-duration="7.73" data-media-start="2.0" data-track-index="0"></video>
+
+      <!-- ============ MOTION GRAPHICS (lane 1) ============ -->
+      <div id="hook" class="scene" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="3.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="problem" class="scene" data-composition-id="problem" data-composition-src="compositions/problem.html"
+        data-start="3.5" data-duration="6.1" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="offer" class="scene" data-composition-id="offer" data-composition-src="compositions/offer.html"
+        data-start="9.6" data-duration="16.07" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="cta" class="scene" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="25.67" data-duration="7.73" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <!-- ============ APARTMENT TRANSITIONS (lane 2) ============ -->
+      <div id="fx-transitions" data-composition-id="fx-transitions"
+        data-composition-src="compositions/transitions.html"
+        data-start="0" data-duration="33.4" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920" data-layout-allow-overlap></div>
+
+      <!-- ============ AUDIO ============ -->
+      <!-- Voice (gap between "spaces." and "Your next chapter" closed) -->
+      <audio id="a-vo" class="clip" src="assets/vo-edit.m4a" data-start="0" data-duration="32.8"
+        data-volume="1" data-track-index="3"></audio>
+      <!-- Music lane (track-index 4): drop an upbeat, clean track here, e.g.
+      <audio id="a-music" class="clip" src="assets/music.mp3" data-start="0" data-duration="33.4"
+        data-volume="0.14" data-fade-out="1.2" data-track-index="4"></audio> -->
+
+      <!-- SFX (lane 5): whooshes on transitions, pops on checkmarks -->
+      <audio id="sfx-door" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.2" data-duration="0.57" data-volume="0.45" data-track-index="5"></audio>
+      <audio id="sfx-tick-hook" class="clip" src="assets/sfx/pop.mp3" data-start="2.38" data-duration="0.6" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="sfx-tick-1" class="clip" src="assets/sfx/pop.mp3" data-start="4.72" data-duration="0.6" data-volume="0.4" data-track-index="5"></audio>
+      <audio id="sfx-tick-2" class="clip" src="assets/sfx/pop.mp3" data-start="5.98" data-duration="0.6" data-volume="0.4" data-track-index="5"></audio>
+      <audio id="sfx-tick-3" class="clip" src="assets/sfx/pop.mp3" data-start="8.52" data-duration="0.6" data-volume="0.4" data-track-index="5"></audio>
+      <audio id="sfx-keyhole" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="9.2" data-duration="1.2" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx-blinds" class="clip" src="assets/sfx/whoosh.mp3" data-start="11.3" data-duration="0.57" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="sfx-slide" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="13.3" data-duration="0.57" data-volume="0.4" data-track-index="5"></audio>
+      <audio id="sfx-washer" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.3" data-duration="0.57" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="sfx-curtain" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.3" data-duration="0.57" data-volume="0.4" data-track-index="5"></audio>
+      <audio id="sfx-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="12.9" data-duration="1.2" data-volume="0.25" data-track-index="6"></audio>
+      <audio id="sfx-garage" class="clip" src="assets/sfx/whoosh.mp3" data-start="21.7" data-duration="0.57" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="sfx-patio" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="25.3" data-duration="1.2" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="sfx-tick-o1" class="clip" src="assets/sfx/pop.mp3" data-start="11.52" data-duration="0.6" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="sfx-tick-o2" class="clip" src="assets/sfx/pop.mp3" data-start="14.68" data-duration="0.6" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="sfx-tick-o3" class="clip" src="assets/sfx/pop.mp3" data-start="17.78" data-duration="0.6" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="sfx-tick-o4" class="clip" src="assets/sfx/pop.mp3" data-start="24.1" data-duration="0.6" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="sfx-tap" class="clip" src="assets/sfx/click-soft.mp3" data-start="30.42" data-duration="0.37" data-volume="0.6" data-track-index="5"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Gentle push-ins keep every shot alive; quick punch-ins on the amenity montage cuts.
+      const push = (id, start, dur, from = 1.0, to = 1.08) =>
+        tl.fromTo(id, { scale: from }, { scale: to, duration: dur, ease: "none" }, start);
+      push("#v-walk", 0, 3.5, 1.04, 1.12);
+      push("#v-water", 3.5, 6.1, 1.0, 1.08);
+      push("#v-dinner", 9.6, 2.0);
+      push("#v-cooking", 11.6, 2.0);
+      push("#v-clubhouse", 13.6, 2.0);
+      push("#v-laundry", 15.6, 2.0, 1.0, 1.1);
+      push("#v-pool", 17.6, 1.8);
+      tl.fromTo("#v-game", { scale: 1.16 }, { scale: 1.02, duration: 1.2, ease: "expo.out" }, 19.4);
+      tl.fromTo("#v-climber", { scale: 1.16 }, { scale: 1.02, duration: 0.7, ease: "expo.out" }, 20.6);
+      tl.fromTo("#v-gym", { scale: 1.16 }, { scale: 1.02, duration: 0.7, ease: "expo.out" }, 21.3);
+      push("#v-courtyard", 22.0, 3.67, 1.0, 1.06);
+      push("#v-cta", 25.67, 7.73, 1.0, 1.08);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
