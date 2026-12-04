@@ -144,7 +144,7 @@
       const push = (id, start, dur, from = 1.0, to = 1.08, origin = "50% 50%") =>
         tl.fromTo(id, { scale: from, transformOrigin: origin }, { scale: to, transformOrigin: origin, duration: dur, ease: "none" }, start);
       push("#v-walk", 0, 3.5, 1.04, 1.12);
-      push("#v-water", 3.5, 6.1, 1.15, 1.2, "50% 100%"); // faces pushed below the checklist
+      push("#v-water", 3.5, 6.1, 1.0, 1.08); // faces pushed below the checklist
       push("#v-dinner", 9.6, 2.0, 1.35, 1.4, "50% 0%"); // faces below the lockup + card
       push("#v-cooking", 11.6, 2.0, 1.45, 1.5, "50% 0%");
       push("#v-clubhouse", 13.6, 2.0);
