@@ -16,7 +16,7 @@ FD = '/tmp/claude-0/s/608325911664/scratchpad/fonts/'
 SRC = {
     'hook': U + '1378a209-IMG_3052.MOV', 'aerial': U + '545f9f3e-3099_iowa_clip.mp4',
     'pool': U + '65e65ed9-IMG_2178.mp4', 'gym': U + 'd3e94753-IMG_3021.MOV', 'lounge': U + 'a29ceb19-IMG_3003.mp4',
-    'dog': U + 'ad11facc-IMG_2203.mp4', 'cta': U + 'cb869074-IMG_3043.mp4',
+    'dog': U + 'ad11facc-IMG_2203.mp4', 'cta': U + 'cb869074-IMG_3043.mp4', 'apt': U + 'bf9d70c4-IMG_3040.mp4',
 }
 OLIVE, SLATE, WHITE, BLACK = (0x47, 0x55, 0x37), (0x5c, 0x78, 0x8a), (255, 255, 255), (0, 0, 0)
 SHADOW = (16, 24, 30)
@@ -32,7 +32,7 @@ SHOTS = [
     dict(name='hook',   src='hook',   ss=0.0, t0=0.00,  t1=3.40,  z=(1.00, 1.07)),
     dict(name='problem',src='aerial', ss=0.0, t0=3.40,  t1=7.65,  z=(1.00, 1.08), tin='whip'),
     dict(name='meet',   src='pool',   ss=0.0, t0=7.65,  t1=11.80, z=(1.00, 1.10), tin='zoom'),
-    dict(name='apts',   src=None,     t0=11.80, t1=15.25, tin='whip'),
+    dict(name='apts',   src='apt',    ss=0.3, t0=11.80, t1=15.25, z=(1.00, 1.06), tin='whip'),
     dict(name='pool',   src='pool',   ss=4.6, t0=15.25, t1=16.25, z=(1.28, 1.36), cx=0.78, tin='pop'),
     dict(name='gym',    src='gym',    ss=0.2, t0=16.25, t1=17.45, z=(1.05, 1.12), tin='pop'),
     dict(name='cowork', src='lounge', ss=0.6, t0=17.45, t1=18.65, z=(1.05, 1.12), tin='pop'),
@@ -313,7 +313,7 @@ def base_image(k, t):
     s = SHOTS[k]; lt = t - s['t0']; dur = s['t1'] - s['t0']
     if s['name'] == 'end':
         return Image.new('RGB', (W, H), OLIVE)
-    if s['name'] == 'apts':
+    if s['name'] == 'apts' and not s.get('src'):
         z = 1.0 + 0.06 * easeio(lt / dur)
         img = zoomed(APT_BG, 1.08 + 0.04 * lt / dur).copy()
         cz = 0.93 + 0.07 * easeio(lt / dur)
@@ -351,7 +351,7 @@ def graphics(k, t):
 def composite(k, t):
     img = base_image(k, t).convert('RGBA')
     s = SHOTS[k]
-    if s['name'] not in ('apts', 'end'):
+    if s['name'] != 'end' and not (s['name'] == 'apts' and not s.get('src')):
         # soft top gradient for text legibility
         img.alpha_composite(TOPGRAD)
     img.alpha_composite(graphics(k, t))
@@ -387,9 +387,9 @@ def render_frame(fi):
     return np.clip(arr, 0, 255).astype(np.uint8)
 
 # sound-effect cue list (deterministic; the graphics above also append, but we keep a clean list here)
-CUES = [(0.15, 'pop'), (3.40, 'whoosh'), (4.55, 'pop'), (5.40, 'pop'), (6.25, 'pop'), (7.65, 'whoosh'), (8.05, 'pop'), (10.1, 'pop'),
+CUES = [(0.15, 'pop'), (3.40, 'whoosh'), (4.55, 'pop'), (5.40, 'shutter'), (6.25, 'shutter'), (7.65, 'whoosh'), (8.05, 'pop'), (10.1, 'pop'),
         (11.80, 'whoosh'), (12.75, 'pop'), (13.85, 'pop'), (15.33, 'pop'), (16.3, 'pop'), (17.5, 'pop'), (18.75, 'pop'),
-        (21.35, 'whoosh'), (21.5, 'pop'), (23.80, 'whoosh'), (24.55, 'pop'), (26.9, 'pop')]
+        (21.35, 'whoosh'), (21.5, 'pop'), (23.80, 'whoosh'), (24.55, 'pop'), (26.9, 'pop'), (30.95, 'chime')]
 
 if __name__ == '__main__':
     if STILLS:
