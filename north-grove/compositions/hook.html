@@ -1,14 +1,20 @@
 <template>
   <style>
     @font-face {
-      font-family: "NG Sans";
-      src: url("assets/fonts/NunitoSans.woff2") format("woff2");
-      font-weight: 200 1000;
+      font-family: "Avenir Next";
+      src: url("assets/fonts/AvenirNext-Medium.otf") format("opentype");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Avenir Next";
+      src: url("assets/fonts/AvenirNext-Regular.otf") format("opentype");
+      font-weight: 400;
     }
     #root {
       position: absolute;
       inset: 0;
-      font-family: "NG Sans", sans-serif;
+      font-family: "Avenir Next", sans-serif;
+      font-synthesis: none;
     }
     #hook-box-wrap {
       position: absolute;
@@ -29,7 +35,7 @@
       position: absolute;
       inset: 0;
       border-radius: 36px;
-      background: var(--brand-orange, #f28a3b);
+      background: var(--brand-orange, #f58232);
     }
     #hook-check {
       position: absolute;

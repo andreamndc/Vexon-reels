@@ -1,14 +1,20 @@
 <template>
   <style>
     @font-face {
-      font-family: "NG Sans";
-      src: url("assets/fonts/NunitoSans.woff2") format("woff2");
-      font-weight: 200 1000;
+      font-family: "Avenir Next";
+      src: url("assets/fonts/AvenirNext-Medium.otf") format("opentype");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Avenir Next";
+      src: url("assets/fonts/AvenirNext-Regular.otf") format("opentype");
+      font-weight: 400;
     }
     #root {
       position: absolute;
       inset: 0;
-      font-family: "NG Sans", sans-serif;
+      font-family: "Avenir Next", sans-serif;
+      font-synthesis: none;
     }
     .pb-chip {
       position: absolute;
@@ -24,9 +30,9 @@
       border-radius: 39px;
       background: var(--brand-cream, #fbf6ee);
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-      color: var(--brand-teal, #1e5a55);
+      color: var(--brand-teal, #00504f);
       font-size: 40px;
-      font-weight: 650;
+      font-weight: 500;
       line-height: 1;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -39,14 +45,14 @@
       width: 50px;
       height: 50px;
       border-radius: 14px;
-      border: 5px solid var(--brand-teal, #1e5a55);
+      border: 5px solid var(--brand-teal, #00504f);
       flex: none;
     }
     .pb-fill {
       position: absolute;
       inset: -5px;
       border-radius: 14px;
-      background: var(--brand-orange, #f28a3b);
+      background: var(--brand-orange, #f58232);
     }
     .pb-tick {
       position: absolute;
