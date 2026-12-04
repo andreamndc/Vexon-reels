@@ -12,43 +12,47 @@
     }
     .pb-chip {
       position: absolute;
-      left: 150px;
-      height: 96px;
-      padding: 0 40px 0 20px;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: fit-content;
+      height: 78px;
+      padding: 0 34px 0 16px;
       display: flex;
       align-items: center;
-      gap: 22px;
-      border-radius: 48px;
+      gap: 18px;
+      border-radius: 39px;
       background: var(--brand-cream, #fbf6ee);
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
       color: var(--brand-teal, #1e5a55);
-      font-size: 44px;
+      font-size: 40px;
       font-weight: 650;
+      line-height: 1;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
-    #pb-chip-1 { top: 330px; }
-    #pb-chip-2 { top: 450px; }
-    #pb-chip-3 { top: 570px; }
+    #pb-chip-1 { top: 290px; }
+    #pb-chip-2 { top: 378px; }
+    #pb-chip-3 { top: 466px; }
     .pb-box {
       position: relative;
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
       border: 5px solid var(--brand-teal, #1e5a55);
       flex: none;
     }
     .pb-fill {
       position: absolute;
       inset: -5px;
-      border-radius: 16px;
+      border-radius: 14px;
       background: var(--brand-orange, #f28a3b);
     }
     .pb-tick {
       position: absolute;
       inset: -5px;
-      width: 60px;
-      height: 60px;
+      width: 50px;
+      height: 50px;
     }
   </style>
   <div id="root" data-composition-variables='[
@@ -58,19 +62,19 @@
   ]' data-composition-id="problem" data-width="1080" data-height="1920">
     <div id="pb-chip-1" class="pb-chip clip" data-start="0.9" data-duration="5.2">
       <div class="pb-box"><div class="pb-fill" id="pb-fill-1"></div>
-        <svg class="pb-tick" viewBox="0 0 60 60"><path id="pb-tick-1" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
+        <svg class="pb-tick" viewBox="2 2 56 56"><path id="pb-tick-1" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
       </div>
       <span data-var-text="chip1">More space</span>
     </div>
     <div id="pb-chip-2" class="pb-chip clip" data-start="2.15" data-duration="3.95">
       <div class="pb-box"><div class="pb-fill" id="pb-fill-2"></div>
-        <svg class="pb-tick" viewBox="0 0 60 60"><path id="pb-tick-2" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
+        <svg class="pb-tick" viewBox="2 2 56 56"><path id="pb-tick-2" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
       </div>
       <span data-var-text="chip2">Better amenities</span>
     </div>
     <div id="pb-chip-3" class="pb-chip clip" data-start="3.7" data-duration="2.4">
       <div class="pb-box"><div class="pb-fill" id="pb-fill-3"></div>
-        <svg class="pb-tick" viewBox="0 0 60 60"><path id="pb-tick-3" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
+        <svg class="pb-tick" viewBox="2 2 56 56"><path id="pb-tick-3" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
       </div>
       <span data-var-text="chip3">A real upgrade</span>
     </div>
@@ -84,12 +88,12 @@
       { i: 3, inAt: 3.7, tick: 5.02 },  // "upgrade"
     ];
     chips.forEach(({ i, inAt, tick }) => {
-      tl.fromTo(`#pb-chip-${i}`, { x: -120, opacity: 0, scale: 0.9 }, { x: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, inAt);
+      tl.fromTo(`#pb-chip-${i}`, { y: 24, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, inAt);
       tl.fromTo(`#pb-fill-${i}`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2.5)" }, tick);
       tl.fromTo(`#pb-tick-${i}`, { attr: { "stroke-dashoffset": 50 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.2, ease: "power2.out" }, tick + 0.04);
       tl.fromTo(`#pb-chip-${i}`, { scale: 1 }, { scale: 1.07, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false }, tick);
     });
-    tl.to(".pb-chip", { x: -140, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.05 }, 5.45);
+    tl.to(".pb-chip", { y: -30, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.05 }, 5.45);
     window.__timelines["problem"] = tl;
   </script>
 </template>
