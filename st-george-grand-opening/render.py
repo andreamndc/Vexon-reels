@@ -70,7 +70,7 @@ TEXT = [  # (t0, t1, [(text, font, size, colour)], centre y)
                           ('230 N 1680 E, SUITE N', SERIF, 40, 'w'), ('ST. GEORGE, UTAH', SERIF, 40, 'w'),
                           ('RSVP  435.680.3376', SERIF, 48, 'w')], 1090),
 ]
-NAMES = [('TRENT KENWORTHY', 'FNP-C', b(18), 0.40), ('DR. DAREN BROOKS', 'DERMATOLOGIST', b(19), 0.60)]
+NAMES = [('DR. DAREN BROOKS', 'DERMATOLOGIST', b(18), 0.40), ('TRENT KENWORTHY', 'FNP-C', b(19), 0.60)]   # Dr. Brooks on top
 
 # ---------------------------------------------------------------------------------------------
 def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
@@ -187,7 +187,7 @@ def providers(t0, t):
     global _back
     if _back is None: _back = backdrop()
     img = _back.copy()
-    for (name, cx, cy, start, side) in [('trent', 0.38, PY[0], b(18), -1), ('brooks', 0.62, PY[1], b(19), 1)]:
+    for (name, cx, cy, start, side) in [('brooks', 0.38, PY[0], b(18), -1), ('trent', 0.62, PY[1], b(19), 1)]:
         u = eout((t - start) / 0.28)
         if t < start: continue
         disc = head(name); x = int(cx * W - disc.width / 2 + side * (1 - u) * W); y = int(cy - disc.height / 2)
@@ -264,7 +264,7 @@ def overlay(img, t):
     for name, role, start, y in NAMES:
         if start <= t < b(20):
             a = ease((t - start - 0.12) / 0.25) * ease((b(20) - t) / 0.15)
-            cy = PY[0 if name.startswith('TRENT') else 1] + D // 2 + 78
+            cy = PY[0 if name.startswith('DR.') else 1] + D // 2 + 78
             img = text_block(img, [(name, SERIF, 52, 'w'), (role, SERIF, 38, 'g')], cy, a, 0)
     return img
 
