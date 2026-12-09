@@ -55,7 +55,7 @@ SHOTS = [  # (t0, t1, spec)
     (b(42), TOTAL, dict(k='end')),                                                # music resolves ~20.5 s
 ]
 FLASH = [b(4), b(20)]      # white flash after the snip and on the bass drop
-PUNCH = {b(12), b(14), b(16), b(22), b(24), b(26), b(28), b(36), b(38), b(40), b(41)}   # small zoom kick on the cut
+PUNCH = set()   # v3: zoom kicks on the cut removed
 
 TEXT = [  # (t0, t1, [(text, font, size, colour)], centre y)
     (0.15, b(6), [("YOU'RE INVITED", SERIF, 50, 'w'), ('Grand Opening', SCRIPT, 200, 'g'), ('ST. GEORGE', SERIF, 58, 'w')], 560),
@@ -103,8 +103,8 @@ def crop(img, w, h, z, cx, cy):
     return img.resize((w, h), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
 
 def view(spec, t0, t1, t, w=W, h=H, kick=1.0):
-    u = ease((t - t0) / (t1 - t0)); z = (spec['z'][0] + (spec['z'][1] - spec['z'][0]) * u) * kick
-    cx = spec['c'][0] + (spec['c1'][0] - spec['c'][0]) * u; cy = spec['c'][1] + (spec['c1'][1] - spec['c'][1]) * u
+    # v3: static framing - no push-ins / zoom-outs / drifts (each shot holds its starting crop)
+    z = spec['z'][0] * kick; cx, cy = spec['c']
     if spec['k'] == 'v':
         n = int(round((t1 - t0) * FPS)) + 2
         img = Image.fromarray(clip(spec['name'], spec['ss'], n)[min(int((t - t0) * FPS), n - 1)])
