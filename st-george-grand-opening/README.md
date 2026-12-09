@@ -4,8 +4,8 @@
 (~130 BPM, beat 0.461 s; cuts every 2 beats from 2.17 s, bass drop 9.55 s, music resolves ~20.5 s).
 The song is copyrighted and is **not** in the file: the export has a silent track, so add the sound in-app at 0:00.
 
-- `out/StGeorge_GrandOpening_v3_clean.mp4`: no text
-- `out/StGeorge_GrandOpening_v3_text.mp4`: with event text. Text never sits over a slot, so footage dropped into a slot won't cover it.
+- `out/StGeorge_GrandOpening_v4_clean.mp4`: no text
+- `out/StGeorge_GrandOpening_v4_text.mp4`: with event text. Text never sits over a slot, so footage dropped into a slot won't cover it.
 
 ## Empty slots (lay your footage over these)
 
@@ -38,3 +38,4 @@ The song is copyrighted and is **not** in the file: the export has a silent trac
 Render: `python3 render.py <media_dir> out/StGeorge_GrandOpening_vN` (see the docstring for the media files).
 
 v3: all zoom-ins, zoom-outs, drifts and zoom kicks on cuts removed: every shot holds a static frame.
+v4: Dr. Brooks headshot replaced with the supplied full-res photo (assets/brooks_headshot.jpg; put it in the media dir).

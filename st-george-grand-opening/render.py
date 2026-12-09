@@ -156,13 +156,14 @@ def ribbon(img, t):
     return base.convert('RGB')
 
 # --- provider card -------------------------------------------------------------------------------
-HEADS = {'trent': (40, 385, 390, 735), 'brooks': (330, 420, 680, 770)}   # boxes on the invite (1080 x 1350)
+HEADS = {'trent': ('invite.png', (40, 385, 390, 735)),                # box on the invite (1080 x 1350)
+         'brooks': ('brooks_headshot.jpg', (95, 50, 875, 830))}     # supplied headshot (900 x 1125)
 D = 470
 _heads = {}
 PY = (560, 1210)                       # disc centres; names sit under each disc
 def head(name):
     if name not in _heads:
-        sq = photo_raw('invite').crop(HEADS[name]).resize((D, D), Image.LANCZOS)
+        src, box = HEADS[name]; sq = photo_raw(src).crop(box).resize((D, D), Image.LANCZOS)
         m = Image.new('L', (D * 4, D * 4), 0); ImageDraw.Draw(m).ellipse((0, 0, D * 4 - 1, D * 4 - 1), fill=255)
         disc = Image.new('RGBA', (D + 24, D + 24), (0, 0, 0, 0))
         ImageDraw.Draw(disc).ellipse((0, 0, D + 23, D + 23), fill=GOLD + (255,))
@@ -171,7 +172,7 @@ def head(name):
     return _heads[name]
 _raw = {}
 def photo_raw(name):
-    if name not in _raw: _raw[name] = Image.open(os.path.join(MEDIA, name + '.png')).convert('RGB')
+    if name not in _raw: _raw[name] = Image.open(os.path.join(MEDIA, name)).convert('RGB')
     return _raw[name]
 
 def backdrop():
