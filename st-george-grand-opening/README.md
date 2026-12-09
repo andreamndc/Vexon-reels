@@ -1,0 +1,38 @@
+# St. George Grand Opening promo reel
+
+9:16, **22.0 s**, cut on the beat of the TikTok sound @cfab.com/video/7680984290540211489
+(~130 BPM, beat 0.461 s; cuts every 2 beats from 2.17 s, bass drop 9.55 s, music resolves ~20.5 s).
+The song is copyrighted and is **not** in the file: the export has a silent track, so add the sound in-app at 0:00.
+
+- `out/StGeorge_GrandOpening_v1_clean.mp4`: no text
+- `out/StGeorge_GrandOpening_v1_text.mp4`: with event text. Text never sits over a slot, so footage dropped into a slot won't cover it.
+
+## Empty slots (lay your footage over these)
+
+| Slot | Time (s) | Length | Content |
+|---|---|---|---|
+| 1 | 3.09 – 4.01 | 0.92 s | Clinic b-roll |
+| 2 | 4.01 – 4.93 | 0.92 s | Clinic b-roll |
+| 3 | 4.93 – 5.86 | 0.92 s | Doctor + patient |
+| 4 | 15.08 – 16.00 | 0.92 s | Doctor + patient |
+| 5 | 16.00 – 16.92 | 0.92 s | Clinic b-roll |
+
+## Shot list
+
+| Time (s) | Shot | Text (text version) |
+|---|---|---|
+| 0 – 2.17 | Exterior, gold ribbon snipped on the beat at 1.71 | YOU'RE INVITED / Grand Opening / ST. GEORGE |
+| 2.17 – 3.09 | Window sign | (same) |
+| 3.09 – 5.86 | Slots 1–3 | none |
+| 5.86 – 6.78 | Dr. Brooks with a young patient | THURSDAY / JANUARY 7 / 11 AM – 4 PM |
+| 6.78 – 8.62 | Hallway, exam room | (same) |
+| 8.62 – 9.55 | Provider card: Trent Kenworthy, FNP-C, then Dr. Daren Brooks (headshots from the invite) | names |
+| 9.55 – 11.39 | Bass drop: Dr. Brooks at the kids' table, reception | FREE SKIN CHECKS |
+| 11.39 – 14.16 | Chamber showcase photo, chamber lunch, table | RIBBON CUTTING AT 12 PM, with the St. George Area Chamber of Commerce |
+| 14.16 – 15.08 | 2×2 grid popping on 8th notes | none |
+| 15.08 – 16.92 | Slots 4–5 | none |
+| 16.92 – 17.84 | Dr. Brooks with patient | PRIZES & RAFFLES / MOCKTAILS & BITES |
+| 17.84 – 19.69 | Exterior, quick hits | RSVP BY MONDAY, JAN. 4 / 435.680.3376 |
+| 19.69 – 22.0 | Navy end card (space for the logo) | Grand Opening, date, ribbon cutting, address, RSVP |
+
+Render: `python3 render.py <media_dir> out/StGeorge_GrandOpening_vN` (see the docstring for the media files).
