@@ -4,8 +4,8 @@
 (~130 BPM, beat 0.461 s; cuts every 2 beats from 2.17 s, bass drop 9.55 s, music resolves ~20.5 s).
 The song is copyrighted and is **not** in the file: the export has a silent track, so add the sound in-app at 0:00.
 
-- `out/StGeorge_GrandOpening_v6_clean.mp4`: no text
-- `out/StGeorge_GrandOpening_v6_text.mp4`: with event text. Text never sits over a slot, so footage dropped into a slot won't cover it.
+- `out/StGeorge_GrandOpening_v7_clean.mp4`: no text
+- `out/StGeorge_GrandOpening_v7_text.mp4`: with event text. Text never sits over a slot, so footage dropped into a slot won't cover it.
 
 ## Empty slots (lay your footage over these)
 
@@ -25,8 +25,7 @@ The song is copyrighted and is **not** in the file: the export has a silent trac
 | 2.17 – 3.09 | Window sign | (same) |
 | 3.09 – 5.86 | Slots 1–3 | none |
 | 5.86 – 6.78 | Dr. Brooks with a young patient | THURSDAY / JANUARY 7 / 11 AM – 4 PM |
-| 6.78 – 7.70 | Hallway | (same) |
-| 7.70 – 9.55 | Provider card (1.84 s): Dr. Daren Brooks on top, then Trent Kenworthy, FNP-C | names |
+| 6.78 – 9.55 | Provider card (2.77 s): Dr. Daren Brooks on top, then Trent Kenworthy, FNP-C | names |
 | 9.55 – 11.39 | Bass drop: Dr. Brooks at the kids' table, reception | FREE SKIN CHECKS |
 | 11.39 – 14.16 | Chamber showcase photo, chamber lunch, table | RIBBON CUTTING AT 12 PM, with the St. George Area Chamber of Commerce |
 | 14.16 – 15.08 | 2×2 grid popping on 8th notes | none |
@@ -41,3 +40,4 @@ v3: all zoom-ins, zoom-outs, drifts and zoom kicks on cuts removed: every shot h
 v4: Dr. Brooks headshot replaced with the supplied full-res photo (assets/brooks_headshot.jpg; put it in the media dir).
 v5: provider card order swapped - Dr. Brooks on top (slides in first), Trent below.
 v6: provider card on screen 1.84 s (7.70-9.55, was 0.92 s); it replaces the exam-room shot, so nothing else moves.
+v7: provider card on screen 2.77 s (6.78-9.55); the hallway photo after the kids shot was removed to make room.
