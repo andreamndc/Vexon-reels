@@ -4,8 +4,8 @@
 (~130 BPM, beat 0.461 s; cuts every 2 beats from 2.17 s, bass drop 9.55 s, music resolves ~20.5 s).
 The song is copyrighted and is **not** in the file: the export has a silent track, so add the sound in-app at 0:00.
 
-- `out/StGeorge_GrandOpening_v1_clean.mp4`: no text
-- `out/StGeorge_GrandOpening_v1_text.mp4`: with event text. Text never sits over a slot, so footage dropped into a slot won't cover it.
+- `out/StGeorge_GrandOpening_v2_clean.mp4`: no text
+- `out/StGeorge_GrandOpening_v2_text.mp4`: with event text. Text never sits over a slot, so footage dropped into a slot won't cover it.
 
 ## Empty slots (lay your footage over these)
 
@@ -21,7 +21,7 @@ The song is copyrighted and is **not** in the file: the export has a silent trac
 
 | Time (s) | Shot | Text (text version) |
 |---|---|---|
-| 0 – 2.17 | Exterior, gold ribbon snipped on the beat at 1.71 | YOU'RE INVITED / Grand Opening / ST. GEORGE |
+| 0 – 2.17 | Exterior push-in (v2: ribbon removed) | YOU'RE INVITED / Grand Opening / ST. GEORGE |
 | 2.17 – 3.09 | Window sign | (same) |
 | 3.09 – 5.86 | Slots 1–3 | none |
 | 5.86 – 6.78 | Dr. Brooks with a young patient | THURSDAY / JANUARY 7 / 11 AM – 4 PM |

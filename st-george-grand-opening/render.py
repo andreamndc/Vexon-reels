@@ -30,7 +30,7 @@ def V(name, ss, z=(1.0, 1.05), c=(.5, .5)): return dict(k='v', name=name, ss=ss,
 def SLOT(n, label): return dict(k='slot', n=n, label=label)
 
 SHOTS = [  # (t0, t1, spec)
-    (0.0,   b(4),  dict(k='ribbon', p=P('exterior', (1.0, 1.10), (.45, .55)))),  # gold ribbon, snipped on b(3)
+    (0.0,   b(4),  P('exterior', (1.0, 1.10), (.45, .55))),                    # exterior push-in
     (b(4),  b(6),  P('window_sign', (1.08, 1.0), (.5, .5))),
     (b(6),  b(8),  SLOT(1, 'CLINIC B-ROLL')),
     (b(8),  b(10), SLOT(2, 'CLINIC B-ROLL')),
