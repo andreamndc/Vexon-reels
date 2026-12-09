@@ -37,8 +37,7 @@ SHOTS = [  # (t0, t1, spec)
     (b(10), b(12), SLOT(3, 'DOCTOR + PATIENT')),
     (b(12), b(14), V('kids_bed', 0.2, (1.0, 1.06), (.5, .45))),                 # Dr. Brooks with a young patient
     (b(14), b(16), P('hallway', (1.25, 1.35), (.45, .5))),
-    (b(16), b(18), P('exam_room', (1.0, 1.06), (.62, .55), (.64, .55))),
-    (b(18), b(20), dict(k='providers')),                                         # headshots slide in on b18 / b19
+    (b(16), b(20), dict(k='providers')),   # v6: 4 beats (1.84 s) to read the names; Dr. Brooks in on b16, Trent on b17
     (b(20), b(22), V('kids_table', 0.3, (1.12, 1.05), (.55, .5))),             # bass drop: punch out
     (b(22), b(24), P('reception', (1.0, 1.06), (.5, .55))),
     (b(24), b(26), P('chamber_providers', (1.0, 1.05), (.5, .48))),            # providers at the Chamber showcase
@@ -59,7 +58,7 @@ PUNCH = set()   # v3: zoom kicks on the cut removed
 
 TEXT = [  # (t0, t1, [(text, font, size, colour)], centre y)
     (0.15, b(6), [("YOU'RE INVITED", SERIF, 50, 'w'), ('Grand Opening', SCRIPT, 200, 'g'), ('ST. GEORGE', SERIF, 58, 'w')], 560),
-    (b(12), b(18), [('THURSDAY', SERIF, 64, 'w'), ('JANUARY 7', SERIF, 104, 'w'), ('11 AM – 4 PM', SERIF, 64, 'g')], 1380),
+    (b(12), b(16), [('THURSDAY', SERIF, 64, 'w'), ('JANUARY 7', SERIF, 104, 'w'), ('11 AM – 4 PM', SERIF, 64, 'g')], 1380),
     (b(20), b(24), [('FREE', SERIF, 70, 'w'), ('SKIN CHECKS', SERIF, 96, 'w'), ('book yours today', SCRIPT, 110, 'g')], 1380),
     (b(24), b(30), [('RIBBON CUTTING', SERIF, 84, 'w'), ('AT 12 PM', SERIF, 84, 'w'),
                     ('with the St. George Area', SCRIPT, 84, 'g'), ('Chamber of Commerce', SCRIPT, 84, 'g')], 1420),
@@ -70,7 +69,7 @@ TEXT = [  # (t0, t1, [(text, font, size, colour)], centre y)
                           ('230 N 1680 E, SUITE N', SERIF, 40, 'w'), ('ST. GEORGE, UTAH', SERIF, 40, 'w'),
                           ('RSVP  435.680.3376', SERIF, 48, 'w')], 1090),
 ]
-NAMES = [('DR. DAREN BROOKS', 'DERMATOLOGIST', b(18), 0.40), ('TRENT KENWORTHY', 'FNP-C', b(19), 0.60)]   # Dr. Brooks on top
+NAMES = [('DR. DAREN BROOKS', 'DERMATOLOGIST', b(16), 0.40), ('TRENT KENWORTHY', 'FNP-C', b(17), 0.60)]   # Dr. Brooks on top
 
 # ---------------------------------------------------------------------------------------------
 def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
@@ -187,7 +186,7 @@ def providers(t0, t):
     global _back
     if _back is None: _back = backdrop()
     img = _back.copy()
-    for (name, cx, cy, start, side) in [('brooks', 0.38, PY[0], b(18), -1), ('trent', 0.62, PY[1], b(19), 1)]:
+    for (name, cx, cy, start, side) in [('brooks', 0.38, PY[0], b(16), -1), ('trent', 0.62, PY[1], b(17), 1)]:
         u = eout((t - start) / 0.28)
         if t < start: continue
         disc = head(name); x = int(cx * W - disc.width / 2 + side * (1 - u) * W); y = int(cy - disc.height / 2)
