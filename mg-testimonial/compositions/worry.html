@@ -36,14 +36,7 @@
 <script>
   const tl = gsap.timeline({ paused: true });
     tl.fromTo("#worry-h .w",{opacity:0,y:50,scale:0.9},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)",stagger:0.06},0.05);
-  tl.set("#worry-cam",{scale:1.18},0);
-  tl.set("#worry-cam",{scale:1.34},0.1);
-  tl.set("#worry-cam",{scale:1.18},1.02);
-  tl.set("#worry-cam",{scale:1.34},1.76);
-  tl.set("#worry-cam",{scale:1.18},2.8);
-  tl.set("#worry-cam",{scale:1.34},3.82);
-  tl.set("#worry-cam",{scale:1.55},4.66);
-  tl.to("#worry-cam",{scale:1.43,duration:0.3,ease:"power2.out"},4.71);
+  tl.fromTo("#worry-cam",{scale:1.1},{scale:1.15,duration:5.4,ease:"none"},0);
   window.__timelines["worry"] = tl;
 </script>
 </template>
