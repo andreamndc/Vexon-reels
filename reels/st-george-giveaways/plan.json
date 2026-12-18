@@ -1,6 +1,6 @@
 {
-  "_comment": "St. George Grand Opening giveaways reel - Golden State Dermatology. v3: cut to the client's chosen track (95.04 BPM, downbeat at 0.33 s, 15.3 s), NO on-screen text (client adds text manually). Song starts at t=0; the hook absorbs the 0.33 s lead-in so every later cut sits on the beat grid. footage/ holds the client's clips (symlinked; not committed).",
-  "title": "Golden State Dermatology · St. George Giveaways · v4 (client footage)",
+  "_comment": "St. George Grand Opening giveaways reel - Golden State Dermatology. v3: cut to the client's chosen track (95.04 BPM, downbeat at 0.33 s, 15.3 s), v5 adds the brief's on-screen text back. Song starts at t=0; the hook absorbs the 0.33 s lead-in so every later cut sits on the beat grid. footage/ holds the client's clips (symlinked; not committed).",
+  "title": "Golden State Dermatology · St. George Giveaways · v5 (with text)",
   "size": [
     1080,
     1920
@@ -33,7 +33,7 @@
   "shots": [
     {
       "name": "1 HOOK",
-      "kind": "plain",
+      "kind": "title",
       "src": "RAFFLE",
       "ss": 0.3,
       "beats": 3.521,
@@ -42,11 +42,34 @@
         1.12
       ],
       "tin": "cut",
-      "note": "Text-free slot for client's on-screen text: 'Grand Opening = BIG Giveaways!' Raffle bowl: hand digging through tickets through the song's pause; cut lands on the hit at 2.2 s."
+      "note": "Words slam in on the song's first three beats (0.33/0.95/1.59 s) over the raffle bowl.",
+      "title_words": [
+        {
+          "text": "GRAND OPENING =",
+          "beat": 0.52,
+          "size": 84,
+          "y": 610,
+          "color": "cream"
+        },
+        {
+          "text": "BIG",
+          "beat": 1.52,
+          "size": 230,
+          "y": 780,
+          "color": "orange"
+        },
+        {
+          "text": "GIVEAWAYS!",
+          "beat": 2.52,
+          "size": 140,
+          "y": 1030,
+          "color": "cream"
+        }
+      ]
     },
     {
       "name": "2 PRIZE 01",
-      "kind": "plain",
+      "kind": "cta",
       "src": "BASKET",
       "ss": 5.0,
       "beats": 2,
@@ -55,11 +78,18 @@
         1.0
       ],
       "tin": "flash",
-      "note": "Text-free slot for client's on-screen text: 'Win a La Roche-Posay skincare basket.' Flash on the beat. St. George Dermatology bag + La Roche-Posay basket."
+      "note": "Gold box on the brand name one beat in.",
+      "text": "Win a La Roche-Posay skincare basket.",
+      "highlight": [
+        "la",
+        "roche-posay"
+      ],
+      "size": 70,
+      "ty": 1130
     },
     {
       "name": "3 PRIZE 02",
-      "kind": "plain",
+      "kind": "cta",
       "src": "BOTOX",
       "ss": 1.8,
       "beats": 2,
@@ -68,11 +98,18 @@
         1.1
       ],
       "tin": "whip",
-      "note": "Text-free slot for client's on-screen text: '30 units of Botox'. Whip pan."
+      "note": "Whip pan. Gold box on '30 units'.",
+      "text": "30 units of Botox",
+      "highlight": [
+        "30",
+        "units"
+      ],
+      "size": 96,
+      "ty": 1130
     },
     {
       "name": "4 PRIZE 03",
-      "kind": "plain",
+      "kind": "cta",
       "src": "REDLIGHT",
       "ss": 2.6,
       "beats": 2,
@@ -81,12 +118,19 @@
         1.08
       ],
       "tin": "cutout",
-      "note": "Text-free slot for client's on-screen text: 'PLUS a red light treatment session'. Cutout reveal. LED mask in red mode.",
-      "cx": 0.5
+      "note": "Cutout reveal. Gold box on 'red light'.",
+      "cx": 0.5,
+      "text": "PLUS a red light treatment session",
+      "highlight": [
+        "red",
+        "light"
+      ],
+      "size": 88,
+      "ty": 1400
     },
     {
       "name": "5 SPECIAL OFFER",
-      "kind": "plain",
+      "kind": "line",
       "src": "BOTOX2",
       "ss": 0.8,
       "beats": 6,
@@ -96,8 +140,13 @@
       ],
       "speed": 0.7,
       "tin": "flash",
-      "note": "Text-free slot for client's on-screen text: 'Botox for just $10/unit!' Flash on the big hit (6.0 s), slow-mo through the breakdown — longest hold for the key offer.",
-      "cx": 0.6
+      "note": "Flash on the big hit; gold box lands two beats in and holds through the breakdown.",
+      "cx": 0.6,
+      "text": "Botox for just $10/unit!",
+      "highlight": [
+        "$10/unit"
+      ],
+      "size": 120
     },
     {
       "kind": "burst",
@@ -130,7 +179,7 @@
     },
     {
       "name": "6 CLOSING",
-      "kind": "plain",
+      "kind": "cta",
       "src": "CLINIC",
       "ss": 5.6,
       "beats": 4,
@@ -139,8 +188,15 @@
         1.0
       ],
       "tin": "punch",
-      "note": "Text-free slot for client's on-screen text: 'January 7 • 11 AM–4 PM'. Zoom punch onto the St. George lobby + reception.",
-      "cx": 0.63
+      "note": "Zoom punch onto reception; gold box on the date.",
+      "cx": 0.63,
+      "text": "January 7 • 11 AM–4 PM",
+      "highlight": [
+        "january",
+        "7"
+      ],
+      "size": 70,
+      "ty": 900
     },
     {
       "name": "END SLOT",
