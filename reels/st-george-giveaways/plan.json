@@ -1,6 +1,6 @@
 {
-  "_comment": "St. George Grand Opening giveaways reel - Golden State Dermatology. v3: cut to the client's chosen track (95.04 BPM, downbeat at 0.33 s, 15.3 s), v5 adds the brief's on-screen text back. Song starts at t=0; the hook absorbs the 0.33 s lead-in so every later cut sits on the beat grid. footage/ holds the client's clips (symlinked; not committed).",
-  "title": "Golden State Dermatology · St. George Giveaways · v5 (with text)",
+  "_comment": "St. George Grand Opening giveaways reel - Golden State Dermatology. v3: cut to the client's chosen track (95.04 BPM, downbeat at 0.33 s, 15.3 s), v5 adds the brief's on-screen text back. Song starts at t=0; the hook absorbs the 0.33 s lead-in so every later cut sits on the beat grid. footage/ holds the client's clips (symlinked; not committed). v6: montage and end slot removed so every text scene holds longer (prizes 2.5 s each). v7: St. George drone intro over the song's lead-in; bowl hook moves to the first hit (2.2 s).",
+  "title": "Golden State Dermatology · St. George Giveaways · v7 (drone intro)",
   "size": [
     1080,
     1920
@@ -28,39 +28,54 @@
     "BOTOX2": "footage/BOTOX2.mov",
     "REDLIGHT": "footage/REDLIGHT.mov",
     "SHELF": "footage/SHELF.mp4",
-    "CLINIC": "footage/CLINIC.mp4"
+    "CLINIC": "footage/CLINIC.mp4",
+    "DRONE": "footage/DRONE.mp4"
   },
   "shots": [
+    {
+      "name": "0 INTRO",
+      "kind": "plain",
+      "src": "DRONE",
+      "ss": 6.0,
+      "beats": 3.521,
+      "z": [
+        1.0,
+        1.08
+      ],
+      "cx": 0.4,
+      "tin": "cut",
+      "note": "St. George drone: homes, palms and red cliffs over the song's lead-in. No text."
+    },
     {
       "name": "1 HOOK",
       "kind": "title",
       "src": "RAFFLE",
       "ss": 0.3,
-      "beats": 3.521,
+      "beats": 4,
       "z": [
         1.0,
         1.12
       ],
-      "tin": "cut",
-      "note": "Words slam in on the song's first three beats (0.33/0.95/1.59 s) over the raffle bowl.",
+      "tin": "flash",
+      "note": "Flash on the first hit (2.2 s); words slam in on three beats over the raffle bowl. 2.5 s.",
       "title_words": [
         {
           "text": "GRAND OPENING =",
-          "beat": 0.52,
+          "beat": 0,
           "size": 84,
           "y": 610,
           "color": "cream"
         },
         {
           "text": "BIG",
-          "beat": 1.52,
+          "beat": 1,
           "size": 230,
           "y": 780,
           "color": "orange"
         },
         {
           "text": "GIVEAWAYS!",
-          "beat": 2.52,
+          "beat": 2,
           "size": 140,
           "y": 1030,
           "color": "cream"
@@ -72,13 +87,13 @@
       "kind": "cta",
       "src": "BASKET",
       "ss": 5.0,
-      "beats": 2,
+      "beats": 4,
       "z": [
         1.08,
         1.0
       ],
       "tin": "flash",
-      "note": "Gold box on the brand name one beat in.",
+      "note": "2.5 s. Gold box on the brand name one beat in.",
       "text": "Win a La Roche-Posay skincare basket.",
       "highlight": [
         "la",
@@ -92,13 +107,13 @@
       "kind": "cta",
       "src": "BOTOX",
       "ss": 1.8,
-      "beats": 2,
+      "beats": 4,
       "z": [
         1.0,
         1.1
       ],
       "tin": "whip",
-      "note": "Whip pan. Gold box on '30 units'.",
+      "note": "2.5 s. Whip pan. Gold box on '30 units'.",
       "text": "30 units of Botox",
       "highlight": [
         "30",
@@ -112,13 +127,13 @@
       "kind": "cta",
       "src": "REDLIGHT",
       "ss": 2.6,
-      "beats": 2,
+      "beats": 4,
       "z": [
         1.0,
         1.08
       ],
       "tin": "cutout",
-      "note": "Cutout reveal. Gold box on 'red light'.",
+      "note": "2.5 s. Cutout reveal. Gold box on 'red light'.",
       "cx": 0.5,
       "text": "PLUS a red light treatment session",
       "highlight": [
@@ -133,49 +148,20 @@
       "kind": "line",
       "src": "BOTOX2",
       "ss": 0.8,
-      "beats": 6,
+      "beats": 5,
       "z": [
         1.0,
         1.12
       ],
       "speed": 0.7,
       "tin": "flash",
-      "note": "Flash on the big hit; gold box lands two beats in and holds through the breakdown.",
+      "note": "Flash as the music kicks back in (9.8 s); 3.2 s slow-mo hold, gold box two beats in.",
       "cx": 0.6,
       "text": "Botox for just $10/unit!",
       "highlight": [
         "$10/unit"
       ],
       "size": 120
-    },
-    {
-      "kind": "burst",
-      "src": "RAFFLE",
-      "ss": 9.3,
-      "beats": 0.5,
-      "tin": "flash",
-      "note": "Song returns (9.8 s): 4 cuts on 8th notes."
-    },
-    {
-      "kind": "burst",
-      "src": "SHELF",
-      "ss": 1.0,
-      "beats": 0.5,
-      "tin": "hit"
-    },
-    {
-      "kind": "burst",
-      "src": "BASKET",
-      "ss": 10.9,
-      "beats": 0.5,
-      "tin": "hit"
-    },
-    {
-      "kind": "burst",
-      "src": "REDLIGHT",
-      "ss": 8.0,
-      "beats": 0.5,
-      "tin": "hit"
     },
     {
       "name": "6 CLOSING",
@@ -188,7 +174,7 @@
         1.0
       ],
       "tin": "punch",
-      "note": "Zoom punch onto reception; gold box on the date.",
+      "note": "2.5 s: zoom punch onto reception, gold box on the date; runs to the end of the song. Logo can sit above the text.",
       "cx": 0.63,
       "text": "January 7 • 11 AM–4 PM",
       "highlight": [
@@ -197,15 +183,6 @@
       ],
       "size": 70,
       "ty": 900
-    },
-    {
-      "name": "END SLOT",
-      "kind": "end",
-      "src": null,
-      "beats": 2.7,
-      "tin": "flash",
-      "fill": "navy",
-      "note": "Clean navy slot for the logo; runs to the end of the song."
     }
   ]
 }
