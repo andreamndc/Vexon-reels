@@ -1,6 +1,6 @@
 {
-  "_comment": "St. George Grand Opening giveaways reel - Golden State Dermatology. v3: cut to the client's chosen track (95.04 BPM, downbeat at 0.33 s, 15.3 s), NO on-screen text (client adds text manually). Song starts at t=0; the hook absorbs the 0.33 s lead-in so every later cut sits on the beat grid. Footage slots are placeholders until clips are dropped into footage/.",
-  "title": "Golden State Dermatology · St. George Giveaways · v3 (music cut, no text)",
+  "_comment": "St. George Grand Opening giveaways reel - Golden State Dermatology. v3: cut to the client's chosen track (95.04 BPM, downbeat at 0.33 s, 15.3 s), NO on-screen text (client adds text manually). Song starts at t=0; the hook absorbs the 0.33 s lead-in so every later cut sits on the beat grid. footage/ holds the client's clips (symlinked; not committed).",
+  "title": "Golden State Dermatology · St. George Giveaways · v4 (client footage)",
   "size": [
     1080,
     1920
@@ -9,7 +9,7 @@
   "bpm": 95.04,
   "music_note": "Cut to the client track (95 BPM). Exported silent; add the same sound in-app from 0:00.",
   "look": {
-    "grade": true,
+    "grade": false,
     "grain": true,
     "beat_pulse": true,
     "card_border": false
@@ -22,46 +22,46 @@
   "title_font": "Cinzel-Bold.woff",
   "subtitle_font": "Outfit-SemiBold.woff",
   "sources": {
+    "RAFFLE": "footage/RAFFLE.mov",
     "BASKET": "footage/BASKET.mp4",
-    "LRP": "footage/LRP.mp4",
-    "BOTOX": "footage/BOTOX.mp4",
-    "BOTOX2": "footage/BOTOX2.mp4",
-    "REDLIGHT": "footage/REDLIGHT.mp4",
-    "UGC": "footage/UGC.mp4",
+    "BOTOX": "footage/BOTOX.mov",
+    "BOTOX2": "footage/BOTOX2.mov",
+    "REDLIGHT": "footage/REDLIGHT.mov",
+    "SHELF": "footage/SHELF.mp4",
     "CLINIC": "footage/CLINIC.mp4"
   },
   "shots": [
     {
       "name": "1 HOOK",
       "kind": "plain",
-      "src": "BASKET",
-      "ss": 0.5,
+      "src": "RAFFLE",
+      "ss": 0.3,
       "beats": 3.521,
       "z": [
         1.0,
         1.12
       ],
       "tin": "cut",
-      "note": "Text-free slot for client's on-screen text: 'Grand Opening = BIG Giveaways!' Basket close-ups through the song's pause; cut lands on the hit at 2.2 s."
+      "note": "Text-free slot for client's on-screen text: 'Grand Opening = BIG Giveaways!' Raffle bowl: hand digging through tickets through the song's pause; cut lands on the hit at 2.2 s."
     },
     {
       "name": "2 PRIZE 01",
       "kind": "plain",
-      "src": "LRP",
-      "ss": 0.5,
+      "src": "BASKET",
+      "ss": 5.0,
       "beats": 2,
       "z": [
         1.08,
         1.0
       ],
       "tin": "flash",
-      "note": "Text-free slot for client's on-screen text: 'Win a La Roche-Posay skincare basket.' Flash on the beat."
+      "note": "Text-free slot for client's on-screen text: 'Win a La Roche-Posay skincare basket.' Flash on the beat. St. George Dermatology bag + La Roche-Posay basket."
     },
     {
       "name": "3 PRIZE 02",
       "kind": "plain",
       "src": "BOTOX",
-      "ss": 0.5,
+      "ss": 1.8,
       "beats": 2,
       "z": [
         1.0,
@@ -74,20 +74,21 @@
       "name": "4 PRIZE 03",
       "kind": "plain",
       "src": "REDLIGHT",
-      "ss": 0.5,
+      "ss": 2.6,
       "beats": 2,
       "z": [
         1.0,
         1.08
       ],
       "tin": "cutout",
-      "note": "Text-free slot for client's on-screen text: 'PLUS a red light treatment session'. Cutout reveal."
+      "note": "Text-free slot for client's on-screen text: 'PLUS a red light treatment session'. Cutout reveal. LED mask in red mode.",
+      "cx": 0.5
     },
     {
       "name": "5 SPECIAL OFFER",
       "kind": "plain",
       "src": "BOTOX2",
-      "ss": 1.0,
+      "ss": 0.8,
       "beats": 6,
       "z": [
         1.0,
@@ -95,34 +96,35 @@
       ],
       "speed": 0.7,
       "tin": "flash",
-      "note": "Text-free slot for client's on-screen text: 'Botox for just $10/unit!' Flash on the big hit (6.0 s), slow-mo through the breakdown — longest hold for the key offer."
+      "note": "Text-free slot for client's on-screen text: 'Botox for just $10/unit!' Flash on the big hit (6.0 s), slow-mo through the breakdown — longest hold for the key offer.",
+      "cx": 0.6
     },
     {
       "kind": "burst",
-      "src": "UGC",
-      "ss": 1.0,
+      "src": "RAFFLE",
+      "ss": 9.3,
       "beats": 0.5,
       "tin": "flash",
       "note": "Song returns (9.8 s): 4 cuts on 8th notes."
     },
     {
       "kind": "burst",
+      "src": "SHELF",
+      "ss": 1.0,
+      "beats": 0.5,
+      "tin": "hit"
+    },
+    {
+      "kind": "burst",
       "src": "BASKET",
-      "ss": 4.0,
+      "ss": 10.9,
       "beats": 0.5,
       "tin": "hit"
     },
     {
       "kind": "burst",
       "src": "REDLIGHT",
-      "ss": 4.0,
-      "beats": 0.5,
-      "tin": "hit"
-    },
-    {
-      "kind": "burst",
-      "src": "UGC",
-      "ss": 5.0,
+      "ss": 8.0,
       "beats": 0.5,
       "tin": "hit"
     },
@@ -130,14 +132,15 @@
       "name": "6 CLOSING",
       "kind": "plain",
       "src": "CLINIC",
-      "ss": 3.0,
+      "ss": 5.6,
       "beats": 4,
       "z": [
         1.1,
         1.0
       ],
       "tin": "punch",
-      "note": "Text-free slot for client's on-screen text: 'January 7 • 11 AM–4 PM'. Zoom punch onto clinic/team."
+      "note": "Text-free slot for client's on-screen text: 'January 7 • 11 AM–4 PM'. Zoom punch onto the St. George lobby + reception.",
+      "cx": 0.63
     },
     {
       "name": "END SLOT",
