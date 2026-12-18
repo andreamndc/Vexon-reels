@@ -1,6 +1,6 @@
 {
-  "_comment": "St. George Grand Opening giveaways reel - Golden State Dermatology. v3: cut to the client's chosen track (95.04 BPM, downbeat at 0.33 s, 15.3 s), v5 adds the brief's on-screen text back. Song starts at t=0; the hook absorbs the 0.33 s lead-in so every later cut sits on the beat grid. footage/ holds the client's clips (symlinked; not committed). v6: montage and end slot removed so every text scene holds longer (prizes 2.5 s each). v7: St. George drone intro over the song's lead-in; bowl hook moves to the first hit (2.2 s). NO-TEXT variant generated from plan.json.",
-  "title": "Golden State Dermatology · St. George Giveaways · v7 NO TEXT (drone intro)",
+  "_comment": "St. George Grand Opening giveaways reel - Golden State Dermatology. v3: cut to the client's chosen track (95.04 BPM, downbeat at 0.33 s, 15.3 s), v5 adds the brief's on-screen text back. Song starts at t=0; the hook absorbs the 0.33 s lead-in so every later cut sits on the beat grid. footage/ holds the client's clips (symlinked; not committed). v6: montage and end slot removed so every text scene holds longer (prizes 2.5 s each). v7: St. George drone intro over the song's lead-in; bowl hook moves to the first hit (2.2 s). NO-TEXT variant generated from plan.json. v8: trimmed to the song's 15.3 s.",
+  "title": "Golden State Dermatology · St. George Giveaways · v8 NO TEXT (drone intro)",
   "size": [
     1080,
     1920
@@ -51,52 +51,52 @@
       "kind": "plain",
       "src": "RAFFLE",
       "ss": 0.3,
-      "beats": 4,
+      "beats": 3,
       "z": [
         1.0,
         1.12
       ],
       "tin": "flash",
-      "note": "Flash on the first hit (2.2 s); words slam in on three beats over the raffle bowl. 2.5 s."
+      "note": "Flash on the first hit (2.2 s); words slam in on three 8th notes over the raffle bowl."
     },
     {
       "name": "2 PRIZE 01",
       "kind": "plain",
       "src": "BASKET",
       "ss": 5.0,
-      "beats": 4,
+      "beats": 3.5,
       "z": [
         1.08,
         1.0
       ],
       "tin": "flash",
-      "note": "2.5 s. Gold box on the brand name one beat in."
+      "note": "Gold box on the brand name one beat in."
     },
     {
       "name": "3 PRIZE 02",
       "kind": "plain",
       "src": "BOTOX",
       "ss": 1.8,
-      "beats": 4,
+      "beats": 3.5,
       "z": [
         1.0,
         1.1
       ],
       "tin": "whip",
-      "note": "2.5 s. Whip pan. Gold box on '30 units'."
+      "note": "Whip pan. Gold box on '30 units'."
     },
     {
       "name": "4 PRIZE 03",
       "kind": "plain",
       "src": "REDLIGHT",
       "ss": 2.6,
-      "beats": 4,
+      "beats": 3.5,
       "z": [
         1.0,
         1.08
       ],
       "tin": "cutout",
-      "note": "2.5 s. Cutout reveal. Gold box on 'red light'.",
+      "note": "Cutout reveal. Gold box on 'red light'.",
       "cx": 0.5
     },
     {
@@ -104,14 +104,14 @@
       "kind": "plain",
       "src": "BOTOX2",
       "ss": 0.8,
-      "beats": 5,
+      "beats": 4,
       "z": [
         1.0,
         1.12
       ],
       "speed": 0.7,
       "tin": "flash",
-      "note": "Flash as the music kicks back in (9.8 s); 3.2 s slow-mo hold, gold box two beats in.",
+      "note": "Flash as the music kicks back in (9.8 s), slow-mo hold, gold box two beats in.",
       "cx": 0.6
     },
     {
@@ -119,13 +119,13 @@
       "kind": "plain",
       "src": "CLINIC",
       "ss": 5.6,
-      "beats": 4,
+      "beats": 3.262,
       "z": [
         1.1,
         1.0
       ],
       "tin": "punch",
-      "note": "2.5 s: zoom punch onto reception, gold box on the date; runs to the end of the song. Logo can sit above the text.",
+      "note": "zoom punch onto reception, gold box on the date; runs to the end of the song. Logo can sit above the text.",
       "cx": 0.63
     }
   ]
