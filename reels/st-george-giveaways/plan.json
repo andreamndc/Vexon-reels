@@ -1,11 +1,26 @@
 {
-  "_comment": "St. George Grand Opening - giveaways reel. Built from the approved longevity-assessment plan. Footage slots are placeholders until client/stock clips are dropped into footage/ under the same names.",
-  "title": "VEXON · St. George Grand Opening Giveaways · Storyboard",
-  "size": [1080, 1920],
+  "_comment": "St. George Grand Opening - giveaways reel for Golden State Dermatology (navy + gold). Built on the house reel template; the 'orange' accent slot is remapped to brand gold. Footage slots are placeholders until client/stock clips are dropped into footage/ under the same names. Fonts: Cinzel stands in for Trajan Pro (titles) and Outfit for TT Chocolates (subtitles/tags) until the licensed files are supplied; swap title_font/subtitle_font and copy the files into the skill's assets/fonts.",
+  "title": "Golden State Dermatology · St. George Giveaways · Storyboard",
+  "size": [
+    1080,
+    1920
+  ],
   "fps": 30,
   "bpm": 140,
   "music_note": "Cut at 140 BPM; exported silent. Add an upbeat track in-app on a downbeat.",
-  "look": {"grade": true, "grain": true, "beat_pulse": true, "card_border": false},
+  "look": {
+    "grade": true,
+    "grain": true,
+    "beat_pulse": true,
+    "card_border": false
+  },
+  "brand_colors": {
+    "orange": "#c9a227",
+    "gold": "#c9a227",
+    "navy": "#0d1f3c"
+  },
+  "title_font": "Cinzel-Bold.woff",
+  "subtitle_font": "Outfit-SemiBold.woff",
   "sources": {
     "BASKET": "footage/BASKET.mp4",
     "LRP": "footage/LRP.mp4",
@@ -16,36 +31,201 @@
     "CLINIC": "footage/CLINIC.mp4"
   },
   "shots": [
-    {"name": "1 HOOK", "kind": "title", "src": "BASKET", "ss": 0.5, "bars": 2, "z": [1.0, 1.12], "bright": -0.06, "tin": "cut",
-     "note": "Skincare basket close-ups, slow push-in. Words slam in on beats 0/2/4 with font flicker. Suggested caption/VO: \"St. George, we've got some pretty exciting things in store for you!\"",
-     "title_words": [
-       {"text": "GRAND OPENING =", "beat": 0, "size": 105, "y": 650, "color": "cream"},
-       {"text": "BIG", "beat": 2, "size": 230, "y": 815, "color": "orange"},
-       {"text": "GIVEAWAYS!", "beat": 4, "size": 170, "y": 1010, "color": "cream"}]},
-    {"name": "2 RAFFLE · 01", "src": "LRP", "ss": 0.5, "bars": 2, "z": [1.08, 1.0], "num": "01", "tin": "flash",
-     "text": "Win a La Roche-Posay skincare basket.", "highlight": ["la", "roche-posay"],
-     "note": "White flash in. Prize 01: La Roche-Posay product b-roll. Outlined 01 slides in."},
-    {"name": "3 RAFFLE · 02", "src": "BOTOX", "ss": 0.5, "bars": 2, "z": [1.0, 1.1], "num": "02", "tin": "whip",
-     "text": "30 units of Botox", "highlight": ["30", "units"],
-     "note": "Whip pan. Prize 02: Botox treatment b-roll."},
-    {"name": "4 RAFFLE · 03", "src": "REDLIGHT", "ss": 0.5, "bars": 2, "z": [1.0, 1.08], "num": "03", "tin": "cutout",
-     "text": "PLUS a red light treatment session", "highlight": ["red", "light"],
-     "note": "Paper-cutout reveal. Prize 03: red light treatment footage."},
-    {"kind": "burst", "src": "BASKET", "ss": 3.0, "beats": 0.5, "tin": "flash", "note": "Drop into the offer: 8 cuts on 8th notes across all prizes + UGC."},
-    {"kind": "burst", "src": "UGC", "ss": 1.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "LRP", "ss": 4.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "BOTOX", "ss": 5.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "REDLIGHT", "ss": 4.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "UGC", "ss": 5.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "CLINIC", "ss": 2.0, "beats": 0.5, "tin": "hit"},
-    {"kind": "burst", "src": "BOTOX2", "ss": 1.0, "beats": 0.5, "tin": "hit"},
-    {"name": "5 SPECIAL OFFER", "src": "BOTOX2", "ss": 3.0, "bars": 2, "z": [1.0, 1.1], "speed": 0.8, "tin": "flash", "size": 120,
-     "text": "Botox for just $10/unit!", "highlight": ["$10/unit"],
-     "note": "Flash in after the drop. Event-exclusive price, larger type, 0.8x slow-mo. No number behind it."},
-    {"name": "6 CLOSING", "kind": "cta", "src": "CLINIC", "ss": 3.0, "bars": 2, "z": [1.1, 1.0], "bright": -0.1, "tin": "punch", "size": 86,
-     "text": "January 7 • 11 AM–4 PM", "highlight": ["january", "7"],
-     "note": "Zoom punch onto clinic/team footage. Date box on the beat. No arrow."},
-    {"name": "END SLOT", "kind": "end", "src": null, "bars": 1, "tin": "flash", "fill": "navy",
-     "note": "Clean navy slot; client adds the logo manually."}
+    {
+      "name": "1 HOOK",
+      "kind": "title",
+      "src": "BASKET",
+      "ss": 0.5,
+      "bars": 2,
+      "z": [
+        1.0,
+        1.12
+      ],
+      "bright": -0.06,
+      "tin": "cut",
+      "note": "Skincare basket close-ups, slow push-in. Words slam in on beats 0/2/4 with font flicker. Suggested caption/VO: \"St. George, we've got some pretty exciting things in store for you!\"",
+      "title_words": [
+        {
+          "text": "GRAND OPENING =",
+          "beat": 0,
+          "size": 84,
+          "y": 610,
+          "color": "cream"
+        },
+        {
+          "text": "BIG",
+          "beat": 2,
+          "size": 230,
+          "y": 780,
+          "color": "orange"
+        },
+        {
+          "text": "GIVEAWAYS!",
+          "beat": 4,
+          "size": 140,
+          "y": 1030,
+          "color": "cream"
+        }
+      ]
+    },
+    {
+      "name": "2 RAFFLE · 01",
+      "src": "LRP",
+      "ss": 0.5,
+      "bars": 2,
+      "z": [
+        1.08,
+        1.0
+      ],
+      "num": "01",
+      "tin": "flash",
+      "text": "Win a La Roche-Posay skincare basket.",
+      "highlight": [
+        "la",
+        "roche-posay"
+      ],
+      "note": "White flash in. Prize 01: La Roche-Posay product b-roll. Outlined 01 slides in.",
+      "size": 72
+    },
+    {
+      "name": "3 RAFFLE · 02",
+      "src": "BOTOX",
+      "ss": 0.5,
+      "bars": 2,
+      "z": [
+        1.0,
+        1.1
+      ],
+      "num": "02",
+      "tin": "whip",
+      "text": "30 units of Botox",
+      "highlight": [
+        "30",
+        "units"
+      ],
+      "note": "Whip pan. Prize 02: Botox treatment b-roll."
+    },
+    {
+      "name": "4 RAFFLE · 03",
+      "src": "REDLIGHT",
+      "ss": 0.5,
+      "bars": 2,
+      "z": [
+        1.0,
+        1.08
+      ],
+      "num": "03",
+      "tin": "cutout",
+      "text": "PLUS a red light treatment session",
+      "highlight": [
+        "red",
+        "light"
+      ],
+      "note": "Paper-cutout reveal. Prize 03: red light treatment footage."
+    },
+    {
+      "kind": "burst",
+      "src": "BASKET",
+      "ss": 3.0,
+      "beats": 0.5,
+      "tin": "flash",
+      "note": "Drop into the offer: 8 cuts on 8th notes across all prizes + UGC."
+    },
+    {
+      "kind": "burst",
+      "src": "UGC",
+      "ss": 1.0,
+      "beats": 0.5,
+      "tin": "hit"
+    },
+    {
+      "kind": "burst",
+      "src": "LRP",
+      "ss": 4.0,
+      "beats": 0.5,
+      "tin": "hit"
+    },
+    {
+      "kind": "burst",
+      "src": "BOTOX",
+      "ss": 5.0,
+      "beats": 0.5,
+      "tin": "hit"
+    },
+    {
+      "kind": "burst",
+      "src": "REDLIGHT",
+      "ss": 4.0,
+      "beats": 0.5,
+      "tin": "hit"
+    },
+    {
+      "kind": "burst",
+      "src": "UGC",
+      "ss": 5.0,
+      "beats": 0.5,
+      "tin": "hit"
+    },
+    {
+      "kind": "burst",
+      "src": "CLINIC",
+      "ss": 2.0,
+      "beats": 0.5,
+      "tin": "hit"
+    },
+    {
+      "kind": "burst",
+      "src": "BOTOX2",
+      "ss": 1.0,
+      "beats": 0.5,
+      "tin": "hit"
+    },
+    {
+      "name": "5 SPECIAL OFFER",
+      "src": "BOTOX2",
+      "ss": 3.0,
+      "bars": 2,
+      "z": [
+        1.0,
+        1.1
+      ],
+      "speed": 0.8,
+      "tin": "flash",
+      "size": 120,
+      "text": "Botox for just $10/unit!",
+      "highlight": [
+        "$10/unit"
+      ],
+      "note": "Flash in after the drop. Event-exclusive price, larger type, 0.8x slow-mo. No number behind it."
+    },
+    {
+      "name": "6 CLOSING",
+      "kind": "cta",
+      "src": "CLINIC",
+      "ss": 3.0,
+      "bars": 2,
+      "z": [
+        1.1,
+        1.0
+      ],
+      "bright": -0.1,
+      "tin": "punch",
+      "size": 70,
+      "text": "January 7 • 11 AM–4 PM",
+      "highlight": [
+        "january",
+        "7"
+      ],
+      "note": "Zoom punch onto clinic/team footage. Date box on the beat. No arrow."
+    },
+    {
+      "name": "END SLOT",
+      "kind": "end",
+      "src": null,
+      "bars": 1,
+      "tin": "flash",
+      "fill": "navy",
+      "note": "Clean navy slot; client adds the logo manually."
+    }
   ]
 }
