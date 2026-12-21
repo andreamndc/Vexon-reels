@@ -1,0 +1,3 @@
+reels/*/footage/*.mp4
+reels/*/out/
+__pycache__/
