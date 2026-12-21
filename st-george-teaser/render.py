@@ -2,6 +2,7 @@
 """Render the St. George teaser from plan.json (timing taken from the reference TikTok template).
 
   python3 render.py out.mp4               full render, silent audio track
+  python3 render.py out.mp4 --no-text     same edit with no text, labels or text shading
   python3 render.py sheet.png --sheet     storyboard: one frame per shot
   python3 render.py prefix --stills 5.2,9 single frames
 
@@ -20,6 +21,7 @@ C = {k: rgb(v) for k, v in P['colors'].items()}
 for i, s in enumerate(SHOTS):
     s['f0'] = round(s['t'] * FPS); s['f1'] = round((SHOTS[i + 1]['t'] if i + 1 < len(SHOTS) else END) * FPS)
 NF = round(END * FPS)
+NOTEXT = '--no-text' in sys.argv
 TITLE, TITLE_B, SUB, SUB_B = 'Cinzel-Black.ttf', 'Cinzel-Bold.ttf', 'Outfit-Medium.ttf', 'Outfit-ExtraBold.ttf'
 _f = {}
 def font(n, s):
@@ -39,6 +41,7 @@ def placeholder(key, w):
         a = np.array([44, 84, 134]) * (1 - g) + np.array([14, 34, 68]) * g
         a = a * (1 - 0.25 * r ** 2)
         im = Image.fromarray(np.broadcast_to(a, (H, w, 3)).astype(np.uint8).copy()); d = ImageDraw.Draw(im)
+        if NOTEXT: _ph[key, w] = im; return im
         d.rectangle((26, 26, w - 26, H - 26), outline=C['gold'], width=3)
         lab = P['clips'][key]['label']
         d.multiline_text((w / 2, 520), 'CLIP:\n' + lab, font=fit(SUB, lab, w - 90, 46), fill=(190, 206, 228), anchor='mm', align='center', spacing=14)
@@ -66,11 +69,12 @@ def zoom(im, z):
     return im.resize((w, h), Image.BICUBIC, box=(dx, dy, w - dx, h - dy))
 ys = np.arange(H)
 SCRIM = (1 - 0.62 * np.clip(1 - np.abs(ys - 1060) / 520, 0, 1) ** 0.8)[:, None, None]
-def scrim(im): return Image.fromarray((np.asarray(im, np.float32) * SCRIM).astype(np.uint8))
+def scrim(im): return im if NOTEXT else Image.fromarray((np.asarray(im, np.float32) * SCRIM).astype(np.uint8))
 
 # ---- text
 CY = 1060   # one centre line for every card and caption, so text never jumps between cuts
 def block(im, text, sub, fill, over):
+    if NOTEXT: return im
     f = fit(TITLE, text, 900, 150); lines = text.split('\n'); lh = f.size * 1.12
     L = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L)
     y = CY - lh * (len(lines) - 1) / 2
@@ -118,6 +122,7 @@ def frame(fi):
         for i, (key, t, _) in enumerate(s['panels']):
             m = fi - round(t * FPS)
             if m >= 0: im.paste(zoom(footage(key, m, pw), 1.02 + .05 * q), (i * pw, 0))
+        if NOTEXT: return im
         im = scrim(im); L = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L)
         f = fit(TITLE, '\n'.join(x[2] for x in s['panels']), pw - 36, 110)
         for i, (_, t, w) in enumerate(s['panels']):
@@ -127,7 +132,7 @@ def frame(fi):
     if 'bw_at' in s and fi >= round(s['bw_at'] * FPS): im = im.convert('L').convert('RGB')
     im = scrim(im)
     if s.get('text'): im = block(im, s['text'], s.get('sub'), C['light'], True)
-    if 'title' in s: im = end_title(im, s['title'], n)
+    if 'title' in s and not NOTEXT: im = end_title(im, s['title'], n)
     for a, b in P['leaks']:
         if a <= fi / FPS < b: im = leak(im, (fi / FPS - a) / (b - a))
     return im
