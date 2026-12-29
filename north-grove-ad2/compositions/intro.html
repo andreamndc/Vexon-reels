@@ -1,0 +1,105 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Avenir Next";
+      src: url("assets/fonts/AvenirNext-Medium.otf") format("opentype");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Avenir Next";
+      src: url("assets/fonts/AvenirNext-Regular.otf") format("opentype");
+      font-weight: 400;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Avenir Next", sans-serif;
+      font-synthesis: none;
+    }
+    .pb-chip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: fit-content;
+      height: 78px;
+      padding: 0 34px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-radius: 39px;
+      background: var(--brand-cream, #fbf6ee);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+      color: var(--brand-teal, #00504f);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    #pb-chip-1 { top: 990px; }
+    #pb-chip-2 { top: 1076px; }
+    #pb-chip-3 { top: 1162px; }
+    .pb-box {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      border: 5px solid var(--brand-teal, #00504f);
+      flex: none;
+    }
+    .pb-fill {
+      position: absolute;
+      inset: -5px;
+      border-radius: 14px;
+      background: var(--brand-orange, #f58232);
+    }
+    .pb-tick {
+      position: absolute;
+      inset: -5px;
+      width: 50px;
+      height: 50px;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+    {"id":"chip1","type":"string","label":"Checklist 1","default":"Live at North Grove"},
+    {"id":"chip2","type":"string","label":"Checklist 2","default":"Stay active"},
+    {"id":"chip3","type":"string","label":"Checklist 3","default":"Fits your everyday routine"}
+  ]' data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="pb-chip-1" class="pb-chip clip" data-start="0.55" data-duration="3.8">
+      <div class="pb-box"><div class="pb-fill" id="pb-fill-1"></div>
+        <svg class="pb-tick" viewBox="2 2 56 56"><path id="pb-tick-1" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
+      </div>
+      <span data-var-text="chip1">Live at North Grove</span>
+    </div>
+    <div id="pb-chip-2" class="pb-chip clip" data-start="1.5" data-duration="2.85">
+      <div class="pb-box"><div class="pb-fill" id="pb-fill-2"></div>
+        <svg class="pb-tick" viewBox="2 2 56 56"><path id="pb-tick-2" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
+      </div>
+      <span data-var-text="chip2">Stay active</span>
+    </div>
+    <div id="pb-chip-3" class="pb-chip clip" data-start="2.3" data-duration="2.05">
+      <div class="pb-box"><div class="pb-fill" id="pb-fill-3"></div>
+        <svg class="pb-tick" viewBox="2 2 56 56"><path id="pb-tick-3" d="M15 31 L26 42 L46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>
+      </div>
+      <span data-var-text="chip3">Fits your everyday routine</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Chip i: slides in, then ticks on its spoken word (scene-local seconds).
+    const chips = [
+      { i: 1, inAt: 0.55, tick: 1.08 }, // "North Grove"
+      { i: 2, inAt: 1.5, tick: 1.86 },  // "active"
+      { i: 3, inAt: 2.3, tick: 3.62 },  // "routine"
+    ];
+    chips.forEach(({ i, inAt, tick }) => {
+      tl.fromTo(`#pb-chip-${i}`, { y: 24, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, inAt);
+      tl.fromTo(`#pb-fill-${i}`, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2.5)" }, tick);
+      tl.fromTo(`#pb-tick-${i}`, { attr: { "stroke-dashoffset": 50 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.2, ease: "power2.out" }, tick + 0.04);
+      tl.fromTo(`#pb-chip-${i}`, { scale: 1 }, { scale: 1.07, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false }, tick);
+    });
+    tl.to(".pb-chip", { y: -30, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.05 }, 4.1);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

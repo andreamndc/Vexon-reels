@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Avenir Next"; src: url("assets/fonts/AvenirNext-Medium.otf") format("opentype"); font-weight: 500; }
+    @font-face { font-family: "Avenir Next"; src: url("assets/fonts/AvenirNext-Regular.otf") format("opentype"); font-weight: 400; }
+    @font-face { font-family: "NG Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; font-family: "Avenir Next", sans-serif; font-synthesis: none; }
+    .emo { font-family: "NG Emoji", sans-serif; }
+    .card { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 860px; padding: 20px 40px 20px 20px; display: flex; align-items: center; gap: 24px; border-radius: 34px; background: var(--brand-cream, #fbf6ee); box-shadow: 0 16px 44px rgba(0,0,0,0.3); color: var(--brand-teal, #00504f); }
+    .card-emoji { flex: none; width: 96px; height: 96px; border-radius: 48px; background: var(--brand-orange, #f58232); display: flex; align-items: center; justify-content: center; font-size: 52px; font-family: "NG Emoji", sans-serif; }
+    .card-text { font-size: 44px; font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; white-space: nowrap; }
+    .card-sub { display: block; margin-top: 4px; font-size: 34px; opacity: 0.85; }
+    .check { position: absolute; right: -22px; top: -22px; width: 76px; height: 76px; border-radius: 38px; background: var(--brand-teal, #00504f); border: 5px solid var(--brand-cream, #fbf6ee); }
+    .check svg { width: 100%; height: 100%; }
+    #of-two { position: absolute; left: 65px; right: 65px; top: 760px; display: flex; flex-direction: column; align-items: center; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.5); }
+    #of-two-row { display: flex; align-items: center; gap: 26px; }
+    #of-two-num { width: 170px; height: 170px; border-radius: 85px; background: var(--brand-orange, #f58232); display: flex; align-items: center; justify-content: center; font-size: 120px; font-weight: 700; font-synthesis: weight; -webkit-text-stroke: 1.5px #fff; text-shadow: none; box-shadow: 0 14px 40px rgba(0,0,0,0.3); line-height: 1; padding-top: 8px; }
+    #of-two-words { font-size: 58px; font-weight: 700; font-synthesis: weight; -webkit-text-stroke: 0.8px #fff; line-height: 0.98; letter-spacing: -0.01em; }
+    #of-two-sub { margin-top: 16px; padding: 10px 28px; border-radius: 40px; background: var(--brand-teal, #00504f); font-size: 40px; font-weight: 500; text-shadow: none; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  </style>
+  <div id="root" data-composition-id="offer" data-width="1080" data-height="1920"
+    data-composition-variables='[
+      {"id":"two-words","type":"string","label":"Lockup","default":"fitness centers"},
+      {"id":"two-sub","type":"string","label":"Lockup pill","default":"Fully equipped"},
+      {"id":"feat-1","type":"string","label":"Feature 1","default":"Cardio equipment"},
+      {"id":"feat-2","type":"string","label":"Feature 2","default":"Free weights"},
+      {"id":"feat-3","type":"string","label":"Feature 3","default":"Strength training"}
+    ]'>
+    <div id="of-two" class="clip" data-start="0.4" data-duration="2.9">
+      <div id="of-two-row">
+        <div id="of-two-num">2</div>
+        <div id="of-two-words"><span data-var-text="two-words">fitness<br>centers</span></div>
+      </div>
+      <div id="of-two-sub"><span data-var-text="two-sub">Fully equipped</span></div>
+    </div>
+    <div id="of-c1" class="card clip" data-start="3.3" data-duration="1.3" style="top: 860px">
+      <div class="card-emoji">🏃‍♀️</div><div class="card-text" data-var-text="feat-1">Cardio equipment</div><div class="check" id="of-c1-check"><svg viewBox="0 0 76 76"><path id="of-c1-tick" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+    </div>
+    <div id="of-c2" class="card clip" data-start="4.6" data-duration="1.2" style="top: 860px">
+      <div class="card-emoji">🏋️</div><div class="card-text" data-var-text="feat-2">Free weights</div><div class="check" id="of-c2-check"><svg viewBox="0 0 76 76"><path id="of-c2-tick" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+    </div>
+    <div id="of-c3" class="card clip" data-start="5.8" data-duration="1.85" style="top: 860px">
+      <div class="card-emoji">💪</div><div class="card-text" data-var-text="feat-3">Strength training</div><div class="check" id="of-c3-check"><svg viewBox="0 0 76 76"><path id="of-c3-tick" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "With two fully equipped fitness centers": the 2 slams on "two", the pill on "equipped".
+    tl.fromTo("#of-two-num", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" }, 0.45);
+    tl.fromTo("#of-two-words", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 1.3);
+    tl.fromTo("#of-two-sub", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 1.0);
+    tl.to("#of-two", { y: -40, opacity: 0, duration: 0.2, ease: "power2.in" }, 3.05);
+    const card = (id, inAt, tick, outAt) => {
+      tl.fromTo(id, { y: -60, rotation: -4, scale: 0.85, opacity: 0 }, { y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.9)" }, inAt);
+      tl.fromTo(id + "-check", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, tick);
+      tl.fromTo(id + "-tick", { attr: { "stroke-dashoffset": 50 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.2, ease: "power2.out" }, tick + 0.08);
+      tl.to(id, { x: 160, opacity: 0, duration: 0.22, ease: "power2.in" }, outAt);
+    };
+    card("#of-c1", 3.3, 3.98, 4.38); // "cardio equipment"
+    card("#of-c2", 4.6, 5.1, 5.58);  // "free weights"
+    card("#of-c3", 5.8, 6.38, 7.4);  // "strength training"
+    window.__timelines["offer"] = tl;
+  </script>
+</template>

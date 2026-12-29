@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Avenir Next"; src: url("assets/fonts/AvenirNext-Medium.otf") format("opentype"); font-weight: 500; }
+    @font-face { font-family: "Avenir Next"; src: url("assets/fonts/AvenirNext-Regular.otf") format("opentype"); font-weight: 400; }
+    @font-face { font-family: "NG Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; font-family: "Avenir Next", sans-serif; font-synthesis: none; }
+    .emo { font-family: "NG Emoji", sans-serif; }
+    .card { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 860px; padding: 20px 40px 20px 20px; display: flex; align-items: center; gap: 24px; border-radius: 34px; background: var(--brand-cream, #fbf6ee); box-shadow: 0 16px 44px rgba(0,0,0,0.3); color: var(--brand-teal, #00504f); }
+    .card-emoji { flex: none; width: 96px; height: 96px; border-radius: 48px; background: var(--brand-orange, #f58232); display: flex; align-items: center; justify-content: center; font-size: 52px; font-family: "NG Emoji", sans-serif; }
+    .card-text { font-size: 44px; font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; white-space: nowrap; }
+    .card-sub { display: block; margin-top: 4px; font-size: 34px; opacity: 0.85; }
+    .check { position: absolute; right: -22px; top: -22px; width: 76px; height: 76px; border-radius: 38px; background: var(--brand-teal, #00504f); border: 5px solid var(--brand-cream, #fbf6ee); }
+    .check svg { width: 100%; height: 100%; }
+    #hk-panel { position: absolute; left: 0; right: 0; margin: 0 auto; top: 780px; width: 600px; display: flex; flex-direction: column; align-items: center; }
+    #hk-frame { position: relative; width: 600px; height: 210px; border-radius: 40px; background: var(--brand-teal, #00504f); border: 8px solid var(--brand-cream, #fbf6ee); box-shadow: 0 18px 48px rgba(0,0,0,0.35); display: flex; align-items: center; padding: 0 40px; gap: 34px; }
+    #hk-arrow { flex: none; width: 110px; height: 110px; border-radius: 55px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; }
+    #hk-arrow svg { width: 64px; height: 64px; }
+    #hk-floors { position: relative; flex: 1; height: 130px; overflow: hidden; }
+    .hk-floor { position: absolute; left: 0; right: 0; top: 0; height: 130px; display: flex; align-items: center; color: #fff; font-size: 104px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+    #hk-gym { font-size: 66px; color: var(--brand-orange, #f58232); font-weight: 700; font-synthesis: weight; -webkit-text-stroke: 1px var(--brand-orange, #f58232); }
+    #hk-label { margin-top: 18px; padding: 12px 30px; border-radius: 40px; background: var(--brand-orange, #f58232); color: #fff; font-size: 40px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,0.25); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"floor-name","type":"string","label":"Destination floor","default":"GYM"},{"id":"floor-label","type":"string","label":"Label","default":"Fitness center"}]'>
+    <div id="hk-panel" class="clip" data-start="0.15" data-duration="4.85">
+      <div id="hk-frame">
+        <div id="hk-arrow"><svg viewBox="0 0 64 64"><path id="hk-arrow-path" d="M32 10 L56 44 H8 Z" fill="#fff"/></svg></div>
+        <div id="hk-floors" data-layout-allow-overlap data-layout-allow-overflow data-layout-allow-occlusion>
+          <div class="hk-floor" id="hk-f1">1</div>
+          <div class="hk-floor" id="hk-f2">2</div>
+          <div class="hk-floor" id="hk-f3">3</div>
+          <div class="hk-floor" id="hk-gym"><span data-var-text="floor-name">GYM</span>&nbsp;<span class="emo" style="-webkit-text-stroke:0">💪</span></div>
+        </div>
+        <div class="check" id="hk-check"><svg viewBox="0 0 76 76"><path id="hk-tick" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+      </div>
+      <div id="hk-label"><span data-var-text="floor-label">Fitness center</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-frame", { y: 40, scale: 0.8, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.15);
+    tl.fromTo("#hk-label", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 1.16); // "fitness center"
+    tl.set(["#hk-f2", "#hk-f3", "#hk-gym"], { yPercent: 100 }, 0);
+    // "elevator ride": the arrow lights orange and the floors tick up, landing on GYM at "away".
+    tl.fromTo("#hk-arrow-path", { attr: { fill: "#ffffff" } }, { attr: { fill: "#f58232" }, duration: 0.15 }, 2.72);
+    tl.fromTo("#hk-arrow", { y: 0 }, { y: -10, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 2.72);
+    [["#hk-f1", "#hk-f2", 2.9], ["#hk-f2", "#hk-f3", 3.2], ["#hk-f3", "#hk-gym", 3.5]].forEach(([out, inn, t]) => {
+      tl.to(out, { yPercent: -100, duration: 0.18, ease: "power2.inOut" }, t);
+      tl.to(inn, { yPercent: 0, duration: 0.18, ease: "power2.inOut" }, t);
+    });
+    tl.fromTo("#hk-frame", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false }, 3.5);
+    tl.fromTo("#hk-check", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, 3.6);
+    tl.fromTo("#hk-tick", { attr: { "stroke-dashoffset": 50 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.2, ease: "power2.out" }, 3.68);
+    tl.to("#hk-panel", { y: -40, opacity: 0, duration: 0.22, ease: "power2.in" }, 4.75);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

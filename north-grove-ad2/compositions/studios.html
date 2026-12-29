@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Avenir Next"; src: url("assets/fonts/AvenirNext-Medium.otf") format("opentype"); font-weight: 500; }
+    @font-face { font-family: "Avenir Next"; src: url("assets/fonts/AvenirNext-Regular.otf") format("opentype"); font-weight: 400; }
+    @font-face { font-family: "NG Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; font-family: "Avenir Next", sans-serif; font-synthesis: none; }
+    .emo { font-family: "NG Emoji", sans-serif; }
+    .card { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 860px; padding: 20px 40px 20px 20px; display: flex; align-items: center; gap: 24px; border-radius: 34px; background: var(--brand-cream, #fbf6ee); box-shadow: 0 16px 44px rgba(0,0,0,0.3); color: var(--brand-teal, #00504f); }
+    .card-emoji { flex: none; width: 96px; height: 96px; border-radius: 48px; background: var(--brand-orange, #f58232); display: flex; align-items: center; justify-content: center; font-size: 52px; font-family: "NG Emoji", sans-serif; }
+    .card-text { font-size: 44px; font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; white-space: nowrap; }
+    .card-sub { display: block; margin-top: 4px; font-size: 34px; opacity: 0.85; }
+    .check { position: absolute; right: -22px; top: -22px; width: 76px; height: 76px; border-radius: 38px; background: var(--brand-teal, #00504f); border: 5px solid var(--brand-cream, #fbf6ee); }
+    .check svg { width: 100%; height: 100%; }
+    #st-switch { position: absolute; left: 0; right: 0; margin: 0 auto; top: 820px; width: fit-content; padding: 14px 34px 14px 18px; display: flex; align-items: center; gap: 16px; border-radius: 46px; background: var(--brand-orange, #f58232); color: #fff; font-size: 46px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 12px 36px rgba(0,0,0,0.3); }
+    #st-switch .ic { width: 64px; height: 64px; border-radius: 32px; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .sign { position: absolute; left: 0; right: 0; margin: 0 auto; width: 640px; height: 150px; border-radius: 22px; background: var(--brand-teal, #00504f); border: 6px solid #c9b48a; box-shadow: 0 16px 44px rgba(0,0,0,0.35); display: flex; align-items: center; gap: 26px; padding: 0 34px; color: var(--brand-cream, #fbf6ee); }
+    .sign::before, .sign::after { content: ""; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 7px; background: #c9b48a; }
+    .sign::before { left: 14px; }
+    .sign::after { right: 14px; }
+    .sign-ic { flex: none; width: 92px; height: 92px; border-radius: 46px; background: var(--brand-orange, #f58232); display: flex; align-items: center; justify-content: center; font-size: 50px; font-family: "NG Emoji", sans-serif; }
+    .sign-text { font-size: 30px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; line-height: 1; }
+    .sign-name { font-size: 56px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; margin-top: 8px; white-space: nowrap; }
+    #st-s1 { top: 790px; }
+    #st-s2 { top: 970px; }
+  </style>
+  <div id="root" data-composition-id="studios" data-width="1080" data-height="1920"
+    data-composition-variables='[
+      {"id":"switch","type":"string","label":"Switch chip","default":"Switch things up"},
+      {"id":"s1","type":"string","label":"Sign 1","default":"Workout studio"},
+      {"id":"s2","type":"string","label":"Sign 2","default":"Yoga studio"}
+    ]'>
+    <div id="st-switch" class="clip" data-start="0.3" data-duration="1.65">
+      <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40"><path id="st-arrows" d="M8 15 H30 L24 9 M32 25 H10 L16 31" fill="none" stroke="#f58232" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span data-var-text="switch">Switch things up</span>
+    </div>
+    <div id="st-s1" class="sign clip" data-start="2.35" data-duration="3.75">
+      <div class="sign-ic">🏋️‍♀️</div><div><div class="sign-text">Room</div><div class="sign-name" data-var-text="s1">Workout studio</div></div>
+    </div>
+    <div id="st-s2" class="sign clip" data-start="3.9" data-duration="2.2">
+      <div class="sign-ic">🧘‍♀️</div><div><div class="sign-text">Room</div><div class="sign-name" data-var-text="s2">Yoga studio</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "So if you want to switch things up"
+    tl.fromTo("#st-switch", { scale: 0, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 0.3);
+    tl.fromTo("#st-switch .ic", { rotation: 0 }, { rotation: 180, duration: 0.5, ease: "back.inOut(1.6)", immediateRender: false }, 0.85);
+    tl.to("#st-switch", { y: -30, opacity: 0, duration: 0.2, ease: "power2.in" }, 1.75);
+    // Door signs swing down from their top edge on "workout studio" and "yoga studio".
+    [["#st-s1", 2.35], ["#st-s2", 3.9]].forEach(([id, t]) => {
+      tl.fromTo(id, { rotationX: -95, opacity: 0, transformOrigin: "50% 0%", transformPerspective: 900 },
+        { rotationX: 0, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, t);
+    });
+    tl.to(["#st-s1", "#st-s2"], { x: 160, opacity: 0, duration: 0.22, ease: "power2.in", stagger: 0.06 }, 5.85);
+    window.__timelines["studios"] = tl;
+  </script>
+</template>

@@ -1,0 +1,35 @@
+<template>
+  <style>
+    @font-face { font-family: "Avenir Next"; src: url("assets/fonts/AvenirNext-Medium.otf") format("opentype"); font-weight: 500; }
+    @font-face { font-family: "Avenir Next"; src: url("assets/fonts/AvenirNext-Regular.otf") format("opentype"); font-weight: 400; }
+    @font-face { font-family: "NG Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; font-family: "Avenir Next", sans-serif; font-synthesis: none; }
+    .emo { font-family: "NG Emoji", sans-serif; }
+    .card { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 860px; padding: 20px 40px 20px 20px; display: flex; align-items: center; gap: 24px; border-radius: 34px; background: var(--brand-cream, #fbf6ee); box-shadow: 0 16px 44px rgba(0,0,0,0.3); color: var(--brand-teal, #00504f); }
+    .card-emoji { flex: none; width: 96px; height: 96px; border-radius: 48px; background: var(--brand-orange, #f58232); display: flex; align-items: center; justify-content: center; font-size: 52px; font-family: "NG Emoji", sans-serif; }
+    .card-text { font-size: 44px; font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; white-space: nowrap; }
+    .card-sub { display: block; margin-top: 4px; font-size: 34px; opacity: 0.85; }
+    .check { position: absolute; right: -22px; top: -22px; width: 76px; height: 76px; border-radius: 38px; background: var(--brand-teal, #00504f); border: 5px solid var(--brand-cream, #fbf6ee); }
+    .check svg { width: 100%; height: 100%; }
+  </style>
+  <div id="root" data-composition-id="home" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"home-1","type":"string","label":"Card","default":"Your gym is at home"},{"id":"home-2","type":"string","label":"Card line 2","default":"No commute needed"}]'>
+    <div id="hm-card" class="card clip" data-start="0.5" data-duration="2.25" style="top: 880px">
+      <div class="card-emoji">🏡</div>
+      <div class="card-text"><span data-var-text="home-1">Your gym is at home</span><span id="hm-sub" class="card-sub" data-var-text="home-2">No commute needed</span></div>
+      <div class="check" id="hm-card-check"><svg viewBox="0 0 76 76"><path id="hm-card-tick" d="M22 39 L33 50 L54 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const card = (id, inAt, tick, outAt) => {
+      tl.fromTo(id, { y: -60, rotation: -4, scale: 0.85, opacity: 0 }, { y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.9)" }, inAt);
+      tl.fromTo(id + "-check", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, tick);
+      tl.fromTo(id + "-tick", { attr: { "stroke-dashoffset": 50 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.2, ease: "power2.out" }, tick + 0.08);
+      tl.to(id, { x: 160, opacity: 0, duration: 0.22, ease: "power2.in" }, outAt);
+    };
+    card("#hm-card", 0.5, 2.3, 2.62); // ticks on "home"
+    tl.fromTo("#hm-sub", { y: 16, opacity: 0 }, { y: 0, opacity: 0.85, duration: 0.3, ease: "power3.out" }, 1.65);
+    window.__timelines["home"] = tl;
+  </script>
+</template>
