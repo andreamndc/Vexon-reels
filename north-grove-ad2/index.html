@@ -45,7 +45,10 @@
       <video id="v-switch" class="clip shot" src="assets/clips/c2.mp4" muted playsinline
         data-start="17.4" data-duration="2.1" data-media-start="11.5" data-track-index="0"></video>
       <video id="v-studio" class="clip shot" src="assets/clips/c3.mp4" muted playsinline
-        data-start="19.5" data-duration="4.25" data-media-start="0" data-track-index="0"></video>
+        data-start="19.5" data-duration="3.05" data-media-start="0" data-track-index="0"></video>
+      <!-- cut before the studio shot tilts down to the floor -->
+      <video id="v-studio2" class="clip shot" src="assets/clips/c4.mp4" muted playsinline
+        data-start="22.55" data-duration="1.2" data-media-start="0" data-track-index="0"></video>
       <!-- Home 23.75–26.6: "you don't even have to leave home" -->
       <video id="v-home" class="clip shot" src="assets/clips/c5.mp4" muted playsinline
         data-start="23.75" data-duration="2.85" data-media-start="12.5" data-track-index="0"></video>
@@ -111,7 +114,8 @@
       tl.fromTo("#v-weights", { scale: 1.16 }, { scale: 1.02, duration: 1.2, ease: "expo.out" }, 14.3);
       tl.fromTo("#v-strength", { scale: 1.16 }, { scale: 1.02, duration: 1.9, ease: "expo.out" }, 15.5);
       push("#v-switch", 17.4, 2.1);
-      push("#v-studio", 19.5, 4.25);
+      push("#v-studio", 19.5, 3.05);
+      push("#v-studio2", 22.55, 1.2, 1.04, 1.1);
       push("#v-home", 23.75, 2.85);
       push("#v-cta", 26.6, 2.35, 1.0, 1.06);
       window.__timelines["main"] = tl;
